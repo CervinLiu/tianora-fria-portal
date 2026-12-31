@@ -3,13 +3,15 @@
 **Foreign Resident Identity Administration Portal — Federal Republic of Tianora (Virtual)**  
 **（虚拟）天安联邦共和国内政部出入境管理局——外国人境内身份管理网站**
 
+![FromAlpha 工作室 Logo](docs/assets/fromalpha-logo.png)
+
 A fictional-worldbuilding project and technical demo: a multilingual portal for fictional entry registration, identity updates, visa/residence applications, status lookup, and an officer-facing admin interface. It is not a government service and is not suitable for real identity data.
 
 > **VIRTUAL / FICTIONAL — DO NOT ENTER REAL PERSONAL DATA.** All countries, institutions, forms, records, identifiers, seals, and workflows are fictional and have no legal effect. Do not enter real names, passport numbers, identity numbers, dates of birth, contact details, or upload real documents. The project has no production security, privacy, availability, or data-retention guarantee.
 
 ## Status
 
-This repository is being prepared for an open-source release. **No public GitHub repository has been created and no website or API is deployed.** Hosting providers, public repository name/visibility, and the copyright notice for the MIT license still require confirmation. The project is a demo, not a service for real applicants.
+The public source repository is [CervinLiu/tianora-fria-portal](https://github.com/CervinLiu/tianora-fria-portal). GitHub Pages is not enabled, and this repository has no deployment workflow. Changes pushed here do not update a separately hosted site. The project is a demo, not a service for real applicants.
 
 | Area | Current state |
 |---|---|
@@ -20,9 +22,16 @@ This repository is being prepared for an open-source release. **No public GitHub
 | Database | 12 SQLite tables; created on startup; no database migrations or production backup setup |
 | PDF issuance | Not implemented; the admin PDF endpoint returns `501` |
 | Application/account relationship | Not implemented; the account page does not claim applications as user-owned |
-| Deployment | Not configured or deployed |
+| Deployment | No deployment workflow; GitHub Pages is not enabled |
 
 Counts are repository observations, not a production-readiness claim. See [Security and Deployment Notes](docs/SECURITY.md) for current controls and limitations. The older `*-final` documents are historical project records; where they conflict with code or `docs/SECURITY.md`, they are not current instructions.
+
+## Project credits
+
+- Developer: Cervin Liu
+- Iteration date: 2026-10-15
+- Public release date: 2027-01-01
+- Part of the code was written using DSH Go 2.3.3 (DeepSeek Harness 0.3.0-rc.2) with DeepSeek V4.1 Flash 1217; reviewed by ButterflyEffect Manus 2.0 v26.21.1.
 
 ## Features
 
@@ -136,4 +145,4 @@ The development requirements include the runtime requirements, `pytest`, and `ht
 
 ## License
 
-This project is licensed under the standard MIT License; see [`LICENSE`](LICENSE). The copyright notice uses **F.R.Tianora** as the creator's fictional/pseudonymous project attribution. F.R.Tianora is not a real country, government, or legal entity, and this attribution does not claim otherwise.
+This project is licensed under the standard MIT License; see [`LICENSE`](LICENSE). The copyright attribution is FromAlpha, 2026–2027. The site footer displays `Copyright © FromAlpha, {year} All Rights Reserved.` and updates the year dynamically.
