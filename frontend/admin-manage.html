@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n-title="adminmanage.page.title">Admin Console — Tianora FRIA Officer Console (Virtual)</title>
+  <meta name="description" content="VIRTUAL / FICTIONAL — Tianora Foreign Resident Identity Administration Portal, a fictional worldbuilding project for technical demonstration only.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg-decoration" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="lang-switch" id="langSwitch">
+      <button class="lang-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+        <span id="langLabel">EN</span>
+        <svg class="ico ico-xs" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4.5 6 8.5 10 4.5"/></svg>
+      </button>
+      <ul class="lang-menu" id="langMenu" hidden>
+        <li><button type="button" data-lang="en">English</button></li>
+        <li><button type="button" data-lang="zh-CN">简体中文</button></li>
+        <li><button type="button" data-lang="zh-TW">繁體中文</button></li>
+        <li><button type="button" data-lang="ja">日本語</button></li>
+      </ul>
+    </div>
+
+    <div class="title-block">
+      <h1 class="title-script">
+        Foreign Resident Identity Administration Portal
+      </h1>
+      <div class="title-rule" aria-hidden="true"></div>
+      <p class="title-agency">
+        Immigration Administration Bureau · Federal Ministry of Internal Affairs<br>
+        Federal Republic of Tianora (Virtual)
+      </p>
+      <p class="title-sub">
+        天安联邦共和国内政部出入境管理局——外国人境内身份管理网站<br>
+        天安聯邦共和國內政部出入境管理局——外國人境內身份管理網站<br>
+        天安連邦共和国内務省出入国管理局——外国人在留身分管理ポータル
+      </p>
+    </div>
+  </header>
+  <main class="site-main">
+    <div class="admin-layout">
+      <aside class="admin-sidebar" id="adminSidebar">
+        <button class="admin-hamburger" id="adminHamburger" type="button" aria-expanded="false">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+          <span data-i18n="adminmenu.toggle">Menu</span>
+        </button>
+        <p class="admin-sidebar-brand" data-i18n="adminmenu.brand">Officer Console</p>
+        <nav aria-label="Officer console menu">
+          <ul class="admin-sidebar-menu">
+          <li class="admin-sidebar-item"><a href="admin-dashboard.html" data-i18n="adminmenu.home">Dashboard</a></li>
+          <li class="admin-sidebar-item"><a href="admin-queue.html" data-i18n="adminmenu.queue">Pending Queue</a></li>
+          <li class="admin-sidebar-item"><a href="admin-reviews.html" data-i18n="adminmenu.reviews">Reviewed</a></li>
+          <li class="admin-sidebar-item"><a href="admin-issue.html" data-i18n="adminmenu.issue">Visa Issuance</a></li>
+          <li class="admin-sidebar-item"><a href="admin-config.html" data-i18n="adminmenu.config">System Config</a></li>
+          <li class="admin-sidebar-item active"><a href="admin-manage.html" data-i18n="adminmenu.manage">Admin Console</a></li>
+          <li class="admin-sidebar-item admin-sidebar-logout"><a href="admin-login.html" id="adminLogout" data-i18n="adminmenu.logout">Sign Out</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <div class="admin-main">
+        <div class="admin-topbar">
+          <p class="admin-welcome">
+            <span data-i18n="admindash.welcome">Welcome</span>,
+            <strong id="adminUser">admin</strong>
+          </p>
+          <button class="btn btn-ghost" id="adminTopLogout" type="button" data-i18n="admindash.btn.logout">Sign Out</button>
+        </div>
+
+        <section class="content-page">
+          <h2 class="content-heading" data-i18n="adminmanage.page.title">Admin Console</h2>
+
+          <div class="admin-tabs">
+            <button class="admin-tab active" type="button" data-tab="announcement" data-i18n="adminmanage.tab.announcement">Announcements</button>
+            <button class="admin-tab" type="button" data-tab="faq" data-i18n="adminmanage.tab.faq">FAQ</button>
+            <button class="admin-tab" type="button" data-tab="process" data-i18n="adminmanage.tab.process">Process Intro</button>
+            <button class="admin-tab" type="button" data-tab="database" data-i18n="adminmanage.tab.database">Database Overview</button>
+            <button class="admin-tab" type="button" data-tab="logs" data-i18n="adminmanage.tab.logs">Audit Logs</button>
+            <button class="admin-tab" type="button" data-tab="danger" data-i18n="adminmanage.tab.danger">Danger Zone</button>
+          </div>
+
+          <div class="admin-tab-panel" data-panel="announcement">
+            <div class="form-actions">
+              <button class="btn btn-ghost" type="button" data-demo-action="add_announcement" data-i18n="adminmanage.btn.add_announcement">New Announcement</button>
+            </div>
+            <p class="admin-table-empty" data-i18n="admin.common.empty">No data</p>
+          </div>
+
+          <div class="admin-tab-panel" data-panel="faq" hidden>
+            <div class="form-actions">
+              <button class="btn btn-ghost" type="button" data-demo-action="add_faq" data-i18n="adminmanage.btn.add_faq">New Question</button>
+            </div>
+            <p class="admin-table-empty" data-i18n="admin.common.empty">No data</p>
+          </div>
+
+          <div class="admin-tab-panel" data-panel="process" hidden>
+            <div class="form-actions">
+              <button class="btn btn-ghost" type="button" data-demo-action="add_process" data-i18n="adminmanage.btn.add_process">New Section</button>
+            </div>
+            <p class="admin-table-empty" data-i18n="admin.common.empty">No data</p>
+          </div>
+
+          <div class="admin-tab-panel" data-panel="database" hidden>
+            <div class="admin-stat-grid">
+              <div class="admin-stat-card">
+                <p class="admin-stat-label" data-i18n="adminmanage.stat.users">Users</p>
+                <p class="admin-stat-value">0</p>
+              </div>
+              <div class="admin-stat-card">
+                <p class="admin-stat-label" data-i18n="adminmanage.stat.applications">Applications</p>
+                <p class="admin-stat-value">0</p>
+              </div>
+              <div class="admin-stat-card">
+                <p class="admin-stat-label" data-i18n="adminmanage.stat.visas">Visas</p>
+                <p class="admin-stat-value">0</p>
+              </div>
+              <div class="admin-stat-card">
+                <p class="admin-stat-label" data-i18n="adminmanage.stat.permits">Residence Permits</p>
+                <p class="admin-stat-value">0</p>
+              </div>
+              <div class="admin-stat-card">
+                <p class="admin-stat-label" data-i18n="adminmanage.stat.entries">Entry Records</p>
+                <p class="admin-stat-value">0</p>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-ghost" type="button" data-demo-action="export_csv" data-i18n="adminmanage.btn.export">Export CSV</button>
+            </div>
+          </div>
+
+          <div class="admin-tab-panel" data-panel="logs" hidden>
+            <div class="admin-filter-bar">
+              <div class="form-group">
+                <label class="form-label" for="logDate" data-i18n="adminmanage.filter.date">Date Range</label>
+                <input class="form-input" id="logDate" type="text" placeholder="YYYY-MM-DD ~ YYYY-MM-DD">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="logType" data-i18n="adminmanage.filter.type">Action Type</label>
+                <select class="form-input" id="logType">
+                  <option value="" data-i18n="region.select" selected>— Please select —</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <button class="btn btn-ghost" type="button" data-demo-action="filter_logs" data-i18n="admin.common.filter.submit">Apply</button>
+              </div>
+            </div>
+            <table class="admin-table">
+              <thead class="admin-table-head">
+                <tr>
+                  <th data-i18n="adminmanage.col.time">Time</th>
+                  <th data-i18n="adminmanage.col.action">Action Type</th>
+                  <th data-i18n="adminmanage.col.operator">Operator</th>
+                  <th data-i18n="adminmanage.col.ip">IP Address</th>
+                </tr>
+              </thead>
+              <tbody id="logsBody"></tbody>
+            </table>
+            <p class="admin-table-empty" data-empty-for="logsBody" data-i18n="admin.common.empty">No data</p>
+          </div>
+
+          <div class="admin-tab-panel" data-panel="danger" hidden>
+            <p class="notice-quote" data-i18n="adminmanage.danger.warning">This action cannot be undone. Demo data only.</p>
+            <div class="form-actions">
+              <button class="admin-danger-btn" type="button" id="btnClearData" data-i18n="adminmanage.btn.clear">Clear All Demo Data</button>
+            </div>
+          </div>
+
+          <p class="alert" id="adminToast" role="status" hidden></p>
+
+          <a class="back-home" href="admin-dashboard.html" data-i18n="admin.common.back_dashboard">Back to Dashboard</a>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-info">
+      <div class="footer-col">
+        <h3 class="footer-col-title" data-i18n="footer.nav">Information</h3>
+        <ul class="footer-links">
+          <li><a href="register-guide.html" data-i18n="footer.link.guide">Registration Guide</a></li>
+          <li><a href="register.html" data-i18n="footer.link.register_service">Register &amp; Update</a></li>
+          <li><a href="query.html" data-i18n="footer.link.query">Identity Query</a></li>
+          <li><a href="faq.html" data-i18n="footer.link.faq">FAQ</a></li>
+          <li><a href="about.html" data-i18n="footer.link.about">About</a></li>
+          <li><a href="accessibility.html" data-i18n="footer.link.a11y">Accessibility</a></li>
+          <li><a href="login.html" data-i18n="footer.link.login">Sign In</a></li>
+          <li><a href="register-account.html" data-i18n="footer.link.register">Create Account</a></li>
+          <li><a href="my.html" data-i18n="footer.link.my">My Account</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-col-title" data-i18n="footer.hours">Service Hours</h3>
+        <p class="footer-col-text" data-i18n="footer.hours.value">Monday to Friday 09:00–17:00 (fictional)</p>
+        <h3 class="footer-col-title" data-i18n="footer.contact">Contact</h3>
+        <p class="footer-col-text" data-i18n="footer.contact.value">contact@example.invalid (demo use only)</p>
+        <h3 class="footer-col-title" data-i18n="footer.address">Office</h3>
+        <p class="footer-col-text" data-i18n="footer.address.value">1 Federal Avenue, Central District (fictional)</p>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-col-title" data-i18n="footer.legal">Legal Basis</h3>
+        <p class="footer-col-text" data-i18n="footer.legal.value">Foreign Resident Identity Administration Act (fictional)</p>
+        <h3 class="footer-col-title" data-i18n="footer.a11y">Accessibility Statement</h3>
+        <p class="footer-col-text"><a href="accessibility.html" data-i18n="footer.link.a11y">Accessibility</a></p>
+        <dl class="footer-meta-list">
+          <dt data-i18n="footer.archive">Archive No.</dt>
+          <dd data-i18n="footer.archive.value">Not assigned</dd>
+          <dt data-i18n="footer.effective">Effective</dt>
+          <dd data-i18n="footer.effective.value">2026-01-01</dd>
+          <dt data-i18n="footer.version">Version</dt>
+          <dd data-i18n="footer.version.value">1.0.0 Aether</dd>
+        </dl>
+      </div>
+    </div>
+
+    <p class="disclaimer" data-i18n="footer.disclaimer">
+      VIRTUAL / FICTIONAL — This website is a fictional worldbuilding project
+      for technical demonstration only. Do not upload real documents.
+    </p>
+    <p class="footer-copyright">
+      © {year} Central Federal Government of the Federal Republic of Tianora (Virtual)<br>
+      天安联邦共和国中央联邦政府（虚拟）
+    </p>
+    <p class="footer-copyright" data-i18n="footer.real_copyright">
+      © {year} Glory Chronicles of Celestial Empire (GCCE) · The Virtual United Nations (TVUN) · CVST Studio — All rights reserved
+    </p>
+  </footer>
+
+  <div class="i18n-source" hidden>
+    <span id="sDemo" data-i18n="admin.common.demo_msg"></span>
+    <span id="sNotConnected" data-i18n="adminconfig.msg.not_connected"></span>
+    <span id="sConfirmClear" data-i18n="adminmanage.confirm.clear"></span>
+    <span id="sPromptTitle" data-i18n="adminmanage.prompt.announcement_title"></span>
+    <span id="sPromptQuestion" data-i18n="adminmanage.prompt.faq_question"></span>
+    <span id="sCleared" data-i18n="adminmanage.msg.cleared"></span>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    function txt(id) {
+      var el = document.getElementById(id);
+      return el ? el.textContent : '';
+    }
+
+    function gotoAdminLogin() {
+      window.location.replace('admin-login.html');
+    }
+
+    function applyAdmin(username) {
+      var userEl = document.getElementById('adminUser');
+      if (userEl) userEl.textContent = username;
+    }
+
+    // Require a server-verified session; never accept browser-local admin state.
+    function requireServerSession() {
+      gotoAdminLogin();
+      return false;
+    }
+
+    // Server-side session check; failures always return to the sign-in page.
+    if (window.APP_API && window.APP_API.adminToken()) {
+      window.APP_API.get('/api/v1/admin/me', 'admin').then(function (body) {
+        if (!body || !body.username) throw new Error('empty');
+        applyAdmin(body.username);
+      }).catch(function () {
+        window.APP_API.setAdminToken('');
+        requireServerSession();
+      });
+    } else if (!requireServerSession()) {
+      return;
+    }
+
+    // Revoke the server session, then clear the session-scoped token.
+    function logout() {
+      function go() {
+        if (window.APP_API) window.APP_API.setAdminToken('');
+        window.location.href = 'admin-login.html';
+      }
+      if (window.APP_API && window.APP_API.adminToken()) {
+        window.APP_API.post('/api/v1/admin/logout', {}, 'admin').then(go).catch(go);
+      } else {
+        go();
+      }
+    }
+
+    var sideLogout = document.getElementById('adminLogout');
+    if (sideLogout) {
+      sideLogout.addEventListener('click', function (e) {
+        e.preventDefault();
+        logout();
+      });
+    }
+    var topLogout = document.getElementById('adminTopLogout');
+    if (topLogout) topLogout.addEventListener('click', logout);
+
+    var burger = document.getElementById('adminHamburger');
+    var aside = document.getElementById('adminSidebar');
+    if (burger && aside) {
+      burger.addEventListener('click', function () {
+        var open = aside.classList.toggle('is-open');
+        burger.setAttribute('aria-expanded', String(open));
+      });
+    }
+
+    function toast(text) {
+      var box = document.getElementById('adminToast');
+      if (!box) return;
+      box.textContent = text;
+      box.hidden = false;
+    }
+
+    function syncEmpty() {
+      Array.prototype.forEach.call(document.querySelectorAll('[data-empty-for]'), function (emptyEl) {
+        var tbody = document.getElementById(emptyEl.getAttribute('data-empty-for'));
+        if (tbody) emptyEl.hidden = tbody.children.length > 0;
+      });
+    }
+
+    function cell(text) {
+      var td = document.createElement('td');
+      td.textContent = text;
+      return td;
+    }
+
+    function param(name) {
+      var m = window.location.search.match(new RegExp('[?&]' + name + '=([^&]+)'));
+      return m ? decodeURIComponent(m[1]) : '';
+    }
+
+    // TOW-LINK-002：GET /api/v1/admin/logs
+    function renderLogs(items) {
+      var body = document.getElementById('logsBody');
+      if (!body) return;
+      body.textContent = '';
+      items.forEach(function (it) {
+        var tr = document.createElement('tr');
+        tr.appendChild(cell((it.created_at || '').replace('T', ' ').slice(0, 19) || '—'));
+        tr.appendChild(cell(it.action || '—'));
+        tr.appendChild(cell(it.actor || '—'));
+        // 后端 audit_logs 无 IP 字段，留占位
+        tr.appendChild(cell('—'));
+        body.appendChild(tr);
+      });
+      syncEmpty();
+    }
+
+    function loadLogs() {
+      if (!window.APP_API) { toast(txt('sDemo')); return; }
+      var qs = '';
+      var d = (document.getElementById('logDate') || {}).value || '';
+      if (d) qs += (qs ? '&' : '?') + 'date=' + encodeURIComponent(d);
+      window.APP_API.get('/api/v1/admin/logs' + qs, 'admin')
+        .then(function (res) { renderLogs((res && res.items) || []); })
+        .catch(function (err) { toast(window.APP_API.message(err) || txt('sDemo')); });
+    }
+
+    // TOW-LINK-002：GET /api/v1/admin/announcements · GET /api/v1/admin/faqs
+    function loadLists() {
+      if (!window.APP_API) return;
+      window.APP_API.get('/api/v1/admin/announcements', 'admin').catch(function () {});
+      window.APP_API.get('/api/v1/admin/faqs', 'admin').catch(function () {});
+    }
+
+    loadLogs();
+    loadLists();
+
+    Array.prototype.forEach.call(
+      document.querySelectorAll('[data-demo-action]'),
+      function (btn) {
+        btn.addEventListener('click', function () {
+          var action = btn.getAttribute('data-demo-action');
+          if (!window.APP_API) { toast(txt('sDemo')); return; }
+
+          if (action === 'add_announcement') {
+            var title = window.prompt(txt('sPromptTitle'), '');
+            if (!title) return;
+            window.APP_API.post('/api/v1/admin/announcements', {
+              title: title, body: '', level: 'info'
+            }, 'admin').then(function () {
+              loadLists();
+              toast(txt('sDemo'));
+            }).catch(function (err) {
+              toast(window.APP_API.message(err) || txt('sDemo'));
+            });
+            return;
+          }
+          if (action === 'add_faq') {
+            var q = window.prompt(txt('sPromptQuestion'), '');
+            if (!q) return;
+            window.APP_API.post('/api/v1/admin/faqs', {
+              question: q, answer: '', category: 'general'
+            }, 'admin').then(function () {
+              loadLists();
+              toast(txt('sDemo'));
+            }).catch(function (err) {
+              toast(window.APP_API.message(err) || txt('sDemo'));
+            });
+            return;
+          }
+          if (action === 'filter_logs') {
+            loadLogs();
+            return;
+          }
+          // add_process / export_csv：后端暂无对应端点（待裁定），保留演示 toast
+          toast(txt('sDemo'));
+        });
+      }
+    );
+
+    // Tab 切换
+    Array.prototype.forEach.call(document.querySelectorAll('.admin-tab'), function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        Array.prototype.forEach.call(document.querySelectorAll('.admin-tab'), function (b) {
+          b.classList.toggle('active', b === btn);
+        });
+        Array.prototype.forEach.call(document.querySelectorAll('.admin-tab-panel'), function (p) {
+          p.hidden = p.getAttribute('data-panel') !== target;
+        });
+      });
+    });
+
+    // 空表格：无数据时显示空状态
+    Array.prototype.forEach.call(document.querySelectorAll('[data-empty-for]'), function (emptyEl) {
+      var tbody = document.getElementById(emptyEl.getAttribute('data-empty-for'));
+      if (!tbody) return;
+      emptyEl.hidden = tbody.children.length > 0;
+    });
+
+    var clearBtn = document.getElementById('btnClearData');
+    if (clearBtn) {
+      clearBtn.addEventListener('click', function () {
+        // TOW-LINK-002：POST /api/v1/admin/danger/clear
+        if (!window.confirm(txt('sConfirmClear'))) return;
+        if (window.prompt('Type CLEAR_SYNTHETIC_DATA to continue') !== 'CLEAR_SYNTHETIC_DATA') return;
+        var box = document.getElementById('adminToast');
+        if (!window.APP_API) {
+          box.textContent = txt('sDemo');
+          box.hidden = false;
+          return;
+        }
+        window.APP_API.post('/api/v1/admin/danger/clear', {
+          confirmation: 'CLEAR_SYNTHETIC_DATA'
+        }, 'admin').then(function (res) {
+          var n = (res && res.cleared && res.cleared.applications) || 0;
+          box.textContent = txt('sCleared') + n;
+          box.hidden = false;
+          loadLogs();
+        }).catch(function (err) {
+          box.textContent = window.APP_API.message(err) || txt('sDemo');
+          box.hidden = false;
+        });
+      });
+    }
+  })();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n-title="adminlogin.page.title">Officer Sign In — Tianora FRIA Portal (Virtual)</title>
+  <meta name="description" content="VIRTUAL / FICTIONAL — Tianora Foreign Resident Identity Administration Portal, a fictional worldbuilding project for technical demonstration only.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg-decoration" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="lang-switch" id="langSwitch">
+      <button class="lang-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+        <span id="langLabel">EN</span>
+        <svg class="ico ico-xs" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4.5 6 8.5 10 4.5"/></svg>
+      </button>
+      <ul class="lang-menu" id="langMenu" hidden>
+        <li><button type="button" data-lang="en">English</button></li>
+        <li><button type="button" data-lang="zh-CN">简体中文</button></li>
+        <li><button type="button" data-lang="zh-TW">繁體中文</button></li>
+        <li><button type="button" data-lang="ja">日本語</button></li>
+      </ul>
+    </div>
+
+    <div class="title-block">
+      <h1 class="title-script">
+        Foreign Resident Identity Administration Portal
+      </h1>
+      <div class="title-rule" aria-hidden="true"></div>
+      <p class="title-agency">
+        Immigration Administration Bureau · Federal Ministry of Internal Affairs<br>
+        Federal Republic of Tianora (Virtual)
+      </p>
+      <p class="title-sub">
+        天安联邦共和国内政部出入境管理局——外国人境内身份管理网站<br>
+        天安聯邦共和國內政部出入境管理局——外國人境內身份管理網站<br>
+        天安連邦共和国内務省出入国管理局——外国人在留身分管理ポータル
+      </p>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="content-page">
+      <h2 class="content-heading" data-i18n="adminlogin.heading">Officer Sign In</h2>
+      <p class="step-desc" data-i18n="adminlogin.note">For officers and administrators only.</p>
+
+      <form class="form-stack" id="adminLoginForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="aUsername" data-i18n="adminlogin.field.username">Username</label>
+          <input class="form-input" id="aUsername" type="text" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="aPassword" data-i18n="adminlogin.field.password">Password</label>
+          <input class="form-input" id="aPassword" type="password" autocomplete="off">
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" id="btnAdminLogin" type="submit" data-i18n="adminlogin.btn.submit">Sign In</button>
+        </div>
+      </form>
+
+      <p class="alert alert-error" id="msgAdminLoginError" role="alert" hidden></p>
+      <p class="alert" id="msgAdminLoginOk" role="status" hidden></p>
+
+      <div class="form-actions">
+        <button class="btn btn-ghost" id="btnAdminForgot" type="button" data-i18n="adminlogin.link.forgot">Forgot password</button>
+      </div>
+      <p class="alert alert-error" id="msgAdminForgot" data-i18n="adminlogin.msg.forgot_na" role="alert" hidden>Password recovery is not yet available.</p>
+
+      <a class="back-home" href="index.html" data-i18n="common.btn.home">← Back to Home</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-info">
+      <div class="footer-col">
+        <h3 class="footer-col-title" data-i18n="footer.nav">Information</h3>
+        <ul class="footer-links">
+          <li><a href="register-guide.html" data-i18n="footer.link.guide">Registration Guide</a></li>
+          <li><a href="register.html" data-i18n="footer.link.register_service">Register &amp; Update</a></li>
+          <li><a href="query.html" data-i18n="footer.link.query">Identity Query</a></li>
+          <li><a href="faq.html" data-i18n="footer.link.faq">FAQ</a></li>
+          <li><a href="about.html" data-i18n="footer.link.about">About</a></li>
+          <li><a href="accessibility.html" data-i18n="footer.link.a11y">Accessibility</a></li>
+          <li><a href="login.html" data-i18n="footer.link.login">Sign In</a></li>
+          <li><a href="register-account.html" data-i18n="footer.link.register">Create Account</a></li>
+          <li><a href="my.html" data-i18n="footer.link.my">My Account</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-col-title" data-i18n="footer.hours">Service Hours</h3>
+        <p class="footer-col-text" data-i18n="footer.hours.value">Monday to Friday 09:00–17:00 (fictional)</p>
+        <h3 class="footer-col-title" data-i18n="footer.contact">Contact</h3>
+        <p class="footer-col-text" data-i18n="footer.contact.value">contact@example.invalid (demo use only)</p>
+        <h3 class="footer-col-title" data-i18n="footer.address">Office</h3>
+        <p class="footer-col-text" data-i18n="footer.address.value">1 Federal Avenue, Central District (fictional)</p>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-col-title" data-i18n="footer.legal">Legal Basis</h3>
+        <p class="footer-col-text" data-i18n="footer.legal.value">Foreign Resident Identity Administration Act (fictional)</p>
+        <h3 class="footer-col-title" data-i18n="footer.a11y">Accessibility Statement</h3>
+        <p class="footer-col-text"><a href="accessibility.html" data-i18n="footer.link.a11y">Accessibility</a></p>
+        <dl class="footer-meta-list">
+          <dt data-i18n="footer.archive">Archive No.</dt>
+          <dd data-i18n="footer.archive.value">Not assigned</dd>
+          <dt data-i18n="footer.effective">Effective</dt>
+          <dd data-i18n="footer.effective.value">2026-01-01</dd>
+          <dt data-i18n="footer.version">Version</dt>
+          <dd data-i18n="footer.version.value">1.0.0 Aether</dd>
+        </dl>
+      </div>
+    </div>
+
+    <p class="disclaimer" data-i18n="footer.disclaimer">
+      VIRTUAL / FICTIONAL — This website is a fictional worldbuilding project
+      for technical demonstration only. Do not upload real documents.
+    </p>
+    <p class="footer-copyright">
+      © {year} Central Federal Government of the Federal Republic of Tianora (Virtual)<br>
+      天安联邦共和国中央联邦政府（虚拟）
+    </p>
+    <p class="footer-copyright" data-i18n="footer.real_copyright">
+      © {year} Glory Chronicles of Celestial Empire (GCCE) · The Virtual United Nations (TVUN) · CVST Studio — All rights reserved
+    </p>
+  </footer>
+
+  <div class="i18n-source" hidden>
+    <span id="sAdminLoginSuccess" data-i18n="adminlogin.msg.success"></span>
+    <span id="sAdminLoginError" data-i18n="adminlogin.msg.error"></span>
+    <span id="vRequired" data-i18n="validation.required"></span>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    function txt(id) {
+      var el = document.getElementById(id);
+      return el ? el.textContent : '';
+    }
+    var errBox = document.getElementById('msgAdminLoginError');
+    var okBox = document.getElementById('msgAdminLoginOk');
+    document.getElementById('adminLoginForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      errBox.hidden = true;
+      okBox.hidden = true;
+      document.getElementById('msgAdminForgot').hidden = true;
+      var username = document.getElementById('aUsername').value.trim();
+      var password = document.getElementById('aPassword').value;
+      if (!username || !password) {
+        errBox.textContent = txt('vRequired');
+        errBox.hidden = false;
+        return;
+      }
+      function fail(message) {
+        errBox.textContent = message || txt('sAdminLoginError');
+        errBox.hidden = false;
+        document.getElementById('aPassword').focus();
+      }
+      if (!window.APP_API) { fail(txt('sAdminLoginError')); return; }
+      window.APP_API.post('/api/v1/admin/login', { username: username, password: password }, false)
+        .then(function (body) {
+          if (!body || !body.token) throw new Error('invalid-login-response');
+          window.APP_API.setAdminToken(body.token);
+          okBox.textContent = txt('sAdminLoginSuccess');
+          okBox.hidden = false;
+          window.setTimeout(function () { window.location.href = 'admin-dashboard.html'; }, 700);
+        }).catch(function (err) {
+          fail(window.APP_API.message(err) || txt('sAdminLoginError'));
+        });
+    });
+    document.getElementById('btnAdminForgot').addEventListener('click', function () {
+      errBox.hidden = true;
+      okBox.hidden = true;
+      document.getElementById('msgAdminForgot').hidden = false;
+    });
+  })();
+  </script>
+
+</body>
+</html>

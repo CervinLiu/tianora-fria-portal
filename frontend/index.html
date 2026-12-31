@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n-title="site.title">Tianora FRIA Portal (Virtual)</title>
+  <meta name="description" content="VIRTUAL / FICTIONAL — Tianora Foreign Resident Identity Administration Portal, a fictional worldbuilding project for technical demonstration only.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg-decoration" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="lang-switch" id="langSwitch">
+      <button class="lang-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+        <span id="langLabel">EN</span>
+        <svg class="ico ico-xs" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4.5 6 8.5 10 4.5"/></svg>
+      </button>
+      <ul class="lang-menu" id="langMenu" hidden>
+        <li><button type="button" data-lang="en">English</button></li>
+        <li><button type="button" data-lang="zh-CN">简体中文</button></li>
+        <li><button type="button" data-lang="zh-TW">繁體中文</button></li>
+        <li><button type="button" data-lang="ja">日本語</button></li>
+      </ul>
+    </div>
+
+    <div class="account-nav">
+      <a class="account-link" href="login.html" data-i18n="footer.link.login">Sign In</a>
+      <span class="account-sep" aria-hidden="true">/</span>
+      <a class="account-link" href="register-account.html" data-i18n="footer.link.register">Create Account</a>
+    </div>
+
+    <div class="title-block">
+      <h1 class="title-script">
+        Foreign Resident Identity Administration Portal
+      </h1>
+      <div class="title-rule" aria-hidden="true"></div>
+      <p class="title-agency">
+        Immigration Administration Bureau · Federal Ministry of Internal Affairs<br>
+        Federal Republic of Tianora (Virtual)
+      </p>
+      <p class="title-sub">
+        天安联邦共和国内政部出入境管理局——外国人境内身份管理网站<br>
+        天安聯邦共和國內政部出入境管理局——外國人境內身份管理網站<br>
+        天安連邦共和国内務省出入国管理局——外国人在留身分管理ポータル
+      </p>
+    </div>
+  </header>
+
+  <main class="site-main">
+
+    <!-- ===== 官方横幅条 ===== -->
+    <div class="portal-banner">
+      <div class="banner-brand">
+        <!-- PLACEHOLDER: National emblem — user-provided asset to be inserted -->
+        <span class="banner-office" data-i18n="portal.banner.office">Immigration Administration Bureau · Federal Ministry of Internal Affairs</span>
+        <span class="banner-tag" data-i18n="portal.banner.tag">VIRTUAL / FICTIONAL</span>
+      </div>
+      <div class="banner-meta">
+        <span class="banner-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="banner-status-label" data-i18n="portal.banner.status">Service Status</span>
+          <span class="banner-status-value" data-i18n="portal.banner.status_normal">All services operating normally</span>
+        </span>
+        <span class="banner-sep" aria-hidden="true"></span>
+        <span class="banner-date-wrap">
+          <span class="banner-date-label" data-i18n="portal.banner.date">System Date</span>
+          <time class="banner-date" id="bannerDate">—</time>
+        </span>
+      </div>
+    </div>
+
+    <!-- ===== 公告区：紧急置顶 + 轮播 ===== -->
+    <section class="notice-panel" aria-labelledby="noticeHeading">
+      <h2 class="section-head" id="noticeHeading">
+        <span class="section-head-text" data-i18n="announcement.title">Announcements</span>
+      </h2>
+
+      <div class="notice-banner">
+        <span class="notice-tag notice-tag-info" data-i18n="portal.notice.banner_tag">Update</span>
+        <span class="notice-text" data-i18n="announcement.banner">The Foreign Resident Identity Administration Portal is now open for use.</span>
+      </div>
+
+      <div class="notice-urgent">
+        <svg class="ico ico-alert" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12 3 22 20H2z"/><path d="M12 9v6"/><path d="M12 17.6v.1"/>
+        </svg>
+        <span class="notice-tag notice-tag-urgent" data-i18n="portal.notice.urgent">Urgent</span>
+        <time class="notice-date" datetime="2026-09-28">2026-09-28</time>
+        <span class="notice-text" data-i18n="announcement.urgent">Portal maintenance window on Saturday 00:00–04:00 (fictional).</span>
+      </div>
+
+      <div class="notice-carousel" id="noticeCarousel">
+        <div class="notice-track" id="noticeTrack" aria-live="polite">
+          <div class="notice-slide is-active">
+            <time class="notice-date" datetime="2026-10-11">2026-10-11</time>
+            <span class="notice-text" data-i18n="announcement.1">Welcome to the Tianora FRIA Portal. This is a fictional demonstration website.</span>
+          </div>
+          <div class="notice-slide" hidden>
+            <time class="notice-date" datetime="2026-10-12">2026-10-12</time>
+            <span class="notice-text" data-i18n="announcement.2">New visa application categories are now available.</span>
+          </div>
+          <div class="notice-slide" hidden>
+            <time class="notice-date" datetime="2026-10-13">2026-10-13</time>
+            <span class="notice-text" data-i18n="announcement.3">Scheduled system maintenance notice.</span>
+          </div>
+          <div class="notice-slide" hidden>
+            <time class="notice-date" datetime="2026-10-14">2026-10-14</time>
+            <span class="notice-text" data-i18n="announcement.4">Identity update is mandatory once a year. Update before your next arrival.</span>
+          </div>
+        </div>
+        <div class="notice-controls">
+          <button class="notice-btn" type="button" id="noticePrev">
+            <svg class="ico ico-xs" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M8 2 4 6l4 4"/></svg>
+            <span class="sr-only" data-i18n="portal.notice.prev">Previous announcement</span>
+          </button>
+          <button class="notice-btn" type="button" id="noticeToggle" aria-pressed="false">
+            <svg class="ico ico-xs" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.5 2v8M8.5 2v8"/></svg>
+            <span class="sr-only" id="noticeTogglePause" data-i18n="portal.notice.pause">Pause rotation</span>
+            <span class="sr-only" id="noticeTogglePlay" data-i18n="portal.notice.play" hidden>Resume rotation</span>
+          </button>
+          <button class="notice-btn" type="button" id="noticeNext">
+            <svg class="ico ico-xs" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4 2l4 4-4 4"/></svg>
+            <span class="sr-only" data-i18n="portal.notice.next">Next announcement</span>
+          </button>
+          <ul class="notice-dots" id="noticeDots"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Part I · 服务入口 ===== -->
+    <section class="portal-section" aria-labelledby="servicesHeading">
+      <h2 class="section-head" id="servicesHeading">
+        <span class="section-head-text" data-i18n="portal.section.services">Part I · Services</span>
+      </h2>
+
+      <div class="entry-grid">
+        <a class="entry-card" href="register-guide.html">
+          <span class="entry-badge entry-badge-ref" data-i18n="portal.service.reference">Reference</span>
+          <span class="entry-icon">
+            <svg class="ico ico-lg" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+              <rect x="12" y="6" width="24" height="32" rx="2"/>
+              <path d="M18 15h12M18 21h12M18 27h12M18 33h8"/>
+            </svg>
+          </span>
+          <h3 class="entry-title" data-i18n="entry.guide.title">Registration Guide</h3>
+          <p class="entry-desc" data-i18n="entry.guide.desc">Materials and procedures for identity registration</p>
+          <span class="entry-meta" data-i18n="entry.guide.meta">Reference only · no submission required</span>
+        </a>
+
+        <a class="entry-card" href="register.html">
+          <span class="entry-badge entry-badge-open" data-i18n="portal.service.open">Accepting</span>
+          <span class="entry-icon">
+            <svg class="ico ico-lg" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+              <rect x="10" y="8" width="28" height="34" rx="3"/>
+              <circle cx="24" cy="22" r="6"/>
+              <path d="M15 34c2.6-3.2 5.6-4.8 9-4.8s6.4 1.6 9 4.8"/>
+            </svg>
+          </span>
+          <h3 class="entry-title" data-i18n="entry.register.title">Register &amp; Update</h3>
+          <p class="entry-desc" data-i18n="entry.register.desc">Entry card, identity update, and applications</p>
+          <span class="entry-meta" data-i18n="entry.register.meta">Within 3 working days · 4 to 6 documents</span>
+        </a>
+
+        <a class="entry-card" href="query.html">
+          <span class="entry-badge entry-badge-open" data-i18n="portal.service.open">Accepting</span>
+          <span class="entry-icon">
+            <svg class="ico ico-lg" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+              <circle cx="21" cy="21" r="11"/><path d="M29 29l9 9"/>
+            </svg>
+          </span>
+          <h3 class="entry-title" data-i18n="entry.query.title">Identity Query</h3>
+          <p class="entry-desc" data-i18n="entry.query.desc">Check your visas, permits, and application status</p>
+          <span class="entry-meta" data-i18n="entry.query.meta">Immediate · no password required</span>
+        </a>
+      </div>
+
+      <p class="extra-link">
+        <a href="naturalization.html" data-i18n="entry.naturalization">入籍申请（暂未开放）</a>
+      </p>
+    </section>
+
+    <!-- ===== 数据条 ===== -->
+    <section class="stat-strip" aria-label="Portal statistics">
+      <div class="stat-cell">
+        <span class="stat-value">3</span>
+        <span class="stat-label" data-i18n="portal.stat.services">Available Services</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-value" data-i18n="portal.stat.sla.value">3 working days</span>
+        <span class="stat-label" data-i18n="portal.stat.sla">Standard Processing</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-value">4</span>
+        <span class="stat-label" data-i18n="portal.stat.langs">Languages</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-value">6</span>
+        <span class="stat-label" data-i18n="portal.stat.regions">Regions</span>
+      </div>
+    </section>
+
+    <!-- ===== Part II · 快速查询 ===== -->
+    <section class="portal-section" aria-labelledby="quickHeading">
+      <h2 class="section-head" id="quickHeading">
+        <span class="section-head-text" data-i18n="portal.section.query">Part II · Quick Query</span>
+      </h2>
+
+      <form class="quick-form" id="quickForm" novalidate>
+        <label class="sr-only" for="quickTracking" data-i18n="portal.quick.title">Query by Tracking Number</label>
+        <input class="form-input quick-input" id="quickTracking" type="text" autocomplete="off"
+               placeholder="e.g. Enter tracking number"
+               aria-describedby="quickNote">
+        <button class="btn btn-primary" type="submit" data-i18n="portal.quick.btn">Query</button>
+      </form>
+      <p class="field-error" id="quickErr" role="alert" hidden data-i18n="portal.quick.err">Please enter a valid tracking number.</p>
+      <p class="query-note" id="quickNote" data-i18n="portal.quick.note">No password required. The tracking number itself is your credential.</p>
+    </section>
+
+    <!-- ===== Part III · 常见问题 ===== -->
+    <section class="portal-section" aria-labelledby="faqHeading">
+      <h2 class="section-head" id="faqHeading">
+        <span class="section-head-text" data-i18n="portal.section.faq">Part III · Frequently Asked Questions</span>
+      </h2>
+
+      <dl class="faq-list">
+        <div class="faq-item">
+          <dt class="faq-q" data-i18n="portal.faq.q1">Do I need a password to check my application status?</dt>
+          <dd class="faq-a" data-i18n="portal.faq.a1">No. Enter your tracking number on the query page — the number itself is the only credential required.</dd>
+        </div>
+        <div class="faq-item">
+          <dt class="faq-q" data-i18n="portal.faq.q2">What should I do if I enter the country without a visa?</dt>
+          <dd class="faq-a" data-i18n="portal.faq.a2">Select 「Visa-free, no visa」 on the entry card page to skip the visa import step and complete the card directly.</dd>
+        </div>
+        <div class="faq-item">
+          <dt class="faq-q" data-i18n="portal.faq.q3">Is this website a real government service?</dt>
+          <dd class="faq-a" data-i18n="portal.faq.a3">No. This is a fictional worldbuilding project for technical demonstration only. It issues no real documents.</dd>
+        </div>
+      </dl>
+
+      <p class="section-more">
+        <a href="faq.html" data-i18n="portal.faq.more">View all frequently asked questions</a>
+      </p>
+    </section>
+
+    <!-- ===== Part IV · 关于 ===== -->
+    <section class="portal-section about-section" aria-labelledby="aboutHeading">
+      <h2 class="section-head" id="aboutHeading">
+        <span class="section-head-text" data-i18n="portal.section.about">Part IV · About the Federal Republic of Tianora</span>
+      </h2>
+
+      <div class="about-grid">
+        <!-- PLACEHOLDER: National emblem — user-provided asset to be inserted -->
+        <p class="about-text" data-i18n="portal.about.text">The Federal Republic of Tianora is a fictional federal state. Its Immigration Administration Bureau processes entry cards, identity updates, and residence applications for foreign residents.</p>
+      </div>
+
+      <p class="section-more">
+        <a href="about.html" data-i18n="portal.about.more">Learn more about the portal</a>
+      </p>
+    </section>
+
+    <!-- 隐藏的动态文案源：供 JS 读取的随语言切换文案 -->
+    <div class="i18n-source" hidden>
+      <span id="srcQuickPlaceholder" data-i18n="portal.quick.placeholder">e.g. Enter tracking number</span>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-info">
+      <div class="footer-col">
+        <h3 class="footer-col-title" data-i18n="footer.nav">Information</h3>
+        <ul class="footer-links">
+          <li><a href="register-guide.html" data-i18n="footer.link.guide">Registration Guide</a></li>
+          <li><a href="register.html" data-i18n="footer.link.register_service">Register &amp; Update</a></li>
+          <li><a href="query.html" data-i18n="footer.link.query">Identity Query</a></li>
+          <li><a href="faq.html" data-i18n="footer.link.faq">FAQ</a></li>
+          <li><a href="about.html" data-i18n="footer.link.about">About</a></li>
+          <li><a href="accessibility.html" data-i18n="footer.link.a11y">Accessibility</a></li>
+
+          <li><a href="login.html" data-i18n="footer.link.login">Sign In</a></li>
+          <li><a href="register-account.html" data-i18n="footer.link.register">Create Account</a></li>
+          <li><a href="my.html" data-i18n="footer.link.my">My Account</a></li>
+          <li><a href="admin-login.html" class="footer-link-decoy" data-i18n="footer.link.decoy">File error, feature unavailable</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-col-title" data-i18n="footer.hours">Service Hours</h3>
+        <p class="footer-col-text" data-i18n="footer.hours.value">Monday to Friday 09:00–17:00 (fictional)</p>
+        <h3 class="footer-col-title" data-i18n="footer.contact">Contact</h3>
+        <p class="footer-col-text" data-i18n="footer.contact.value">+000 0000 0000 (fictional)</p>
+        <h3 class="footer-col-title" data-i18n="footer.address">Office</h3>
+        <p class="footer-col-text" data-i18n="footer.address.value">1 Federal Avenue, Central District (fictional)</p>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-col-title" data-i18n="footer.legal">Legal Basis</h3>
+        <p class="footer-col-text" data-i18n="footer.legal.value">Foreign Resident Identity Administration Act (fictional)</p>
+        <h3 class="footer-col-title" data-i18n="footer.a11y">Accessibility Statement</h3>
+        <p class="footer-col-text"><a href="accessibility.html" data-i18n="footer.link.a11y">Accessibility</a></p>
+        <dl class="footer-meta-list">
+          <dt data-i18n="footer.archive">Archive No.</dt>
+          <dd data-i18n="footer.archive.value">Not assigned</dd>
+          <dt data-i18n="footer.effective">Effective</dt>
+          <dd data-i18n="footer.effective.value">2026-01-01</dd>
+          <dt data-i18n="footer.version">Version</dt>
+          <dd data-i18n="footer.version.value">1.0.0 Aether</dd>
+        </dl>
+      </div>
+    </div>
+
+    <p class="disclaimer" data-i18n="footer.disclaimer">
+      VIRTUAL / FICTIONAL — This website is a fictional worldbuilding project
+      for technical demonstration only. Do not upload real documents.
+    </p>
+    <p class="footer-copyright">
+      © {year} Central Federal Government of the Federal Republic of Tianora (Virtual)<br>
+      天安联邦共和国中央联邦政府（虚拟）
+    </p>
+    <p class="footer-copyright" data-i18n="footer.real_copyright">
+      © {year} Glory Chronicles of Celestial Empire (GCCE) · The Virtual United Nations (TVUN) · CVST Studio — All rights reserved
+    </p>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    /* 横幅条：系统日期 */
+    var dateEl = document.getElementById('bannerDate');
+    if (dateEl) {
+      var today = new Date().toISOString().slice(0, 10);
+      dateEl.textContent = today;
+      dateEl.setAttribute('datetime', today);
+    }
+
+    /* 公告轮播 */
+    var track = document.getElementById('noticeTrack');
+    var slides = track ? [].slice.call(track.querySelectorAll('.notice-slide')) : [];
+    var dotsBox = document.getElementById('noticeDots');
+    var index = 0;
+    var timer = null;
+    var DELAY = 6000;
+
+    function buildDots() {
+      if (!dotsBox) return;
+      slides.forEach(function (_, i) {
+        var li = document.createElement('li');
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'notice-dot';
+        b.setAttribute('aria-label', String(i + 1));
+        b.addEventListener('click', function () { stop(); go(i); });
+        li.appendChild(b);
+        dotsBox.appendChild(li);
+      });
+    }
+
+    function paint() {
+      slides.forEach(function (s, i) {
+        s.hidden = i !== index;
+        s.classList.toggle('is-active', i === index);
+      });
+      syncToggleLabel();
+      if (dotsBox) {
+        [].slice.call(dotsBox.querySelectorAll('.notice-dot')).forEach(function (d, i) {
+          d.classList.toggle('is-active', i === index);
+          d.setAttribute('aria-current', i === index ? 'true' : 'false');
+        });
+      }
+    }
+
+    function go(i) {
+      index = (i + slides.length) % slides.length;
+      paint();
+    }
+
+    /* 暂停 / 继续：切换读屏文案（无需引入新 key 读取机制） */
+    function syncToggleLabel() {
+      var pauseEl = document.getElementById('noticeTogglePause');
+      var playEl = document.getElementById('noticeTogglePlay');
+      if (pauseEl) pauseEl.hidden = !!timer;
+      if (playEl) playEl.hidden = !timer;
+    }
+
+    function start() {
+      stop();
+      if (slides.length < 2) return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      timer = window.setInterval(function () { go(index + 1); }, DELAY);
+      var t = document.getElementById('noticeToggle');
+      if (t) t.setAttribute('aria-pressed', 'false');
+      syncToggleLabel();
+    }
+
+    function stop() {
+      if (timer) { window.clearInterval(timer); timer = null; }
+      var t = document.getElementById('noticeToggle');
+      if (t) t.setAttribute('aria-pressed', 'true');
+      syncToggleLabel();
+    }
+
+    if (slides.length) {
+      buildDots();
+      paint();
+      var prev = document.getElementById('noticePrev');
+      var next = document.getElementById('noticeNext');
+      var toggle = document.getElementById('noticeToggle');
+      var carousel = document.getElementById('noticeCarousel');
+      if (prev) prev.addEventListener('click', function () { stop(); go(index - 1); });
+      if (next) next.addEventListener('click', function () { stop(); go(index + 1); });
+      if (toggle) toggle.addEventListener('click', function () { timer ? stop() : start(); });
+      if (carousel) {
+        carousel.addEventListener('mouseenter', stop);
+        carousel.addEventListener('mouseleave', start);
+        carousel.addEventListener('focusin', stop);
+        carousel.addEventListener('focusout', start);
+      }
+      start();
+    }
+
+    /* 快速查询：校验编号后跳转 */
+    var quickForm = document.getElementById('quickForm');
+    var quickInput = document.getElementById('quickTracking');
+    var quickErr = document.getElementById('quickErr');
+    var PATTERN = /^TIA-(ENTRY-|UPDATE-)?\d{4}-\d{6}$/i;
+
+    /* 占位文案随语言切换（复用既有 i18n-source 机制） */
+    var srcPlaceholder = document.getElementById('srcQuickPlaceholder');
+
+    function syncPlaceholder() {
+      if (srcPlaceholder && quickInput) quickInput.placeholder = srcPlaceholder.textContent;
+    }
+
+    syncPlaceholder();
+    if (window.MutationObserver && srcPlaceholder) {
+      new MutationObserver(syncPlaceholder).observe(srcPlaceholder,
+        { childList: true, subtree: true, characterData: true });
+    }
+
+    if (quickForm && quickInput) {
+      quickForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var value = String(quickInput.value || '').trim().toUpperCase();
+        if (!PATTERN.test(value)) {
+          quickErr.hidden = false;
+          quickInput.focus();
+          return;
+        }
+        quickErr.hidden = true;
+        window.location.href = 'query.html?tracking=' + encodeURIComponent(value);
+      });
+      quickInput.addEventListener('input', function () { quickErr.hidden = true; });
+    }
+  })();
+  </script>
+</body>
+</html>

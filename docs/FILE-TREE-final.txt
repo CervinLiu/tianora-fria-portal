@@ -1,0 +1,94 @@
+Tianora FRIA Portal · 目录树
+
+> **归档历史快照（非当前操作指南）**：本文保留旧阶段记录，其中流程、文件清单、部署状态和安全描述可能已过时。当前事实以仓库根目录 `README.md` 与 `docs/SECURITY.md` 为准。历史演示口令和个人联系信息已脱敏。
+
+版本：Tianora FG FRIA 1 Aether · VIRTUAL / FICTIONAL
+建立任务：TOW-HANDOFF · 与 docs/HANDOFF-final.md §1 同源
+
+project/
+├── README-final.md  — 项目说明 + 中英双语免责声明（权威版本）
+├── .gitignore  — Python / Node / 环境变量 / IDE / 生成物忽略规则
+├── backend/
+│   ├── app/
+│   │   ├── __init__.py  — 包声明（版本 0.1.0）
+│   │   ├── main.py  — FastAPI 入口：CORS + 路由挂载 + 启动建表 + 404 NOT_FOUND 处理器
+│   │   ├── config.py  — pydantic-settings 配置：DB_PATH / CORS_ORIGINS / NUMBERING_MAX_RETRY / AUTH_SECRET / AUTH_TOKEN_TTL_MINUTES / ADMIN_USERNAME / ADMIN_PASSWORD
+│   │   ├── database.py  — SQLite 引擎与会话、DeclarativeBase、init_db()（12 表 + 签证类型种子）
+│   │   ├── api/
+│   │   │   ├── __init__.py  — 路由包声明
+│   │   │   ├── deps.py  — 鉴权依赖：current_user（role=user + 黑名单）/ current_admin（role=admin + admin_sessions 未 revoked）
+│   │   │   ├── routes.py  — 业务 4 个接口：health / entry-exit / applications / records
+│   │   │   ├── routes_auth.py  — 账户 4 个接口：register / login / me / logout
+│   │   │   └── routes_admin.py  — 官员 23 个接口：会话 / 列表详情 / 审核 / 签发 / 配置 / 管理
+│   │   ├── models/
+│   │   │   ├── __init__.py  — 模型包声明
+│   │   │   ├── schemas.py  — Pydantic 请求 / 响应模型，字段名对齐 docs/API-final.md §3
+│   │   │   └── tables.py  — 12 张 SQLAlchemy 表 + 签证类型种子常量 + 日期配置键 / 黑名单前缀常量
+│   │   └── services/
+│   │       ├── __init__.py  — 服务包声明
+│   │       ├── store.py  — 落库与三表联合查询、审计日志写入（write_audit 支持 actor）
+│   │       ├── numbering.py  — 四类编号生成与查库排重（TIA / TIA-ENTRY / TIA-UPDATE / TAP，最多 10 次）
+│   │       └── security.py  — JWT HS256 签发 / 校验（纯标准库）+ PBKDF2 口令哈希 + Bearer 头提取
+│   ├── data/
+│   │   └── .gitkeep  — SQLite 数据目录占位，tianora.db 运行时自动建
+│   ├── requirements.txt  — fastapi / uvicorn[standard] / pydantic / pydantic-settings / sqlalchemy
+│   ├── .env.example  — 环境变量样例，含 CORS 生产收紧说明 + AUTH_SECRET / AUTH_TOKEN_TTL_MINUTES / ADMIN_USERNAME / ADMIN_PASSWORD
+│   ├── Dockerfile  — python:3.11-slim，端口 7860，uvicorn app.main:app
+│   └── README.md  — 启动命令 / 接口清单（业务 4 + 账户 4 + 官员 23 = 31）/ 端口 / CORS / 鉴权 / 数据库说明
+├── docs/
+│   ├── ADMIN-SKELETON-final.md  — 后台骨架：8 页清单 / 侧边栏结构 / 样式类 / 四语家族 / 演示账号 / §6 TODO 索引（34 处已全部接入）/ 红线
+│   ├── API-final.md  — 前后端契约：编号体系、TODO 索引、payload 字段映射、落库裁定、§7 实现状态、§8 账户接口、§9 官员接口
+│   ├── BACKEND-TEST-NOTES-final.md  — TCW-001 + TCW-002 云端测试记录（2026-10-07）：环境 / 4 接口结果 / 字段名不符契约问题 / 转 TOW-LINK-001
+│   ├── CHANGELOG-ULTRA-final.md  — TOW-UPPER-ULTRA / -FIX 变更清单（编号 · 类型 · 文件 · 描述）
+│   ├── CLOUD-STUDIO-LOG-final.md  — 腾讯云 Cloud Studio 部署实录：环境 / 15 步时间线 / 关键路径 / 4 个坑 / 已通过项 / TOW-LINK-001 待办
+│   ├── CONTENT-REVIEW-final.md  — 已确认虚构内容清单（B-1 ~ B-15），TOW-CHANGE-001 的消费源
+│   ├── CONTENT-REVIEW-EXECUTED-final.md  — TOW-CHANGE-001 执行记录：已做 / 推迟 / 矛盾待裁定
+│   ├── DATABASE-final.md  — 数据库设计（已实现）：12 张表字段级结构 + 编号唯一性 + Supabase 迁移待办
+│   ├── DEPLOY-final.md  — 部署方案：GitHub Pages + HF Spaces(7860) + Supabase
+│   ├── DISCLAIMER-final.md  — 中英双语免责声明（权威版本）
+│   ├── ENGINEERING-LOG-final.md  — 工程日志：技术蓝图、决策时间线 D-001~D-055、变更日志、阶段规划
+│   ├── MANIFEST-final.md  — 产出物清单（TOW-ADMIN-002）：22 页 / 样式 / js / mock / locales / backend / docs / preview / 根目录 / 三个 zip / 总览 / Backlog
+│   ├── FILE-TREE-final.txt  — 与 HANDOFF §1 同源的纯文本目录树，供外部工具比对
+│   ├── HANDOFF-final.md  — 本文：交接说明（目录树 / 路径绑定 / 后端接入点 / 运行步骤 / 约定速查）
+│   ├── PRD-final.md  — 产品需求文档
+│   ├── PROJECT_STATE-final.md  — 锚点文件：项目标识 / 当前状态 / 关键约定 / 文件清单 / 遗留追踪 / 关键裁定
+│   ├── TASKS-final.md  — 任务清单：Phase A 封版 + TCW-001/002/003 已完成，Phase B 待办 TCW-004 Supabase 迁移 / TCW-005 PDF
+│   ├── UI-SKELETON-final.md  — 页面骨架与组件约定：22 页清单 / 共用结构 / i18n 机制 / 地区下拉 7 项 / 签证类型码 / TODO 契约（账户 + 官员已接入）/ 红线
+│   └── preview/
+│       └── index-preview.html  — 首页离线预览单文件（CSS / JS 已内联，仅视觉参考；其余页面不再生成预览）
+└── frontend/
+    ├── index.html  — 门户首页：官方横幅条 / 紧急公告 + 公告轮播 / 服务入口 / 数据条 / 快速查询 / FAQ / 关于 / 完整页脚
+    ├── register-guide.html  — 注册指南纯文字占位页
+    ├── register.html  — 身份注册及更新三子模块入口
+    ├── entry-card.html  — 入境卡四步表单（签证导入 → 填表 → 确认 → 回执）
+    ├── update.html  — 身份更新四步表单（签证核验 → 更新信息 → 确认 → 回执）
+    ├── apply.html  — 身份申请：三类型卡 → 同页表单 → 回执
+    ├── query.html  — 身份查询：输入编号 → 结果 / 未找到（无口令）
+    ├── naturalization.html  — 入籍申请占位页（未开放）
+    ├── faq.html  — 常见问题（5 问 5 答）
+    ├── about.html  — 关于本门户（§ 1 目的 / § 2 组织架构 / § 3 服务范围）
+    ├── accessibility.html  — 无障碍声明（§ 1 键盘操作 / § 2 表单报错 / § 3 语言）
+    ├── register-account.html  — 用户注册：邮箱 / 密码 / 确认 / 同意勾选（本地模拟，TOW-CHANGE-002）
+    ├── login.html  — 用户登录：邮箱 / 密码 + 忘记密码占位（未开放）
+    ├── my.html  — 我的：账号信息 + 本地记录列表（点击跳 query.html?tracking=）+ 退出登录
+    ├── admin-login.html  — 官员登录：用户名 / 密码 + 登录 + 忘记密码（未开放），本地模拟账号 admin / [removed historical demo credential]
+    ├── admin-dashboard.html  — 后台首页：欢迎语 + 退出顶栏 + 4 张统计卡（全 0）+ 最近操作（空）
+    ├── admin-queue.html  — 待审申请：筛选栏（类型 / 日期 / 地区）+ 表头 + 空状态
+    ├── admin-review.html  — 申请详情：申请人 / 申请信息占位 + 暂无附件 + 通过 / 驳回 / 补件 / 返回
+    ├── admin-reviews.html  — 已审列表：筛选栏 + 表头 + 空状态
+    ├── admin-issue.html  — 签证签发：编号检索 + 检索前占位 + PDF 占位区 + 签发 + 编号格式说明
+    ├── admin-config.html  — 系统配置 3 Tab：免签国 / 签证类型（静态 V/B/F/W/S/R）/ 日期设置
+    ├── admin-manage.html  — 管理员控制台 6 Tab：公告 / FAQ / 流程 / 数据库总览 / 审计日志 / 危险区
+    ├── css/
+    │   └── style.css  — 全站唯一样式文件，按 TOW-XXX 分块、仅追加
+    ├── js/
+    │   ├── i18n.js  — 四语引擎 + 内联 FALLBACK + replaceYear()，全局唯一语言入口
+    │   ├── config.js  — 后端地址配置（TOW-LINK-001），window.APP_CONFIG.getApiBase() / setApiBase()
+    │   ├── api.js  — 统一 fetch 工具（TOW-LINK-002），window.APP_API.request/get/post/patch/del，自动带 Authorization、5 秒超时、网络失败 status=0
+    │   └── mock/
+    │       ├── visas.js  — 虚构签证演示数据源，暴露 window.MOCK_VISAS.find()
+    └── locales/
+        ├── en.json  — 英文文案（默认语言，477 key）
+        ├── zh-CN.json  — 简体中文文案（477 key）
+        ├── zh-TW.json  — 繁體中文文案（477 key）
+        └── ja.json  — 日本語文案（477 key）

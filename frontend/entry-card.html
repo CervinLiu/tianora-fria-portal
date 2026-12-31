@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n-title="entrycard.page.title">Entry Card — Tianora FRIA Portal (Virtual)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg-decoration" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="lang-switch" id="langSwitch">
+      <button class="lang-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+        <span id="langLabel">EN</span>
+        <svg class="ico ico-xs" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4.5 6 8.5 10 4.5"/></svg>
+      </button>
+      <ul class="lang-menu" id="langMenu" hidden>
+        <li><button type="button" data-lang="en">English</button></li>
+        <li><button type="button" data-lang="zh-CN">简体中文</button></li>
+        <li><button type="button" data-lang="zh-TW">繁體中文</button></li>
+        <li><button type="button" data-lang="ja">日本語</button></li>
+      </ul>
+    </div>
+
+    <div class="title-block">
+      <h1 class="title-script">
+        Foreign Resident Identity Administration Portal
+      </h1>
+      <div class="title-rule" aria-hidden="true"></div>
+      <p class="title-agency">
+        Immigration Administration Bureau · Federal Ministry of Internal Affairs<br>
+        Federal Republic of Tianora (Virtual)
+      </p>
+      <p class="title-sub">
+        天安联邦共和国内政部出入境管理局——外国人境内身份管理网站<br>
+        天安聯邦共和國內政部出入境管理局——外國人境內身份管理網站<br>
+        天安連邦共和国内務省出入国管理局——外国人在留身分管理ポータル
+      </p>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="content-page">
+      <h2 class="content-heading" data-i18n="entrycard.heading">Entry Card</h2>
+
+      <ol class="step-nav" id="stepNav">
+        <li class="step-dot active" data-step="1">1</li>
+        <li class="step-dot" data-step="2">2</li>
+        <li class="step-dot" data-step="3">3</li>
+        <li class="step-dot" data-step="4">4</li>
+      </ol>
+
+      <!-- ============ Step 1 · Visa Import ============ -->
+      <section class="step-panel" id="step1">
+        <h3 class="step-title" data-i18n="entrycard.step1.title">Step 1 · Visa Import</h3>
+        <p class="step-desc" data-i18n="entrycard.step1.desc">Enter your visa number to import your information, or continue without a visa.</p>
+
+        <div class="form-group">
+          <label class="form-label" for="visaNumber" data-i18n="entrycard.field.visa_number">Visa Number</label>
+          <input class="form-input" id="visaNumber" type="text" autocomplete="off">
+        </div>
+
+        <p class="alert alert-error" id="msgNotFound" data-i18n="entrycard.msg.not_found" hidden>Visa number not found. Please check the number, or continue as visa-free.</p>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" id="btnSearch" type="button" data-i18n="entrycard.btn.search">Search</button>
+          <button class="btn btn-ghost" id="btnVisaFree" type="button" data-i18n="entrycard.btn.visafree">Visa-free, no visa</button>
+          <a class="btn btn-ghost" href="register.html" data-i18n="entrycard.btn.back_register">Back to Register &amp; Update</a>
+        </div>
+      </section>
+
+      <!-- ============ Step 2 · Entry Card Details ============ -->
+      <section class="step-panel" id="step2" hidden>
+        <h3 class="step-title" data-i18n="entrycard.step2.title">Step 2 · Entry Card Details</h3>
+
+        <p class="alert alert-ok" id="msgFound" data-i18n="entrycard.msg.found" hidden>Visa information imported. Some fields are now locked as read-only.</p>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="fPassport" data-i18n="entrycard.field.passport_no">Passport Number</label>
+            <input class="form-input" id="fPassport" type="text" autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="fName" data-i18n="entrycard.field.full_name">Full Name</label>
+            <input class="form-input" id="fName" type="text" autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="fNationality" data-i18n="entrycard.field.nationality">Nationality</label>
+            <input class="form-input" id="fNationality" type="text" autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="fDob" data-i18n="entrycard.field.dob">Date of Birth</label>
+            <input class="form-input" id="fDob" type="date">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="fArrival" data-i18n="entrycard.field.arrival_airport">Arrival Airport</label>
+            <input class="form-input" id="fArrival" type="text" autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="fDeparture" data-i18n="entrycard.field.departure_airport">Departure Airport</label>
+            <input class="form-input" id="fDeparture" type="text" autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="fFlight" data-i18n="entrycard.field.flight_no">Flight Number</label>
+            <input class="form-input" id="fFlight" type="text" autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="fPhone" data-i18n="entrycard.field.phone">Contact Phone</label>
+            <input class="form-input" id="fPhone" type="tel" autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="fEmail" data-i18n="entrycard.field.email">Email</label>
+            <input class="form-input" id="fEmail" type="email" autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="fTravelRegion" data-i18n="entrycard.field.travel_region">Travel Region</label>
+            <select class="form-input" id="fTravelRegion" aria-describedby="regionSpecialHint">
+              <option value="" data-i18n="region.select" selected>— Please select —</option>
+              <option value="other" data-i18n="region.other">Other Region</option>
+              <option value="guangan" data-i18n="region.guangan">Guang'an Circuit</option>
+              <option value="free-island" data-i18n="region.free-island">Free Island Special Administrative Region</option>
+              <option value="singapore-sa" data-i18n="region.singapore-sa">Singapore South Asia Special Administrative Region</option>
+              <option value="socialist-union" data-i18n="region.socialist-union">Socialist Union within the Federation</option>
+              <option value="beian" data-i18n="region.beian">Kingdom of Beian</option>
+              <option value="nanan" data-i18n="region.nanan">Nanan Symbiotic Republic</option>
+            </select>
+          </div>
+          <div class="form-group form-group-wide">
+            <label class="form-label" for="fAddress" data-i18n="entrycard.field.address">Address in Country</label>
+            <input class="form-input" id="fAddress" type="text" autocomplete="off">
+          </div>
+          <div class="form-group form-group-wide region-special" id="regionSpecialBox" hidden>
+            <p class="region-hint" id="regionSpecialHint" data-i18n="region.special_notice">Special regions are processed under a separate procedure, which is not available on this portal.</p>
+            <button class="btn btn-ghost" id="btnSpecialRegion" type="button" data-i18n="region.special_action">Continue with Special Region Procedure</button>
+            <p class="alert alert-error" id="msgSpecialRegion" data-i18n="common.msg.not_open" role="alert" hidden>This project is not yet open.</p>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-ghost" id="btnStep2Back" type="button" data-i18n="entrycard.btn.back">Back to Edit</button>
+          <button class="btn btn-primary" id="btnToConfirm" type="button" data-i18n="entrycard.btn.next">Next</button>
+        </div>
+      </section>
+
+      <!-- ============ Step 3 · Confirmation ============ -->
+      <section class="step-panel" id="step3" hidden>
+        <h3 class="step-title" data-i18n="entrycard.step3.title">Step 3 · Confirmation</h3>
+        <p class="step-desc" data-i18n="common.msg.review_notice">Please review the information below before submitting.</p>
+
+        <dl class="review-list">
+          <div class="review-row">
+            <dt data-i18n="entrycard.field.passport_no">Passport Number</dt>
+            <dd id="rPassport"></dd>
+          </div>
+          <div class="review-row">
+            <dt data-i18n="entrycard.field.full_name">Full Name</dt>
+            <dd id="rName"></dd>
+          </div>
+          <div class="review-row">
+            <dt data-i18n="entrycard.field.nationality">Nationality</dt>
+            <dd id="rNationality"></dd>
+          </div>
+          <div class="review-row">
+            <dt data-i18n="entrycard.field.dob">Date of Birth</dt>
+            <dd id="rDob"></dd>
+          </div>
+          <div class="review-row">
+            <dt data-i18n="entrycard.field.arrival_airport">Arrival Airport</dt>
+            <dd id="rArrival"></dd>
+          </div>
+          <div class="review-row">
+            <dt data-i18n="entrycard.field.departure_airport">Departure Airport</dt>
+            <dd id="rDeparture"></dd>
+          </div>
+          <div class="review-row">
+            <dt data-i18n="entrycard.field.flight_no">Flight Number</dt>
+            <dd id="rFlight"></dd>
+          </div>
+          <div class="review-row">
+            <dt data-i18n="entrycard.field.phone">Contact Phone</dt>
+            <dd id="rPhone"></dd>
+          </div>
+          <div class="review-row">
+            <dt data-i18n="entrycard.field.email">Email</dt>
+            <dd id="rEmail"></dd>
+          </div>
+          <div class="review-row">
+            <dt data-i18n="entrycard.field.travel_region">Travel Region</dt>
+            <dd id="rTravelRegion"></dd>
+          </div>
+          <div class="review-row">
+            <dt data-i18n="entrycard.field.address">Address in Country</dt>
+            <dd id="rAddress"></dd>
+          </div>
+        </dl>
+
+        <div class="form-actions">
+          <button class="btn btn-ghost" id="btnStep3Back" type="button" data-i18n="entrycard.btn.back">Back to Edit</button>
+          <button class="btn btn-primary" id="btnSubmit" type="button" data-i18n="entrycard.btn.submit">Submit</button>
+        </div>
+      </section>
+
+      <!-- ============ Step 4 · Submitted ============ -->
+      <section class="step-panel" id="step4" hidden>
+        <h3 class="step-title" id="step4Title" data-i18n="entrycard.step4.title">Step 4 · Submitted</h3>
+
+        <div class="receipt-card">
+          <p class="receipt-title" id="submissionTitle" data-i18n="entrycard.msg.success_title">Entry record submitted.</p>
+          <p class="receipt-number" id="receiptNumber">
+            <span class="receipt-label" data-i18n="entrycard.receipt.label">Entry Record Number</span>
+            <strong id="receiptNo" class="receipt-code">—</strong>
+          </p>
+          <p class="receipt-note" id="successNote" data-i18n="entrycard.msg.success_note">This record is virtual demonstration content. It has no legal effect.</p>
+          <p class="receipt-title" id="submissionFailure" data-i18n="common.msg.submission_failed" hidden>Submission failed.</p>
+          <p class="receipt-note" id="offlineNote" hidden>
+            <span data-i18n="common.msg.offline_fallback">No local copy was saved. Please retry when the service is available.</span>
+            <span data-i18n="common.msg.offline_fallback_hint">No application number was issued.</span>
+          </p>
+          <p class="receipt-badge" data-i18n="common.receipt.note">VIRTUAL / FICTIONAL — demonstration use only</p>
+        </div>
+
+        <div class="form-actions">
+          <a class="btn btn-primary" href="index.html" data-i18n="common.btn.home">← Back to Home</a>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- 校验提示文案源：隐藏容器，由 i18n 填充当前语言文案，供页面 JS 动态读取 -->
+  <div class="i18n-source" hidden>
+    <span id="vRequired" data-i18n="validation.required"></span>
+    <span id="vEmail" data-i18n="validation.email"></span>
+    <span id="vPhone" data-i18n="validation.phone"></span>
+    <span id="vSelect" data-i18n="validation.select"></span>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-info">
+      <div class="footer-col">
+        <h3 class="footer-col-title" data-i18n="footer.nav">Information</h3>
+        <ul class="footer-links">
+          <li><a href="register-guide.html" data-i18n="footer.link.guide">Registration Guide</a></li>
+          <li><a href="register.html" data-i18n="footer.link.register_service">Register &amp; Update</a></li>
+          <li><a href="query.html" data-i18n="footer.link.query">Identity Query</a></li>
+          <li><a href="faq.html" data-i18n="footer.link.faq">FAQ</a></li>
+          <li><a href="about.html" data-i18n="footer.link.about">About</a></li>
+          <li><a href="accessibility.html" data-i18n="footer.link.a11y">Accessibility</a></li>
+
+          <li><a href="login.html" data-i18n="footer.link.login">Sign In</a></li>
+          <li><a href="register-account.html" data-i18n="footer.link.register">Create Account</a></li>
+          <li><a href="my.html" data-i18n="footer.link.my">My Account</a></li>        </ul>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-col-title" data-i18n="footer.hours">Service Hours</h3>
+        <p class="footer-col-text" data-i18n="footer.hours.value">Monday to Friday 09:00–17:00 (fictional)</p>
+        <h3 class="footer-col-title" data-i18n="footer.contact">Contact</h3>
+        <p class="footer-col-text" data-i18n="footer.contact.value">+000 0000 0000 (fictional)</p>
+        <h3 class="footer-col-title" data-i18n="footer.address">Office</h3>
+        <p class="footer-col-text" data-i18n="footer.address.value">1 Federal Avenue, Central District (fictional)</p>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-col-title" data-i18n="footer.legal">Legal Basis</h3>
+        <p class="footer-col-text" data-i18n="footer.legal.value">Foreign Resident Identity Administration Act (fictional)</p>
+        <h3 class="footer-col-title" data-i18n="footer.a11y">Accessibility Statement</h3>
+        <p class="footer-col-text"><a href="accessibility.html" data-i18n="footer.link.a11y">Accessibility</a></p>
+        <dl class="footer-meta-list">
+          <dt data-i18n="footer.archive">Archive No.</dt>
+          <dd data-i18n="footer.archive.value">Not assigned</dd>
+          <dt data-i18n="footer.effective">Effective</dt>
+          <dd data-i18n="footer.effective.value">2026-01-01</dd>
+          <dt data-i18n="footer.version">Version</dt>
+          <dd data-i18n="footer.version.value">1.0.0 Aether</dd>
+        </dl>
+      </div>
+    </div>
+
+    <p class="disclaimer" data-i18n="footer.disclaimer">
+      VIRTUAL / FICTIONAL — This website is a fictional worldbuilding project
+      for technical demonstration only. Do not upload real documents.
+    </p>
+    <p class="footer-copyright">
+      © {year} Central Federal Government of the Federal Republic of Tianora (Virtual)<br>
+      天安联邦共和国中央联邦政府（虚拟）
+    </p>
+    <p class="footer-copyright" data-i18n="footer.real_copyright">
+      © {year} Glory Chronicles of Celestial Empire (GCCE) · The Virtual United Nations (TVUN) · CVST Studio — All rights reserved
+    </p>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/mock/visas.js"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    var FIELDS = [
+      ['fPassport', 'rPassport'],
+      ['fName', 'rName'],
+      ['fNationality', 'rNationality'],
+      ['fDob', 'rDob'],
+      ['fArrival', 'rArrival'],
+      ['fDeparture', 'rDeparture'],
+      ['fFlight', 'rFlight'],
+      ['fPhone', 'rPhone'],
+      ['fEmail', 'rEmail'],
+      ['fTravelRegion', 'rTravelRegion'],
+      ['fAddress', 'rAddress']
+    ];
+
+    var IMPORT_FIELDS = ['fPassport', 'fName', 'fNationality'];
+
+    // 下拉类字段：空值用 vSelect 提示，而非 vRequired
+    var SELECT_FIELDS = ['fTravelRegion'];
+
+    // TOW-CHANGE-002：6 个特殊地区码，均走「特殊地区流程」占位，不进入下一步
+    var SPECIAL_REGIONS = [
+      'guangan', 'free-island', 'singapore-sa',
+      'socialist-union', 'beian', 'nanan'
+    ];
+
+    var REQUIRED_FIELDS = FIELDS.map(function (pair) { return pair[0]; })
+      .filter(function (id) { return SELECT_FIELDS.indexOf(id) === -1; });
+
+    function isValidEmail(value) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+    }
+
+    function isValidPhone(value) {
+      return /^[0-9+\- ]+$/.test(value);
+    }
+
+    function clearFieldErrors(root) {
+      Array.prototype.forEach.call(root.querySelectorAll('.field-error'), function (el) {
+        el.hidden = true;
+      });
+    }
+
+    function hideFieldError(fieldId) {
+      var el = document.getElementById(fieldId);
+      if (!el) return;
+      var group = el.closest('.form-group');
+      if (!group) return;
+      var err = group.querySelector('.field-error');
+      if (err) err.hidden = true;
+      el.removeAttribute('aria-invalid');
+    }
+
+    function showFieldError(fieldId, messageSourceId) {
+      var el = document.getElementById(fieldId);
+      if (!el) return null;
+      var group = el.closest('.form-group');
+      if (!group) return null;
+
+      var err = group.querySelector('.field-error');
+      if (!err) {
+        err = document.createElement('p');
+        err.className = 'field-error';
+        group.appendChild(err);
+      }
+      var source = document.getElementById(messageSourceId);
+      err.textContent = source ? source.textContent : '';
+      err.hidden = false;
+      // 无障碍：报错对读屏可感知，并与输入控件建立关联
+      err.setAttribute('role', 'alert');
+      err.id = fieldId + '-error';
+      el.setAttribute('aria-invalid', 'true');
+      el.setAttribute('aria-describedby', err.id);
+      return el;
+    }
+
+    function validateStep2() {
+      var root = document.getElementById('step2');
+      clearFieldErrors(root);
+      var firstInvalid = null;
+
+      REQUIRED_FIELDS.forEach(function (id) {
+        var el = document.getElementById(id);
+        if (!el.value.trim()) {
+          var target = showFieldError(id, 'vRequired');
+          if (!firstInvalid) firstInvalid = target || el;
+        }
+      });
+
+      SELECT_FIELDS.forEach(function (id) {
+        var select = document.getElementById(id);
+        if (!select.value.trim()) {
+          var selectTarget = showFieldError(id, 'vSelect');
+          if (!firstInvalid) firstInvalid = selectTarget || select;
+        }
+      });
+
+      // 特殊地区流程未开放：阻止进入下一步，提示复用 region.special_notice
+      var travelRegionEl = document.getElementById('fTravelRegion');
+      if (SPECIAL_REGIONS.indexOf(travelRegionEl.value) !== -1) {
+        document.getElementById('regionSpecialBox').hidden = false;
+        var specialTarget = showFieldError('fTravelRegion', 'regionSpecialHint');
+        if (!firstInvalid) firstInvalid = specialTarget || travelRegionEl;
+      }
+
+      var email = document.getElementById('fEmail');
+      if (email.value.trim() && !isValidEmail(email.value.trim())) {
+        var emailTarget = showFieldError('fEmail', 'vEmail');
+        if (!firstInvalid) firstInvalid = emailTarget || email;
+      }
+
+      var phone = document.getElementById('fPhone');
+      if (phone.value.trim() && !isValidPhone(phone.value.trim())) {
+        var phoneTarget = showFieldError('fPhone', 'vPhone');
+        if (!firstInvalid) firstInvalid = phoneTarget || phone;
+      }
+
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return false;
+      }
+      return true;
+    }
+
+    function show(step) {
+      for (var i = 1; i <= 4; i++) {
+        document.getElementById('step' + i).hidden = (i !== step);
+      }
+      Array.prototype.forEach.call(document.querySelectorAll('.step-dot'), function (dot) {
+        dot.classList.toggle('active', Number(dot.getAttribute('data-step')) <= step);
+      });
+    }
+
+    function setImportedReadonly(locked) {
+      IMPORT_FIELDS.forEach(function (id) {
+        var el = document.getElementById(id);
+        el.readOnly = locked;
+      });
+    }
+
+    function applyImportedVisa(record) {
+      document.getElementById('fPassport').value = record.passport_no;
+      document.getElementById('fName').value = record.full_name;
+      document.getElementById('fNationality').value = record.nationality;
+      setImportedReadonly(true);
+      document.getElementById('msgFound').hidden = false;
+    }
+
+    function optionLabel(select) {
+      var opt = select.options[select.selectedIndex];
+      return opt ? opt.textContent : '';
+    }
+
+    function fillReview() {
+      FIELDS.forEach(function (pair) {
+        var input = document.getElementById(pair[0]);
+        var value = SELECT_FIELDS.indexOf(pair[0]) !== -1 ? optionLabel(input) : input.value;
+        document.getElementById(pair[1]).textContent = value ? value : '—';
+      });
+    }
+
+
+
+    function findVisa(visaNumber) {
+      if (!window.MOCK_VISAS || typeof window.MOCK_VISAS.find !== 'function') return null;
+      return window.MOCK_VISAS.find(visaNumber);
+    }
+
+    document.getElementById('btnSearch').addEventListener('click', function () {
+      var record = findVisa(document.getElementById('visaNumber').value);
+
+      if (!record) {
+        document.getElementById('msgNotFound').hidden = false;
+        return;
+      }
+
+      document.getElementById('msgNotFound').hidden = true;
+      applyImportedVisa(record);
+      show(2);
+    });
+
+    document.getElementById('btnVisaFree').addEventListener('click', function () {
+      document.getElementById('msgNotFound').hidden = true;
+      document.getElementById('msgFound').hidden = true;
+      setImportedReadonly(false);
+      show(2);
+    });
+
+    document.getElementById('btnStep2Back').addEventListener('click', function () {
+      show(1);
+    });
+
+    document.getElementById('btnToConfirm').addEventListener('click', function () {
+      if (!validateStep2()) return;
+      fillReview();
+      show(3);
+    });
+
+    document.getElementById('btnStep3Back').addEventListener('click', function () {
+      show(2);
+    });
+
+    // Server-only submission: failed requests are not cached in this browser.
+    function apiRequest(path, method, body) {
+      var base = (window.APP_CONFIG && typeof window.APP_CONFIG.getApiBase === 'function')
+        ? window.APP_CONFIG.getApiBase() : '';
+      if (!base) return Promise.reject(new Error('no-api-base'));
+
+      var ctrl = (typeof AbortController === 'function') ? new AbortController() : null;
+      var timeout = (window.APP_CONFIG && window.APP_CONFIG.timeoutMs) || 5000;
+      var init = { method: method, headers: { 'Content-Type': 'application/json' } };
+      if (body !== undefined) init.body = JSON.stringify(body);
+      if (ctrl) init.signal = ctrl.signal;
+
+      var timed = new Promise(function (resolve, reject) {
+        setTimeout(function () {
+          if (ctrl) { try { ctrl.abort(); } catch (e) {} }
+          reject(new Error('timeout'));
+        }, timeout);
+      });
+
+      return Promise.race([fetch(base + path, init), timed]).then(function (res) {
+        if (!res.ok) throw new Error('http-' + res.status);
+        return res.json();
+      });
+    }
+
+
+
+    function showOfflineNote(offline) {
+      var note = document.getElementById('offlineNote');
+      if (note) note.hidden = !offline;
+    }
+
+    // POST /api/v1/entry-exit —— 请求体按 docs/API.md §3.1（data.fXxx）
+    function submitEntryExit() {
+      var data = {};
+      FIELDS.forEach(function (pair) {
+        data[pair[0]] = document.getElementById(pair[0]).value.trim();
+      });
+      var payload = {
+        type: 'entry',
+        holder_name: document.getElementById('fName').value.trim(),
+        submitted_at: new Date().toISOString(),
+        data: data,
+        passport_no: data.fPassport || '', full_name: data.fName || '',
+        nationality: data.fNationality || '', date_of_birth: data.fDob || '',
+        arrival_airport: data.fArrival || '', departure_airport: data.fDeparture || '',
+        flight_no: data.fFlight || '', phone: data.fPhone || '', email: data.fEmail || '',
+        travel_region: data.fTravelRegion || '', address_in_country: data.fAddress || ''
+      };
+      return apiRequest('/api/v1/entry-exit', 'POST', payload).then(function (body) {
+        if (!body || !body.tracking_number) throw new Error('missing-server-number');
+        document.getElementById('receiptNo').textContent = body.tracking_number;
+        showOfflineNote(false);
+      }).catch(function () {
+        document.getElementById('receiptNo').textContent = '';
+        document.getElementById('submissionTitle').hidden = true;
+        document.getElementById('receiptNumber').hidden = true;
+        document.getElementById('successNote').hidden = true;
+        var stepTitle = document.getElementById('step4Title');
+        if (stepTitle) stepTitle.hidden = true;
+        document.getElementById('submissionFailure').hidden = false;
+        showOfflineNote(true);
+      });
+    }
+
+    document.getElementById('btnSubmit').addEventListener('click', function () {
+      document.getElementById('receiptNo').textContent = '';
+      document.getElementById('submissionTitle').hidden = false;
+      document.getElementById('receiptNumber').hidden = false;
+      document.getElementById('successNote').hidden = false;
+      document.getElementById('submissionFailure').hidden = true;
+      var stepTitle = document.getElementById('step4Title');
+      if (stepTitle) stepTitle.hidden = false;
+      showOfflineNote(false);
+      show(4);
+      submitEntryExit();
+    });
+
+    REQUIRED_FIELDS.concat(SELECT_FIELDS).forEach(function (id) {
+      var el = document.getElementById(id);
+      el.addEventListener('input', function () { hideFieldError(id); });
+      el.addEventListener('change', function () { hideFieldError(id); });
+    });
+
+    // 特殊地区：显示提示 + 占位按钮；点击占位按钮给出"项目未开放"
+    var travelRegion = document.getElementById('fTravelRegion');
+    var specialBox = document.getElementById('regionSpecialBox');
+    var specialMsg = document.getElementById('msgSpecialRegion');
+
+    function syncSpecialRegion() {
+      var isSpecial = SPECIAL_REGIONS.indexOf(travelRegion.value) !== -1;
+      specialBox.hidden = !isSpecial;
+      if (!isSpecial) specialMsg.hidden = true;
+    }
+
+    travelRegion.addEventListener('change', syncSpecialRegion);
+    document.getElementById('btnSpecialRegion').addEventListener('click', function () {
+      specialMsg.hidden = false;
+    });
+    syncSpecialRegion();
+
+    // 切语后重绘确认页的地区显示（沿用 query.html 的源容器监听模式）
+    var sourceBox = document.querySelector('.i18n-source');
+    if (sourceBox && window.MutationObserver) {
+      new MutationObserver(function () {
+        if (!document.getElementById('step3').hidden) fillReview();
+      }).observe(sourceBox, { childList: true, characterData: true, subtree: true });
+    }
+
+    show(1);
+  })();
+  </script>
+</body>
+</html>

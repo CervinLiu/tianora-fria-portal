@@ -1,0 +1,4716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n-title="site.title">Tianora FRIA Portal (Virtual)</title>
+  <meta name="description" content="VIRTUAL / FICTIONAL — Tianora Foreign Resident Identity Administration Portal, a fictional worldbuilding project for technical demonstration only.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+  .preview-bar {
+    position: relative;
+    z-index: 9;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    align-items: baseline;
+    justify-content: center;
+    padding: 10px 16px;
+    background: linear-gradient(90deg, rgba(200, 90, 70, 0.30), rgba(200, 90, 70, 0.08));
+    border-bottom: 1px solid rgba(200, 90, 70, 0.55);
+    color: #f3ddd6;
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-align: center;
+  }
+  .preview-bar span { font-size: 11px; color: #e5a99b; letter-spacing: 0.04em; }
+  </style>
+<style>
+:root {
+  --bg-dark: #0a1428;
+  --bg-darker: #060d1a;
+  --gold: #c9a227;
+  --gold-light: #e8c968;
+  --gold-dim: rgba(201, 162, 39, 0.3);
+  --text-primary: #f0e6d2;
+  --text-secondary: #b8a882;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { min-height: 100%; }
+
+body {
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  background: linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-darker) 100%);
+  color: var(--text-primary);
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.bg-decoration {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 75% 45% at 50% 0%, rgba(201, 162, 39, 0.30) 0%, rgba(201, 162, 39, 0.07) 38%, transparent 68%),
+    radial-gradient(ellipse 65% 40% at 50% 100%, rgba(201, 162, 39, 0.18) 0%, rgba(201, 162, 39, 0.05) 42%, transparent 72%),
+    radial-gradient(ellipse 110% 70% at 50% 28%, rgba(232, 201, 104, 0.06) 0%, transparent 65%);
+  z-index: 0;
+}
+
+.site-header {
+  position: relative;
+  z-index: 1;
+  padding: 40px 20px 30px;
+  text-align: center;
+}
+
+.lang-switch {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  text-align: right;
+}
+
+.lang-btn {
+  background: rgba(201, 162, 39, 0.1);
+  border: 1px solid var(--gold-dim);
+  color: var(--gold-light);
+  padding: 8px 14px;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.lang-btn:hover {
+  background: rgba(201, 162, 39, 0.2);
+  border-color: var(--gold);
+}
+
+.title-block {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.title-script {
+  font-family: 'Cinzel Decorative', serif;
+  font-weight: 700;
+  font-size: clamp(20px, 3vw, 36px);
+  line-height: 1.35;
+  color: var(--gold-light);
+  letter-spacing: 0.015em;
+  text-shadow: 0 0 24px rgba(201, 162, 39, 0.35);
+}
+
+.title-rule {
+  position: relative;
+  width: 180px;
+  height: 1px;
+  margin: 18px auto 14px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.title-rule::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+
+.title-agency {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(10px, 1.25vw, 13px);
+  line-height: 1.9;
+  color: var(--gold);
+  letter-spacing: 0.14em;
+}
+
+.title-sub {
+  margin-top: 12px;
+  font-size: clamp(12px, 1.5vw, 15px);
+  line-height: 2;
+  color: var(--text-secondary);
+  letter-spacing: 0.05em;
+}
+
+.site-main {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.announcement {
+  background: rgba(10, 20, 40, 0.6);
+  border: 1px solid var(--gold-dim);
+  border-radius: 6px;
+  padding: 24px 28px;
+  margin-bottom: 40px;
+}
+
+.announcement-title {
+  font-family: 'Cinzel', serif;
+  color: var(--gold);
+  font-size: 20px;
+  margin-bottom: 16px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--gold-dim);
+  padding-bottom: 10px;
+}
+
+.announcement-list { list-style: none; }
+
+.announcement-list li {
+  padding: 10px 0;
+  border-bottom: 1px dashed rgba(201, 162, 39, 0.15);
+  display: flex;
+  gap: 16px;
+  font-size: 15px;
+}
+
+.announcement-list li:last-child { border-bottom: none; }
+
+.announcement-date {
+  color: var(--gold);
+  font-family: 'Cinzel', serif;
+  flex-shrink: 0;
+  font-size: 13px;
+}
+
+.announcement-text { color: var(--text-primary); }
+
+.entry-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+@media (max-width: 768px) {
+  .entry-grid { grid-template-columns: 1fr; }
+}
+
+.entry-card {
+  display: block;
+  background: rgba(10, 20, 40, 0.6);
+  border: 1px solid var(--gold-dim);
+  border-radius: 6px;
+  padding: 32px 24px;
+  text-decoration: none;
+  color: inherit;
+  text-align: center;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.entry-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0.6;
+}
+
+.entry-card:hover {
+  border-color: var(--gold);
+  background: rgba(201, 162, 39, 0.08);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.entry-icon {
+  font-size: 36px;
+  margin-bottom: 16px;
+}
+
+.entry-title {
+  font-family: 'Cinzel', serif;
+  color: var(--gold-light);
+  font-size: 18px;
+  margin-bottom: 10px;
+  letter-spacing: 0.05em;
+}
+
+.entry-desc {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.site-footer {
+  position: relative;
+  z-index: 1;
+  margin-top: 60px;
+  padding: 24px 20px;
+  border-top: 1px solid var(--gold-dim);
+  text-align: center;
+}
+
+.disclaimer {
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.8;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.lang-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 4px;
+  background: rgba(10, 20, 40, 0.96);
+  border: 1px solid var(--gold-dim);
+  border-radius: 4px;
+  min-width: 140px;
+  padding: 4px 0;
+  list-style: none;
+  z-index: 10;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.lang-menu[hidden] {
+  display: none;
+}
+
+.lang-menu li {
+  margin: 0;
+}
+
+.lang-menu li button {
+  display: block;
+  width: 100%;
+  padding: 8px 16px;
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lang-menu li button:hover {
+  background: rgba(201, 162, 39, 0.15);
+  color: var(--gold-light);
+}
+
+.lang-menu li button.active {
+  color: var(--gold-light);
+  background: rgba(201, 162, 39, 0.1);
+}
+
+.content-page {
+  background: rgba(10, 20, 40, 0.6);
+  border: 1px solid var(--gold-dim);
+  border-radius: 6px;
+  padding: 32px 28px;
+}
+
+.content-heading {
+  font-family: 'Cinzel', serif;
+  color: var(--gold-light);
+  font-size: clamp(18px, 2.2vw, 22px);
+  letter-spacing: 0.05em;
+  line-height: 1.5;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--gold-dim);
+}
+
+.content-notice {
+  margin-top: 20px;
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.back-home {
+  display: inline-block;
+  margin-top: 32px;
+  padding: 10px 18px;
+  background: rgba(201, 162, 39, 0.06);
+  border: 1px solid var(--gold-dim);
+  border-radius: 4px;
+  color: var(--gold-light);
+  text-decoration: none;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  transition: all 0.2s;
+}
+
+.back-home:hover {
+  border-color: var(--gold);
+  background: rgba(201, 162, 39, 0.16);
+}
+
+@media (max-width: 768px) {
+  .content-page { padding: 24px 20px; }
+}
+
+/* ===== TOW-006: entry card ---- requirement D ===== */
+
+.content-page .entry-grid { margin-top: 24px; }
+
+/* ===== TOW-006: entry card form / steps / receipt ===== */
+
+.step-nav {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  list-style: none;
+  margin: 24px 0 28px;
+}
+
+.step-dot {
+  width: 32px;
+  height: 32px;
+  line-height: 30px;
+  text-align: center;
+  border: 1px solid var(--gold-dim);
+  border-radius: 50%;
+  color: var(--text-secondary);
+  font-family: 'Cinzel', serif;
+  font-size: 14px;
+  background: rgba(10, 20, 40, 0.6);
+}
+
+.step-dot.active {
+  border-color: var(--gold);
+  color: var(--gold-light);
+  background: rgba(201, 162, 39, 0.12);
+}
+
+.step-title {
+  font-family: 'Cinzel', serif;
+  color: var(--gold-light);
+  font-size: 18px;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+
+.step-desc {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px 20px;
+}
+
+.form-group { display: flex; flex-direction: column; }
+
+.form-group-wide { grid-column: 1 / -1; }
+
+.form-label {
+  color: var(--gold);
+  font-family: 'Cinzel', serif;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+
+.form-input {
+  background: rgba(6, 13, 26, 0.8);
+  border: 1px solid var(--gold-dim);
+  border-radius: 4px;
+  padding: 10px 12px;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(201, 162, 39, 0.15);
+}
+
+.form-input[readonly] {
+  color: var(--text-secondary);
+  background: rgba(201, 162, 39, 0.06);
+  cursor: not-allowed;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 4px;
+  font-family: 'Cinzel', serif;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background: rgba(201, 162, 39, 0.16);
+  border: 1px solid var(--gold);
+  color: var(--gold-light);
+}
+
+.btn-primary:hover {
+  background: rgba(201, 162, 39, 0.28);
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--gold-dim);
+  color: var(--text-secondary);
+}
+
+.btn-ghost:hover {
+  border-color: var(--gold);
+  color: var(--gold-light);
+}
+
+.alert {
+  border-radius: 4px;
+  padding: 10px 14px;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-top: 12px;
+}
+
+.alert-error {
+  border: 1px solid rgba(200, 90, 70, 0.5);
+  background: rgba(200, 90, 70, 0.12);
+  color: #e5a99b;
+}
+
+.alert-ok {
+  border: 1px solid var(--gold-dim);
+  background: rgba(201, 162, 39, 0.1);
+  color: var(--gold-light);
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.review-list { margin-top: 8px; }
+
+.review-row {
+  display: flex;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px dashed rgba(201, 162, 39, 0.15);
+}
+
+.review-row dt {
+  flex: 0 0 40%;
+  color: var(--gold);
+  font-family: 'Cinzel', serif;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
+.review-row dd {
+  flex: 1;
+  color: var(--text-primary);
+  font-size: 14px;
+  word-break: break-all;
+}
+
+.receipt-card {
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+  padding: 28px;
+  background: rgba(201, 162, 39, 0.06);
+  text-align: center;
+}
+
+.receipt-title {
+  font-family: 'Cinzel', serif;
+  color: var(--gold-light);
+  font-size: 18px;
+  letter-spacing: 0.05em;
+  margin-bottom: 20px;
+}
+
+.receipt-number { margin-bottom: 16px; }
+
+.receipt-label {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  margin-bottom: 6px;
+}
+
+.receipt-code {
+  font-family: 'Cinzel', serif;
+  color: var(--gold-light);
+  font-size: clamp(18px, 2.4vw, 24px);
+  letter-spacing: 0.08em;
+}
+
+.receipt-note {
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.receipt-badge {
+  margin-top: 12px;
+  color: var(--gold);
+  font-family: 'Cinzel', serif;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+}
+
+@media (max-width: 768px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .review-row { flex-direction: column; gap: 4px; }
+  .review-row dt { flex: none; }
+  .step-panel .btn { width: 100%; text-align: center; }
+}
+
+/* ===== TOW-007: single-column stack / readonly block / select / textarea ===== */
+
+/* 作者样式中的 display 规则（.form-group / .review-row 等）会覆盖 UA 的 [hidden]，
+   此处显式兜底，确保 hidden 属性对所有带 display 的元素生效 */
+[hidden] {
+  display: none !important;
+}
+
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 4px;
+}
+
+.readonly-block {
+  border: 1px dashed var(--gold-dim);
+  border-radius: 4px;
+  padding: 16px 18px;
+  margin-bottom: 24px;
+}
+
+.block-title {
+  color: var(--gold);
+  font-family: 'Cinzel', serif;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  margin-bottom: 14px;
+}
+
+select.form-input {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 36px;
+  cursor: pointer;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--gold) 50%),
+    linear-gradient(135deg, var(--gold) 50%, transparent 50%);
+  background-position: calc(100% - 20px) 19px, calc(100% - 15px) 19px;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+select.form-input option {
+  background: #0a1428;
+  color: var(--text-primary);
+}
+
+textarea.form-input {
+  min-height: 96px;
+  line-height: 1.7;
+  resize: vertical;
+}
+
+/* ===== TOW-008: footer copyright / apply page ===== */
+
+.footer-copyright {
+  color: var(--text-secondary);
+  font-size: 11px;
+  line-height: 1.7;
+  max-width: 800px;
+  margin: 6px auto 0;
+}
+
+.apply-type-head {
+  border-left: 2px solid var(--gold);
+  padding: 6px 0 6px 14px;
+  margin-bottom: 24px;
+}
+
+.apply-type-head .block-title {
+  margin-bottom: 4px;
+}
+
+.apply-type-name {
+  display: block;
+  color: var(--gold-light);
+  font-family: 'Cinzel', serif;
+  font-size: 16px;
+  letter-spacing: 0.05em;
+}
+
+.field-section {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px dashed rgba(201, 162, 39, 0.2);
+}
+
+.field-section .block-title {
+  margin-bottom: 16px;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+}
+
+/* ===== TOW-009: 表单校验错误提示 ===== */
+/* 沿用既有 alert-error 暖红色系，不引入新色相 */
+.field-error {
+  color: #e5a99b;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 6px 0 0;
+}
+
+/* ===== TOW-009: query page ===== */
+
+.query-panel {
+  margin-top: 28px;
+}
+
+.query-card {
+  border: 1px solid var(--gold-dim);
+  background: rgba(10, 20, 40, 0.6);
+  border-radius: 2px;
+  padding: 24px 22px;
+  max-width: 640px;
+}
+
+.query-hints {
+  margin-top: 26px;
+  max-width: 640px;
+}
+
+.hint-list {
+  list-style: none;
+  margin-top: 10px;
+}
+
+.hint-list li {
+  position: relative;
+  padding-left: 16px;
+  margin-bottom: 6px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.hint-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 6px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.query-note {
+  margin-top: 12px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.query-result-head {
+  border-left: 2px solid var(--gold);
+  padding: 4px 0 4px 14px;
+  margin-bottom: 24px;
+}
+
+.query-source {
+  margin-top: 10px;
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.query-block {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px dashed rgba(201, 162, 39, 0.2);
+  overflow-x: auto;
+}
+
+.query-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  font-size: 13px;
+  min-width: 460px;
+}
+
+.query-table th {
+  text-align: left;
+  color: var(--gold);
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  padding: 8px 14px 8px 0;
+  border-bottom: 1px solid var(--gold-dim);
+  white-space: nowrap;
+}
+
+.query-table td {
+  padding: 10px 14px 10px 0;
+  color: var(--text-primary);
+  border-bottom: 1px solid rgba(201, 162, 39, 0.1);
+  vertical-align: top;
+  word-break: break-word;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 10px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.status-pending {
+  border: 1px solid rgba(201, 162, 39, 0.5);
+  background: rgba(201, 162, 39, 0.12);
+  color: var(--gold-light);
+}
+
+.status-reviewing {
+  border: 1px solid rgba(90, 150, 220, 0.5);
+  background: rgba(90, 150, 220, 0.12);
+  color: #9dc0ec;
+}
+
+.status-approved {
+  border: 1px solid rgba(80, 180, 120, 0.5);
+  background: rgba(80, 180, 120, 0.12);
+  color: #86d3a6;
+}
+
+.status-rejected {
+  border: 1px solid rgba(200, 90, 70, 0.5);
+  background: rgba(200, 90, 70, 0.12);
+  color: #e5a99b;
+}
+
+.status-interview {
+  border: 1px solid rgba(170, 120, 220, 0.5);
+  background: rgba(170, 120, 220, 0.12);
+  color: #c8a8ea;
+}
+
+@media (max-width: 768px) {
+  .query-card { padding: 20px 16px; }
+
+  .query-table { font-size: 12px; min-width: 400px; }
+
+  .query-table th,
+  .query-table td { padding-right: 10px; }
+}
+
+/* 隐藏的动态文案源容器，不参与布局 */
+.i18n-source {
+  display: none;
+}
+
+/* ===== TOW-010: 首页附加入口链接 / 入籍申请占位页 ===== */
+
+.extra-link {
+  margin-top: 24px;
+  text-align: center;
+}
+
+.extra-link a {
+  color: var(--text-secondary);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  border-bottom: 1px dotted var(--gold-dim);
+  padding-bottom: 2px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.extra-link a:hover,
+.extra-link a:focus {
+  color: var(--gold-light);
+  border-bottom-color: var(--gold);
+}
+
+.unavailable-notice {
+  margin-top: 20px;
+  padding: 14px 18px;
+  border: 1px solid var(--gold-dim);
+  border-left: 2px solid var(--gold);
+  background: rgba(201, 162, 39, 0.08);
+  color: var(--gold-light);
+  font-family: 'Cinzel', serif;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+
+/* ===== TOW-010-UPPER: 地区字段与特殊地区占位 ===== */
+.region-special {
+  border: 1px solid var(--gold-dim);
+  border-left: 2px solid var(--gold);
+  background: rgba(201, 162, 39, 0.06);
+  border-radius: 4px;
+  padding: 14px 16px;
+  margin-top: 4px;
+}
+
+.region-hint {
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0 0 12px;
+}
+
+.region-special .btn {
+  font-size: 12px;
+  padding: 8px 16px;
+}
+
+.region-special .alert {
+  margin-top: 12px;
+  margin-bottom: 0;
+}
+
+/* ===== TOW-010-UPPER: 响应式断点补充（平板 / 超大屏） ===== */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .entry-grid { grid-template-columns: repeat(2, 1fr); }
+  .announcement { padding: 20px 24px; }
+  .step-panel { padding: 24px 20px; }
+}
+
+@media (min-width: 1600px) {
+  .site-main { max-width: 1240px; padding: 28px; }
+  .title-block { max-width: 1000px; }
+  .form-grid { gap: 18px 28px; }
+}
+
+/* ===== TOW-UPPER-ULTRA: 去玩具化视觉重构 ===== */
+
+/* --- 内联图标基线（替代全部 emoji） --- */
+/* 描边统一由 CSS 控制，SVG 不内联 fill/stroke；
+   父级与直接子元素一并声明，避免继承丢失时回落为浏览器默认黑色填充 */
+.ico,
+.ico > * {
+  fill: none;
+  stroke: currentColor;
+}
+
+.ico {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  vertical-align: -3px;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ico-xs { width: 10px; height: 10px; vertical-align: 0; }
+
+.ico-xs,
+.ico-xs > * { stroke-width: 2; }
+
+.ico-lg { width: 40px; height: 40px; vertical-align: 0; }
+
+.ico-lg,
+.ico-lg > * { stroke-width: 1.4; }
+
+.ico-alert { width: 18px; height: 18px; vertical-align: -3px; }
+
+.lang-btn .ico { margin-right: 2px; }
+
+.lang-btn .ico-xs { margin-left: 4px; opacity: 0.75; }
+
+.entry-icon {
+  font-size: 0;
+  line-height: 0;
+  color: var(--gold);
+  margin-bottom: 14px;
+  display: block;
+}
+
+/* 仅供读屏器 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* PLACEHOLDER: National emblem — user-provided asset */
+
+/* --- 官方横幅条 --- */
+.portal-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding: 12px 18px;
+  margin-bottom: 28px;
+  border: 1px solid var(--gold-dim);
+  border-left: 3px solid var(--gold);
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(201, 162, 39, 0.10), rgba(10, 20, 40, 0.55) 45%);
+}
+
+.banner-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.banner-office {
+  font-family: 'Cinzel', serif;
+  color: var(--gold-light);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+
+.banner-tag {
+  padding: 2px 8px;
+  border: 1px solid var(--gold-dim);
+  border-radius: 2px;
+  color: var(--gold);
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+}
+
+.banner-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.banner-status { display: flex; align-items: center; gap: 7px; }
+
+.banner-status-label { letter-spacing: 0.08em; }
+
+.banner-status-value { color: var(--text-primary); }
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold-light);
+  box-shadow: 0 0 0 0 rgba(232, 201, 104, 0.55);
+  animation: statusPulse 2.4s ease-out infinite;
+}
+
+@keyframes statusPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(232, 201, 104, 0.5); }
+  70%  { box-shadow: 0 0 0 7px rgba(232, 201, 104, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(232, 201, 104, 0); }
+}
+
+.banner-sep { width: 1px; height: 16px; background: var(--gold-dim); }
+
+.banner-date-wrap { display: flex; align-items: center; gap: 7px; }
+
+.banner-date-label { letter-spacing: 0.08em; }
+
+.banner-date {
+  font-family: 'Cinzel', serif;
+  color: var(--gold-light);
+  letter-spacing: 0.06em;
+}
+
+/* --- 分区标题 --- */
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+  font-family: 'Cinzel', serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.section-head::before {
+  content: '';
+  width: 22px;
+  height: 1px;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+.section-head::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold-dim), transparent);
+}
+
+.section-head-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* --- 公告区 --- */
+.notice-panel {
+  border: 1px solid var(--gold-dim);
+  border-radius: 2px;
+  background: rgba(10, 20, 40, 0.6);
+  padding: 20px 22px;
+  margin-bottom: 36px;
+}
+
+.notice-panel .section-head { margin-bottom: 14px; }
+
+.notice-urgent {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid rgba(200, 90, 70, 0.35);
+  border-left: 2px solid #c85a46;
+  border-radius: 2px;
+  background: rgba(200, 90, 70, 0.09);
+  margin-bottom: 14px;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.notice-urgent .ico-alert { color: #e5a99b; flex-shrink: 0; }
+
+.notice-tag {
+  padding: 1px 8px;
+  border-radius: 2px;
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+}
+
+.notice-tag-urgent {
+  border: 1px solid rgba(200, 90, 70, 0.6);
+  background: rgba(200, 90, 70, 0.16);
+  color: #e5a99b;
+}
+
+.notice-date {
+  font-family: 'Cinzel', serif;
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  flex-shrink: 0;
+}
+
+.notice-text { flex: 1; min-width: 200px; line-height: 1.7; }
+
+.notice-carousel { border-top: 1px dashed rgba(201, 162, 39, 0.18); padding-top: 12px; }
+
+.notice-track { min-height: 26px; }
+
+.notice-slide {
+  display: flex;
+  gap: 14px;
+  padding: 6px 2px;
+  font-size: 14px;
+  line-height: 1.7;
+  animation: slideFade 0.4s ease both;
+}
+
+@keyframes slideFade {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.notice-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.notice-btn {
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--gold-dim);
+  border-radius: 50%;
+  color: var(--gold);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.notice-btn:hover,
+.notice-btn:focus-visible {
+  border-color: var(--gold);
+  background: rgba(201, 162, 39, 0.14);
+  color: var(--gold-light);
+}
+
+.notice-btn:active { transform: scale(0.92); }
+
+.notice-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+  margin-left: auto;
+}
+
+.notice-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 1px solid var(--gold-dim);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.notice-dot.is-active {
+  background: var(--gold);
+  border-color: var(--gold);
+  transform: scale(1.15);
+}
+
+/* --- 服务卡片增强 --- */
+.entry-card { padding: 30px 22px 24px; }
+
+.entry-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 2px 8px;
+  border-radius: 2px;
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.entry-badge-open {
+  border: 1px solid rgba(80, 180, 120, 0.5);
+  background: rgba(80, 180, 120, 0.12);
+  color: #86d3a6;
+}
+
+.entry-badge-ref {
+  border: 1px solid var(--gold-dim);
+  background: rgba(201, 162, 39, 0.10);
+  color: var(--gold-light);
+}
+
+.entry-meta {
+  display: block;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(201, 162, 39, 0.22);
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  line-height: 1.6;
+}
+
+.entry-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 38%;
+  background: linear-gradient(100deg, transparent, rgba(232, 201, 104, 0.16), transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.entry-card:hover::after,
+.entry-card:focus-visible::after {
+  opacity: 1;
+  animation: cardSweep 0.75s ease;
+}
+
+@keyframes cardSweep {
+  from { transform: translateX(-160%) skewX(-18deg); }
+  to   { transform: translateX(360%) skewX(-18deg); }
+}
+
+/* --- 数据条 --- */
+.stat-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  margin: 28px 0 0;
+  border: 1px solid var(--gold-dim);
+  border-radius: 2px;
+  background: var(--gold-dim);
+  overflow: hidden;
+}
+
+.stat-cell {
+  background: rgba(10, 20, 40, 0.78);
+  padding: 16px 14px;
+  text-align: center;
+}
+
+.stat-value {
+  display: block;
+  font-family: 'Cinzel', serif;
+  color: var(--gold-light);
+  font-size: 20px;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+}
+
+.stat-label {
+  display: block;
+  margin-top: 6px;
+  color: var(--text-secondary);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+
+/* --- 快速查询 --- */
+.portal-section { margin-top: 40px; }
+
+.quick-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-start;
+  max-width: 640px;
+}
+
+.quick-input { flex: 1 1 280px; min-width: 200px; }
+
+/* --- FAQ --- */
+.faq-list { max-width: 900px; }
+
+.faq-item {
+  padding: 16px 0;
+  border-bottom: 1px dashed rgba(201, 162, 39, 0.18);
+}
+
+.faq-item:first-child { border-top: 1px dashed rgba(201, 162, 39, 0.18); }
+
+.faq-q {
+  color: var(--gold-light);
+  font-family: 'Cinzel', serif;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  line-height: 1.6;
+  padding-left: 20px;
+  position: relative;
+}
+
+.faq-q::before {
+  content: 'Q';
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+
+.faq-a {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  position: relative;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.faq-a::before {
+  content: 'A';
+  position: absolute;
+  left: 0;
+  top: 2px;
+  color: var(--gold-dim);
+  font-family: 'Cinzel', serif;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+
+.section-more { margin-top: 18px; }
+
+.section-more a,
+.footer-links a {
+  color: var(--text-secondary);
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  border-bottom: 1px dotted var(--gold-dim);
+  padding-bottom: 2px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.section-more a:hover,
+.section-more a:focus,
+.footer-links a:hover,
+.footer-links a:focus {
+  color: var(--gold-light);
+  border-bottom-color: var(--gold);
+}
+
+/* --- 关于区 --- */
+.about-section .about-grid {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  padding: 20px 22px;
+  border: 1px solid var(--gold-dim);
+  border-left: 2px solid var(--gold);
+  border-radius: 2px;
+  background: rgba(10, 20, 40, 0.6);
+}
+
+.about-text {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 2;
+}
+
+/* --- 内容页排版层次 --- */
+.content-block {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px dashed rgba(201, 162, 39, 0.2);
+}
+
+.content-subhead {
+  color: var(--gold);
+  font-family: 'Cinzel', serif;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  margin-bottom: 10px;
+}
+
+.content-body {
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 2;
+}
+
+.notice-quote {
+  margin-top: 26px;
+  padding: 14px 18px;
+  border-left: 2px solid var(--gold);
+  background: rgba(201, 162, 39, 0.06);
+  color: var(--gold-light);
+  font-size: 13px;
+  line-height: 1.8;
+  letter-spacing: 0.04em;
+}
+
+/* --- 表单字段编号 F-01 / F-02 --- */
+.form-grid,
+.form-stack { counter-reset: fieldno; }
+
+.form-group > .form-label::before {
+  counter-increment: fieldno;
+  content: 'F-' counter(fieldno, decimal-leading-zero) '  ';
+  color: rgba(201, 162, 39, 0.6);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+
+/* PLACEHOLDER: Official seal — user-provided asset */
+
+/* --- 微交互：按钮按压 / 聚焦辉光 / 步骤切换 --- */
+.btn:active { transform: translateY(1px); }
+
+.btn:focus-visible,
+.notice-btn:focus-visible,
+.entry-card:focus-visible,
+a:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(232, 201, 104, 0.45);
+}
+
+.form-input:focus {
+  box-shadow: 0 0 0 2px rgba(232, 201, 104, 0.22), 0 0 14px rgba(201, 162, 39, 0.18);
+}
+
+.step-panel { animation: stepIn 0.3s ease both; }
+
+@keyframes stepIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.step-dot { transition: all 0.25s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* --- 页脚信息区 --- */
+.footer-info {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px 32px;
+  max-width: 1000px;
+  margin: 0 auto 22px;
+  padding-bottom: 20px;
+  border-bottom: 1px dashed rgba(201, 162, 39, 0.18);
+  text-align: left;
+}
+
+.footer-col-title {
+  color: var(--gold);
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.footer-col-title + .footer-col-title,
+.footer-col-text + .footer-col-title,
+.footer-meta-list + .footer-col-title { margin-top: 14px; }
+
+.footer-col-text {
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.footer-links { list-style: none; }
+
+.footer-links li { margin-bottom: 5px; }
+
+.footer-meta-list {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  margin-top: 14px;
+  font-size: 11px;
+}
+
+.footer-meta-list dt {
+  color: var(--text-secondary);
+  letter-spacing: 0.06em;
+}
+
+.footer-meta-list dd {
+  color: var(--gold-light);
+  font-family: 'Cinzel', serif;
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 768px) {
+  .stat-strip { grid-template-columns: repeat(2, 1fr); }
+  .footer-info { grid-template-columns: 1fr; gap: 18px; }
+  .portal-banner { flex-direction: column; align-items: flex-start; }
+  .banner-meta { flex-wrap: wrap; gap: 10px; }
+  .notice-dots { margin-left: 0; }
+  .about-section .about-grid { flex-direction: column; align-items: center; text-align: center; }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .footer-info { grid-template-columns: repeat(2, 1fr); }
+  .stat-strip { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* --- 打印样式（受理凭证 / 公告留存） --- */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #1a1a1a !important;
+  }
+
+  .bg-decoration,
+  .lang-switch,
+  .notice-controls,
+  .stat-strip,
+  .step-nav,
+  .form-actions,
+  .extra-link,
+  .back-home,
+  .section-more,
+  .notice-panel .section-head::after { display: none !important; }
+
+  .site-header,
+  .site-main,
+  .site-footer { background: #ffffff !important; }
+
+  .notice-slide[hidden] { display: flex !important; }
+
+  .title-script,
+  .content-heading,
+  .section-head,
+  .entry-title,
+  .receipt-title,
+  .stat-value,
+  .banner-office { color: #6b5510 !important; }
+
+  .title-agency,
+  .form-label,
+  .block-title,
+  .faq-q,
+  .footer-col-title,
+  .notice-date,
+  .announcement-date,
+  .receipt-code,
+  .content-subhead,
+  .receipt-badge { color: #7a6318 !important; }
+
+  .title-sub,
+  .entry-desc,
+  .entry-meta,
+  .content-body,
+  .content-notice,
+  .faq-a,
+  .about-text,
+  .disclaimer,
+  .footer-copyright,
+  .footer-col-text,
+  .region-hint,
+  .query-note,
+  .notice-text { color: #333333 !important; }
+
+  .portal-banner,
+  .notice-panel,
+  .entry-card,
+  .content-page,
+  .receipt-card,
+  .query-card,
+  .readonly-block,
+  .region-special,
+  .notice-quote {
+    background: #ffffff !important;
+    border-color: #b99b2a !important;
+    box-shadow: none !important;
+  }
+
+  .entry-card,
+  .receipt-card,
+  .query-card,
+  .notice-item,
+  .faq-item { break-inside: avoid; }
+
+  a { color: #6b5510 !important; text-decoration: none !important; }
+}
+
+/* --- 补齐 class 定义：页脚列基线 --- */
+.footer-col { min-width: 0; }
+
+/* ===== TOW-CHANGE-001: 首页顶部独立公告（Open Tianora 版本公告） ===== */
+.notice-banner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid rgba(201, 162, 39, 0.38);
+  border-left: 2px solid var(--gold);
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(201, 162, 39, 0.12), rgba(201, 162, 39, 0.04));
+  margin-bottom: 12px;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.notice-tag-info {
+  border: 1px solid rgba(201, 162, 39, 0.6);
+  background: rgba(201, 162, 39, 0.16);
+  color: var(--gold-light);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notice-banner { transition: none; }
+}
+
+@media print {
+  .notice-banner {
+    background: #ffffff !important;
+    border-color: #b99b2a !important;
+    box-shadow: none !important;
+  }
+  .notice-tag-info {
+    border-color: #b99b2a !important;
+    background: #ffffff !important;
+    color: #6b5510 !important;
+  }
+}
+
+/* ===== TOW-CHANGE-002: 用户账户页（注册 / 登录 / 我的） ===== */
+.content-subheading {
+  margin: 28px 0 12px;
+  font-family: var(--font-display, "Cinzel", serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--gold-light, #e8c968);
+  letter-spacing: .04em;
+}
+
+.auth-switch {
+  margin-top: 20px;
+  font-size: .92rem;
+  color: var(--text-dim, #9fb0c8);
+}
+
+.auth-switch a {
+  color: var(--gold, #c9a227);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.auth-switch a:hover,
+.auth-switch a:focus {
+  border-bottom-color: var(--gold, #c9a227);
+}
+
+.form-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: .92rem;
+  line-height: 1.6;
+  color: var(--text-dim, #9fb0c8);
+  cursor: pointer;
+}
+
+.form-check input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
+  accent-color: var(--gold, #c9a227);
+  flex: none;
+}
+
+.record-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.record-item {
+  margin: 0;
+}
+
+.record-link {
+  display: grid;
+  grid-template-columns: minmax(180px, 1.4fr) minmax(90px, .8fr) minmax(100px, 1fr) minmax(140px, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 12px 16px;
+  border: 1px solid rgba(201, 162, 39, .28);
+  border-left: 3px solid var(--gold, #c9a227);
+  border-radius: 4px;
+  background: linear-gradient(135deg, rgba(201, 162, 39, .07), rgba(10, 20, 40, .35));
+  text-decoration: none;
+  transition: background .2s ease, border-color .2s ease;
+}
+
+.record-link:hover,
+.record-link:focus {
+  background: linear-gradient(135deg, rgba(201, 162, 39, .16), rgba(10, 20, 40, .5));
+  border-color: var(--gold, #c9a227);
+}
+
+.record-tracking {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: .92rem;
+  color: var(--gold-light, #e8c968);
+  word-break: break-all;
+}
+
+.record-type,
+.record-name,
+.record-time {
+  font-size: .88rem;
+  color: var(--text-dim, #9fb0c8);
+}
+
+.record-empty {
+  margin: 16px 0 0;
+  padding: 18px;
+  border: 1px dashed rgba(201, 162, 39, .3);
+  border-radius: 4px;
+  font-size: .92rem;
+  color: var(--text-dim, #9fb0c8);
+  text-align: center;
+}
+
+@media (max-width: 720px) {
+  .record-link {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+
+@media print {
+  .record-link,
+  .form-check {
+    background: none;
+    border-color: #999;
+  }
+}
+
+/* ===== TOW-CHANGE-002: 首页顶部账户入口 ===== */
+.account-nav {
+  position: absolute;
+  top: 26px;
+  right: 150px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.account-link {
+  color: var(--gold-light);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.account-link:hover,
+.account-link:focus {
+  border-bottom-color: var(--gold);
+}
+
+.account-sep {
+  color: var(--gold-dim);
+}
+
+@media (max-width: 720px) {
+  .account-nav {
+    right: auto;
+    left: 20px;
+  }
+}
+
+@media print {
+  .account-nav {
+    display: none;
+  }
+}
+
+/* ===== TOW-ADMIN-001: 官员 / 管理员后台骨架样式 ===== */
+
+.admin-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+/* --- 侧边栏 --- */
+.admin-sidebar {
+  flex: 0 0 220px;
+  width: 220px;
+  position: sticky;
+  top: 20px;
+  padding: 18px 14px;
+  border: 1px solid var(--gold-dim);
+  border-radius: 6px;
+  background: rgba(6, 13, 26, 0.55);
+}
+
+.admin-sidebar-brand {
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  padding: 0 10px 12px;
+  border-bottom: 1px solid var(--gold-dim);
+  margin-bottom: 10px;
+}
+
+.admin-sidebar-menu {
+  list-style: none;
+}
+
+.admin-sidebar-item {
+  margin-bottom: 2px;
+}
+
+.admin-sidebar-item > a {
+  display: block;
+  padding: 10px 12px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-left: 2px solid transparent;
+  border-radius: 3px;
+  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.admin-sidebar-item > a:hover,
+.admin-sidebar-item > a:focus {
+  color: var(--text-primary);
+  background: rgba(201, 162, 39, 0.08);
+  outline: none;
+}
+
+.admin-sidebar-item.active > a {
+  color: var(--gold-light);
+  border-left-color: var(--gold);
+  background: rgba(201, 162, 39, 0.12);
+  font-weight: 600;
+}
+
+.admin-sidebar-logout {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--gold-dim);
+}
+
+.admin-sidebar-logout > a {
+  color: var(--text-secondary);
+}
+
+.admin-hamburger {
+  display: none;
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 9px 12px;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--text-primary);
+  background: rgba(201, 162, 39, 0.08);
+  border: 1px solid var(--gold-dim);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.admin-hamburger .ico {
+  vertical-align: -3px;
+  margin-right: 6px;
+}
+
+/* --- 主区 --- */
+.admin-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.admin-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  border: 1px solid var(--gold-dim);
+  border-radius: 6px;
+  background: rgba(6, 13, 26, 0.55);
+}
+
+.admin-welcome {
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+
+.admin-welcome strong {
+  color: var(--gold-light);
+  font-weight: 600;
+}
+
+/* --- 统计卡 --- */
+.admin-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+  margin: 18px 0 24px;
+}
+
+.admin-stat-card {
+  padding: 16px 14px;
+  border: 1px solid var(--gold-dim);
+  border-radius: 6px;
+  background: rgba(6, 13, 26, 0.5);
+  text-align: center;
+}
+
+.admin-stat-label {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.admin-stat-value {
+  font-family: 'Cinzel Decorative', 'Cinzel', serif;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--gold-light);
+  line-height: 1.1;
+}
+
+/* --- 表格 --- */
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.admin-table-head {
+  background: rgba(201, 162, 39, 0.10);
+  border: 1px solid var(--gold-dim);
+}
+
+.admin-table-head th {
+  padding: 10px 12px;
+  text-align: left;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  border-bottom: 1px solid var(--gold-dim);
+}
+
+.admin-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(201, 162, 39, 0.18);
+  color: var(--text-primary);
+}
+
+.admin-table-empty {
+  padding: 22px 12px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  border: 1px dashed var(--gold-dim);
+  border-radius: 6px;
+  background: rgba(6, 13, 26, 0.4);
+  text-align: center;
+  margin-top: 12px;
+}
+
+/* --- 筛选栏 --- */
+.admin-filter-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  margin: 14px 0 18px;
+  border: 1px solid var(--gold-dim);
+  border-radius: 6px;
+  background: rgba(6, 13, 26, 0.5);
+}
+
+.admin-filter-bar .form-group {
+  margin-bottom: 0;
+  min-width: 150px;
+}
+
+/* --- Tab --- */
+.admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--gold-dim);
+}
+
+.admin-tab {
+  padding: 9px 16px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 1px solid var(--gold-dim);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.admin-tab:hover {
+  color: var(--text-primary);
+  background: rgba(201, 162, 39, 0.08);
+}
+
+.admin-tab.active {
+  color: var(--bg-darker);
+  background: var(--gold);
+  border-color: var(--gold);
+  font-weight: 600;
+}
+
+.admin-tab-panel {
+  margin-top: 6px;
+}
+
+/* --- 操作按钮 --- */
+.admin-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 20px 0 12px;
+}
+
+.admin-action-btn {
+  padding: 10px 18px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--bg-darker);
+  background: var(--gold);
+  border: 1px solid var(--gold);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s ease, opacity 0.2s ease;
+}
+
+.admin-action-btn:hover {
+  opacity: 0.85;
+}
+
+.admin-action-approve {
+  background: #2f7d5b;
+  border-color: #2f7d5b;
+  color: var(--text-primary);
+}
+
+.admin-action-reject {
+  background: #8c2f2f;
+  border-color: #8c2f2f;
+  color: var(--text-primary);
+}
+
+.admin-action-info {
+  background: transparent;
+  border-color: var(--gold);
+  color: var(--gold-light);
+}
+
+.admin-danger-btn {
+  padding: 10px 18px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #f0e6d2;
+  background: transparent;
+  border: 1px solid #8c2f2f;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.admin-danger-btn:hover {
+  background: rgba(140, 47, 47, 0.25);
+}
+
+/* --- 备注面板 --- */
+.admin-note-panel {
+  padding: 16px;
+  margin: 12px 0;
+  border: 1px solid var(--gold-dim);
+  border-left: 3px solid var(--gold);
+  border-radius: 4px;
+  background: rgba(6, 13, 26, 0.55);
+}
+
+/* --- PDF 占位区 --- */
+.admin-pdf-area {
+  margin: 16px 0;
+  padding: 40px 20px;
+  min-height: 180px;
+  text-align: center;
+  border: 1px dashed var(--gold-dim);
+  border-radius: 6px;
+  background: rgba(6, 13, 26, 0.45);
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.admin-pdf-note {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* --- 首页伪装入口：看起来像坏掉的链接 --- */
+.footer-link-decoy,
+.footer-link-decoy:link,
+.footer-link-decoy:visited,
+.footer-link-decoy:hover,
+.footer-link-decoy:focus,
+.footer-link-decoy:active {
+  color: var(--text-secondary);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* --- 响应式 --- */
+@media (max-width: 900px) {
+  .admin-layout {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .admin-sidebar {
+    position: static;
+    flex: none;
+    width: 100%;
+    padding: 12px;
+  }
+
+  .admin-hamburger {
+    display: block;
+  }
+
+  .admin-sidebar-menu {
+    display: none;
+  }
+
+  .admin-sidebar.is-open .admin-sidebar-menu {
+    display: block;
+    margin-top: 10px;
+  }
+
+  .admin-stat-value {
+    font-size: 26px;
+  }
+}
+
+@media print {
+  .admin-sidebar,
+  .admin-topbar,
+  .admin-hamburger,
+  .admin-tabs,
+  .admin-actions,
+  .admin-filter-bar {
+    display: none;
+  }
+
+  .admin-layout {
+    display: block;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <div class="preview-bar" role="note">
+    <strong>这是离线预览版，仅供视觉参考，非正式交付物</strong>
+    <span>Offline preview — visual reference only, not a deliverable</span>
+  </div>
+  <div class="bg-decoration" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="lang-switch" id="langSwitch">
+      <button class="lang-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+        <span id="langLabel">EN</span>
+        <svg class="ico ico-xs" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4.5 6 8.5 10 4.5"/></svg>
+      </button>
+      <ul class="lang-menu" id="langMenu" hidden>
+        <li><button type="button" data-lang="en">English</button></li>
+        <li><button type="button" data-lang="zh-CN">简体中文</button></li>
+        <li><button type="button" data-lang="zh-TW">繁體中文</button></li>
+        <li><button type="button" data-lang="ja">日本語</button></li>
+      </ul>
+    </div>
+
+    <div class="account-nav">
+      <a class="account-link" href="../frontend/login.html" data-i18n="footer.link.login">Sign In</a>
+      <span class="account-sep" aria-hidden="true">/</span>
+      <a class="account-link" href="../frontend/register-account.html" data-i18n="footer.link.register">Create Account</a>
+    </div>
+
+    <div class="title-block">
+      <h1 class="title-script">
+        Foreign Resident Identity Administration Portal
+      </h1>
+      <div class="title-rule" aria-hidden="true"></div>
+      <p class="title-agency">
+        Immigration Administration Bureau · Federal Ministry of Internal Affairs<br>
+        Federal Republic of Tianora (Virtual)
+      </p>
+      <p class="title-sub">
+        天安联邦共和国内政部出入境管理局——外国人境内身份管理网站<br>
+        天安聯邦共和國內政部出入境管理局——外國人境內身份管理網站<br>
+        天安連邦共和国内務省出入国管理局——外国人在留身分管理ポータル
+      </p>
+    </div>
+  </header>
+
+  <main class="site-main">
+
+    <!-- ===== 官方横幅条 ===== -->
+    <div class="portal-banner">
+      <div class="banner-brand">
+        <!-- PLACEHOLDER: National emblem — user-provided asset to be inserted -->
+        <span class="banner-office" data-i18n="portal.banner.office">Immigration Administration Bureau · Federal Ministry of Internal Affairs</span>
+        <span class="banner-tag" data-i18n="portal.banner.tag">VIRTUAL / FICTIONAL</span>
+      </div>
+      <div class="banner-meta">
+        <span class="banner-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="banner-status-label" data-i18n="portal.banner.status">Service Status</span>
+          <span class="banner-status-value" data-i18n="portal.banner.status_normal">All services operating normally</span>
+        </span>
+        <span class="banner-sep" aria-hidden="true"></span>
+        <span class="banner-date-wrap">
+          <span class="banner-date-label" data-i18n="portal.banner.date">System Date</span>
+          <time class="banner-date" id="bannerDate">—</time>
+        </span>
+      </div>
+    </div>
+
+    <!-- ===== 公告区：紧急置顶 + 轮播 ===== -->
+    <section class="notice-panel" aria-labelledby="noticeHeading">
+      <h2 class="section-head" id="noticeHeading">
+        <span class="section-head-text" data-i18n="announcement.title">Announcements</span>
+      </h2>
+
+      <div class="notice-banner">
+        <span class="notice-tag notice-tag-info" data-i18n="portal.notice.banner_tag">Update</span>
+        <span class="notice-text" data-i18n="announcement.banner">The Foreign Resident Identity Administration Portal is now open for use.</span>
+      </div>
+
+      <div class="notice-urgent">
+        <svg class="ico ico-alert" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12 3 22 20H2z"/><path d="M12 9v6"/><path d="M12 17.6v.1"/>
+        </svg>
+        <span class="notice-tag notice-tag-urgent" data-i18n="portal.notice.urgent">Urgent</span>
+        <time class="notice-date" datetime="2026-09-28">2026-09-28</time>
+        <span class="notice-text" data-i18n="announcement.urgent">Portal maintenance window on Saturday 00:00–04:00 (fictional).</span>
+      </div>
+
+      <div class="notice-carousel" id="noticeCarousel">
+        <div class="notice-track" id="noticeTrack" aria-live="polite">
+          <div class="notice-slide is-active">
+            <time class="notice-date" datetime="2026-10-11">2026-10-11</time>
+            <span class="notice-text" data-i18n="announcement.1">Welcome to the Tianora FRIA Portal. This is a fictional demonstration website.</span>
+          </div>
+          <div class="notice-slide" hidden>
+            <time class="notice-date" datetime="2026-10-12">2026-10-12</time>
+            <span class="notice-text" data-i18n="announcement.2">New visa application categories are now available.</span>
+          </div>
+          <div class="notice-slide" hidden>
+            <time class="notice-date" datetime="2026-10-13">2026-10-13</time>
+            <span class="notice-text" data-i18n="announcement.3">Scheduled system maintenance notice.</span>
+          </div>
+          <div class="notice-slide" hidden>
+            <time class="notice-date" datetime="2026-10-14">2026-10-14</time>
+            <span class="notice-text" data-i18n="announcement.4">Identity update is mandatory once a year. Update before your next arrival.</span>
+          </div>
+        </div>
+        <div class="notice-controls">
+          <button class="notice-btn" type="button" id="noticePrev">
+            <svg class="ico ico-xs" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M8 2 4 6l4 4"/></svg>
+            <span class="sr-only" data-i18n="portal.notice.prev">Previous announcement</span>
+          </button>
+          <button class="notice-btn" type="button" id="noticeToggle" aria-pressed="false">
+            <svg class="ico ico-xs" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.5 2v8M8.5 2v8"/></svg>
+            <span class="sr-only" id="noticeTogglePause" data-i18n="portal.notice.pause">Pause rotation</span>
+            <span class="sr-only" id="noticeTogglePlay" data-i18n="portal.notice.play" hidden>Resume rotation</span>
+          </button>
+          <button class="notice-btn" type="button" id="noticeNext">
+            <svg class="ico ico-xs" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4 2l4 4-4 4"/></svg>
+            <span class="sr-only" data-i18n="portal.notice.next">Next announcement</span>
+          </button>
+          <ul class="notice-dots" id="noticeDots"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Part I · 服务入口 ===== -->
+    <section class="portal-section" aria-labelledby="servicesHeading">
+      <h2 class="section-head" id="servicesHeading">
+        <span class="section-head-text" data-i18n="portal.section.services">Part I · Services</span>
+      </h2>
+
+      <div class="entry-grid">
+        <a class="entry-card" href="../frontend/register-guide.html">
+          <span class="entry-badge entry-badge-ref" data-i18n="portal.service.reference">Reference</span>
+          <span class="entry-icon">
+            <svg class="ico ico-lg" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+              <rect x="12" y="6" width="24" height="32" rx="2"/>
+              <path d="M18 15h12M18 21h12M18 27h12M18 33h8"/>
+            </svg>
+          </span>
+          <h3 class="entry-title" data-i18n="entry.guide.title">Registration Guide</h3>
+          <p class="entry-desc" data-i18n="entry.guide.desc">Materials and procedures for identity registration</p>
+          <span class="entry-meta" data-i18n="entry.guide.meta">Reference only · no submission required</span>
+        </a>
+
+        <a class="entry-card" href="../frontend/register.html">
+          <span class="entry-badge entry-badge-open" data-i18n="portal.service.open">Accepting</span>
+          <span class="entry-icon">
+            <svg class="ico ico-lg" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+              <rect x="10" y="8" width="28" height="34" rx="3"/>
+              <circle cx="24" cy="22" r="6"/>
+              <path d="M15 34c2.6-3.2 5.6-4.8 9-4.8s6.4 1.6 9 4.8"/>
+            </svg>
+          </span>
+          <h3 class="entry-title" data-i18n="entry.register.title">Register &amp; Update</h3>
+          <p class="entry-desc" data-i18n="entry.register.desc">Entry card, identity update, and applications</p>
+          <span class="entry-meta" data-i18n="entry.register.meta">Within 3 working days · 4 to 6 documents</span>
+        </a>
+
+        <a class="entry-card" href="../frontend/query.html">
+          <span class="entry-badge entry-badge-open" data-i18n="portal.service.open">Accepting</span>
+          <span class="entry-icon">
+            <svg class="ico ico-lg" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+              <circle cx="21" cy="21" r="11"/><path d="M29 29l9 9"/>
+            </svg>
+          </span>
+          <h3 class="entry-title" data-i18n="entry.query.title">Identity Query</h3>
+          <p class="entry-desc" data-i18n="entry.query.desc">Check your visas, permits, and application status</p>
+          <span class="entry-meta" data-i18n="entry.query.meta">Immediate · no password required</span>
+        </a>
+      </div>
+
+      <p class="extra-link">
+        <a href="../frontend/naturalization.html" data-i18n="entry.naturalization">入籍申请（暂未开放）</a>
+      </p>
+    </section>
+
+    <!-- ===== 数据条 ===== -->
+    <section class="stat-strip" aria-label="Portal statistics">
+      <div class="stat-cell">
+        <span class="stat-value">3</span>
+        <span class="stat-label" data-i18n="portal.stat.services">Available Services</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-value" data-i18n="portal.stat.sla.value">3 working days</span>
+        <span class="stat-label" data-i18n="portal.stat.sla">Standard Processing</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-value">4</span>
+        <span class="stat-label" data-i18n="portal.stat.langs">Languages</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-value">6</span>
+        <span class="stat-label" data-i18n="portal.stat.regions">Regions</span>
+      </div>
+    </section>
+
+    <!-- ===== Part II · 快速查询 ===== -->
+    <section class="portal-section" aria-labelledby="quickHeading">
+      <h2 class="section-head" id="quickHeading">
+        <span class="section-head-text" data-i18n="portal.section.query">Part II · Quick Query</span>
+      </h2>
+
+      <form class="quick-form" id="quickForm" novalidate>
+        <label class="sr-only" for="quickTracking" data-i18n="portal.quick.title">Query by Tracking Number</label>
+        <input class="form-input quick-input" id="quickTracking" type="text" autocomplete="off"
+               placeholder="e.g. Enter tracking number"
+               aria-describedby="quickNote">
+        <button class="btn btn-primary" type="submit" data-i18n="portal.quick.btn">Query</button>
+      </form>
+      <p class="field-error" id="quickErr" role="alert" hidden data-i18n="portal.quick.err">Please enter a valid tracking number.</p>
+      <p class="query-note" id="quickNote" data-i18n="portal.quick.note">No password required. The tracking number itself is your credential.</p>
+    </section>
+
+    <!-- ===== Part III · 常见问题 ===== -->
+    <section class="portal-section" aria-labelledby="faqHeading">
+      <h2 class="section-head" id="faqHeading">
+        <span class="section-head-text" data-i18n="portal.section.faq">Part III · Frequently Asked Questions</span>
+      </h2>
+
+      <dl class="faq-list">
+        <div class="faq-item">
+          <dt class="faq-q" data-i18n="portal.faq.q1">Do I need a password to check my application status?</dt>
+          <dd class="faq-a" data-i18n="portal.faq.a1">No. Enter your tracking number on the query page — the number itself is the only credential required.</dd>
+        </div>
+        <div class="faq-item">
+          <dt class="faq-q" data-i18n="portal.faq.q2">What should I do if I enter the country without a visa?</dt>
+          <dd class="faq-a" data-i18n="portal.faq.a2">Select 「Visa-free, no visa」 on the entry card page to skip the visa import step and complete the card directly.</dd>
+        </div>
+        <div class="faq-item">
+          <dt class="faq-q" data-i18n="portal.faq.q3">Is this website a real government service?</dt>
+          <dd class="faq-a" data-i18n="portal.faq.a3">No. This is a fictional worldbuilding project for technical demonstration only. It issues no real documents.</dd>
+        </div>
+      </dl>
+
+      <p class="section-more">
+        <a href="../frontend/faq.html" data-i18n="portal.faq.more">View all frequently asked questions</a>
+      </p>
+    </section>
+
+    <!-- ===== Part IV · 关于 ===== -->
+    <section class="portal-section about-section" aria-labelledby="aboutHeading">
+      <h2 class="section-head" id="aboutHeading">
+        <span class="section-head-text" data-i18n="portal.section.about">Part IV · About the Federal Republic of Tianora</span>
+      </h2>
+
+      <div class="about-grid">
+        <!-- PLACEHOLDER: National emblem — user-provided asset to be inserted -->
+        <p class="about-text" data-i18n="portal.about.text">The Federal Republic of Tianora is a fictional federal state. Its Immigration Administration Bureau processes entry cards, identity updates, and residence applications for foreign residents.</p>
+      </div>
+
+      <p class="section-more">
+        <a href="../frontend/about.html" data-i18n="portal.about.more">Learn more about the portal</a>
+      </p>
+    </section>
+
+    <!-- 隐藏的动态文案源：供 JS 读取的随语言切换文案 -->
+    <div class="i18n-source" hidden>
+      <span id="srcQuickPlaceholder" data-i18n="portal.quick.placeholder">e.g. Enter tracking number</span>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-info">
+      <div class="footer-col">
+        <h3 class="footer-col-title" data-i18n="footer.nav">Information</h3>
+        <ul class="footer-links">
+          <li><a href="../frontend/register-guide.html" data-i18n="footer.link.guide">Registration Guide</a></li>
+          <li><a href="../frontend/register.html" data-i18n="footer.link.register_service">Register &amp; Update</a></li>
+          <li><a href="../frontend/query.html" data-i18n="footer.link.query">Identity Query</a></li>
+          <li><a href="../frontend/faq.html" data-i18n="footer.link.faq">FAQ</a></li>
+          <li><a href="../frontend/about.html" data-i18n="footer.link.about">About</a></li>
+          <li><a href="../frontend/accessibility.html" data-i18n="footer.link.a11y">Accessibility</a></li>
+
+          <li><a href="../frontend/login.html" data-i18n="footer.link.login">Sign In</a></li>
+          <li><a href="../frontend/register-account.html" data-i18n="footer.link.register">Create Account</a></li>
+          <li><a href="../frontend/my.html" data-i18n="footer.link.my">My Account</a></li>
+          <li><a href="../frontend/admin-login.html" class="footer-link-decoy" data-i18n="footer.link.decoy">File error, feature unavailable</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-col-title" data-i18n="footer.hours">Service Hours</h3>
+        <p class="footer-col-text" data-i18n="footer.hours.value">Monday to Friday 09:00–17:00 (fictional)</p>
+        <h3 class="footer-col-title" data-i18n="footer.contact">Contact</h3>
+        <p class="footer-col-text" data-i18n="footer.contact.value">+000 0000 0000 (fictional)</p>
+        <h3 class="footer-col-title" data-i18n="footer.address">Office</h3>
+        <p class="footer-col-text" data-i18n="footer.address.value">1 Federal Avenue, Central District (fictional)</p>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-col-title" data-i18n="footer.legal">Legal Basis</h3>
+        <p class="footer-col-text" data-i18n="footer.legal.value">Foreign Resident Identity Administration Act (fictional)</p>
+        <h3 class="footer-col-title" data-i18n="footer.a11y">Accessibility Statement</h3>
+        <p class="footer-col-text"><a href="../frontend/accessibility.html" data-i18n="footer.link.a11y">Accessibility</a></p>
+        <dl class="footer-meta-list">
+          <dt data-i18n="footer.archive">Archive No.</dt>
+          <dd data-i18n="footer.archive.value">Not assigned</dd>
+          <dt data-i18n="footer.effective">Effective</dt>
+          <dd data-i18n="footer.effective.value">2026-01-01</dd>
+          <dt data-i18n="footer.version">Version</dt>
+          <dd data-i18n="footer.version.value">1.0.0 Aether</dd>
+        </dl>
+      </div>
+    </div>
+
+    <p class="disclaimer" data-i18n="footer.disclaimer">
+      VIRTUAL / FICTIONAL — This website is a fictional worldbuilding project
+      for technical demonstration only. Do not upload real documents.
+    </p>
+    <p class="footer-copyright">
+      © {year} Central Federal Government of the Federal Republic of Tianora (Virtual)<br>
+      天安联邦共和国中央联邦政府（虚拟）
+    </p>
+    <p class="footer-copyright" data-i18n="footer.real_copyright">
+      © {year} Glory Chronicles of Celestial Empire (GCCE) · The Virtual United Nations (TVUN) · CVST Studio — All rights reserved
+    </p>
+  </footer>
+
+<script>
+(function () {
+  'use strict';
+
+  const SUPPORTED = ['en', 'zh-CN', 'zh-TW', 'ja'];
+  const DEFAULT = 'en';
+  const STORAGE_KEY = 'tianora.lang';
+
+const FALLBACK = {
+  'en': {
+    "a11y.heading": "Accessibility Statement",
+    "a11y.note": "VIRTUAL / FICTIONAL — this statement describes a fictional portal.",
+    "a11y.page.title": "Accessibility — Tianora FRIA Portal (Virtual)",
+    "a11y.sec1.text": "All interactive functions are accessible by keyboard. Pressing the ESC key closes the language menu, and focus automatically returns to the button that triggered the language menu.",
+    "a11y.sec1.title": "§ 1 Keyboard Operation",
+    "a11y.sec2.text": "This portal provides form error messages. Error messages are announced to assistive technology, and invalid fields are marked and associated with their message.",
+    "a11y.sec2.title": "§ 2 Form Error Messages",
+    "a11y.sec3.text": "This portal offers four languages: Simplified Chinese, Traditional Chinese, English and Japanese. The site title is always displayed in full in all four languages.",
+    "a11y.sec3.title": "§ 3 Language Support",
+    "about.heading": "About the Portal",
+    "about.note": "VIRTUAL / FICTIONAL — all content on this page is fictional.",
+    "about.page.title": "About — Tianora FRIA Portal (Virtual)",
+    "about.sec1.text": "The Foreign Resident Identity Administration Portal of the Immigration Administration Bureau, Federal Ministry of Internal Affairs, Federal Republic of Tianora was formally established on 5 October 2026, in the third year of the Senar era. This website is the product of merging the former visa application portal and the household registration portal, and stands as a major initiative since the Open Tianora reform of the Tianora Federation. This portal provides the legal basis for foreign nationals to visit Tianora, to join Tianora, or to engage in any activity within Tianora. For this reason, we strive to make this website the first gateway through which foreign nationals come to know Tianora, and we hope it will earn your satisfaction.",
+    "about.sec1.title": "§ 1 Purpose",
+    "about.sec2.text": "The Federal Republic of Tianora traces its polity back to the Great Ming Empire; its founding era began in AD 2019, and in AD 2023 the era name was formally changed and the state was proclaimed the Federal Republic of Tianora. The country's political system blends capitalism and socialism, follows Concordism, and is administered with the companion philosophy of Symbiosis. The federation covers a total area of 15.81 million square kilometres with a total population of 530 million. The capital is Greater Tingo Metropolitan Area (Tingo). Its administrative units comprise 60 states, 72 member states, 6 special pilot zones, 2 circuits and 2 special administrative regions. The statutory official languages are Chinese and English on a bilingual basis; Japanese is an honoured common reference language.",
+    "about.sec2.title": "§ 2 Structure",
+    "about.sec3.text": "This website provides, for all foreign nationals intending to enter the territory administered by the Federal Republic of Tianora, services including online visa application, permanent residence certificate application, nationality application, visa renewal, and entry card submission.",
+    "about.sec3.title": "§ 3 Scope of Services",
+    "admin.common.back_dashboard": "Back to Dashboard",
+    "admin.common.demo_msg": "Backend not connected. Action recorded (demo).",
+    "admin.common.empty": "No data",
+    "admin.common.filter.submit": "Apply",
+    "adminconfig.btn.add": "Add",
+    "adminconfig.btn.delete": "Delete",
+    "adminconfig.btn.save": "Save",
+    "adminconfig.col.action": "Action",
+    "adminconfig.col.added_at": "Added",
+    "adminconfig.col.code": "Code",
+    "adminconfig.col.country": "Country",
+    "adminconfig.col.name": "Name",
+    "adminconfig.date.announcement": "Announcement Date",
+    "adminconfig.date.effective": "Footer Effective Date",
+    "adminconfig.empty.visafree": "Not configured yet",
+    "adminconfig.msg.not_connected": "Not connected",
+    "adminconfig.page.title": "System Config — Tianora FRIA Officer Console (Virtual)",
+    "adminconfig.tab.date": "Date Settings",
+    "adminconfig.tab.visafree": "Visa-free Countries",
+    "adminconfig.tab.visatype": "Visa Types",
+    "adminconfig.visatype.note": "Preset type codes (static placeholder)",
+    "admindash.btn.logout": "Sign Out",
+    "admindash.page.title": "Dashboard — Tianora FRIA Officer Console (Virtual)",
+    "admindash.recent.empty": "No data yet",
+    "admindash.recent.title": "Recent Activity",
+    "admindash.stat.issued": "Issued",
+    "admindash.stat.pending": "Pending",
+    "admindash.stat.reviewed": "Reviewed",
+    "admindash.stat.users": "Total Users",
+    "admindash.welcome": "Welcome",
+    "adminissue.btn.issue": "Issue Visa",
+    "adminissue.btn.search": "Search",
+    "adminissue.field.tracking": "Application No.",
+    "adminissue.note.format": "Visa number format: TASV-{type}-{country}-{last 4 of passport}-{2 digits}",
+    "adminissue.page.title": "Visa Issuance — Tianora FRIA Officer Console (Virtual)",
+    "adminissue.placeholder.before_search": "Please search an application number first.",
+    "adminissue.placeholder.pdf_area": "PDF preview area — pending backend integration",
+    "adminlogin.btn.submit": "Sign In",
+    "adminlogin.field.password": "Password",
+    "adminlogin.field.username": "Username",
+    "adminlogin.heading": "Officer Sign In",
+    "adminlogin.link.forgot": "Forgot password",
+    "adminlogin.msg.error": "Incorrect username or password.",
+    "adminlogin.msg.forgot_na": "Password recovery is not yet available.",
+    "adminlogin.msg.success": "Signed in. Redirecting to the dashboard.",
+    "adminlogin.note": "For officers and administrators only. This page is part of a fictional demonstration.",
+    "adminlogin.page.title": "Officer Sign In — Tianora FRIA Portal (Virtual)",
+    "adminmanage.btn.add_announcement": "New Announcement",
+    "adminmanage.btn.add_faq": "New Question",
+    "adminmanage.btn.add_process": "New Section",
+    "adminmanage.btn.clear": "Clear All Demo Data",
+    "adminmanage.btn.export": "Export CSV",
+    "adminmanage.col.action": "Action Type",
+    "adminmanage.col.ip": "IP Address",
+    "adminmanage.col.operator": "Operator",
+    "adminmanage.col.time": "Time",
+    "adminmanage.confirm.clear": "Confirm clearing all demo data?",
+    "adminmanage.danger.warning": "This action cannot be undone. Demo data only.",
+    "adminmanage.filter.date": "Date Range",
+    "adminmanage.filter.type": "Action Type",
+    "adminmanage.page.title": "Admin Console — Tianora FRIA Officer Console (Virtual)",
+    "adminmanage.stat.applications": "Applications",
+    "adminmanage.stat.entries": "Entry Records",
+    "adminmanage.stat.permits": "Residence Permits",
+    "adminmanage.stat.users": "Users",
+    "adminmanage.stat.visas": "Visas",
+    "adminmanage.tab.announcement": "Announcements",
+    "adminmanage.tab.danger": "Danger Zone",
+    "adminmanage.tab.database": "Database Overview",
+    "adminmanage.tab.faq": "FAQ",
+    "adminmanage.tab.logs": "Audit Logs",
+    "adminmanage.tab.process": "Process Intro",
+    "adminmenu.brand": "Officer Console",
+    "adminmenu.config": "System Config",
+    "adminmenu.home": "Dashboard",
+    "adminmenu.issue": "Visa Issuance",
+    "adminmenu.logout": "Sign Out",
+    "adminmenu.manage": "Admin Console",
+    "adminmenu.queue": "Pending Queue",
+    "adminmenu.reviews": "Reviewed",
+    "adminmenu.toggle": "Menu",
+    "adminqueue.col.action": "Action",
+    "adminqueue.col.holder": "Holder",
+    "adminqueue.col.submitted_at": "Submitted",
+    "adminqueue.col.tracking": "Application No.",
+    "adminqueue.col.type": "Type",
+    "adminqueue.empty": "No pending applications",
+    "adminqueue.filter.date": "Date Range",
+    "adminqueue.filter.region": "Region",
+    "adminqueue.filter.submit": "Filter",
+    "adminqueue.filter.type": "Type",
+    "adminqueue.opt.application": "Identity Application",
+    "adminqueue.opt.entry": "Entry Record",
+    "adminqueue.opt.update": "Identity Update",
+    "adminqueue.page.title": "Pending Queue — Tianora FRIA Officer Console (Virtual)",
+    "adminqueue.table_title": "Application List",
+    "adminreview.attachments.empty": "No attachments",
+    "adminreview.btn.approve": "Approve",
+    "adminreview.btn.back": "Back to Queue",
+    "adminreview.btn.reject": "Reject",
+    "adminreview.btn.request_info": "Request More Info",
+    "adminreview.btn.submit_note": "Submit",
+    "adminreview.field.email": "Email",
+    "adminreview.field.extra": "Additional Fields",
+    "adminreview.field.info_request": "Information Request",
+    "adminreview.field.name": "Name",
+    "adminreview.field.nationality": "Nationality",
+    "adminreview.field.passport": "Passport No.",
+    "adminreview.field.phone": "Phone",
+    "adminreview.field.region": "Region",
+    "adminreview.field.reject_reason": "Rejection Reason",
+    "adminreview.field.submitted_at": "Submitted",
+    "adminreview.field.type": "Type",
+    "adminreview.page.title": "Application Detail — Tianora FRIA Officer Console (Virtual)",
+    "adminreview.section.applicant": "Applicant Information",
+    "adminreview.section.application": "Application Information",
+    "adminreview.section.attachments": "Attachments",
+    "adminreviews.col.holder": "Holder",
+    "adminreviews.col.result": "Result",
+    "adminreviews.col.reviewed_at": "Reviewed At",
+    "adminreviews.col.tracking": "Application No.",
+    "adminreviews.col.type": "Type",
+    "adminreviews.empty": "No reviewed records",
+    "adminreviews.page.title": "Reviewed — Tianora FRIA Officer Console (Virtual)",
+    "announcement.1": "Welcome to the Tianora FRIA Portal. This is a fictional demonstration website.",
+    "announcement.2": "New visa application categories are now available.",
+    "announcement.3": "Scheduled system maintenance notice.",
+    "announcement.4": "Identity update is mandatory once a year. Update before your next arrival.",
+    "announcement.banner": "The Foreign Resident Identity Administration Portal, consolidated and developed by the Immigration Administration Bureau of the Federal Ministry of Internal Affairs, Federal Republic of Tianora under the Open Tianora reform plan, is now open for use. The current version is 1.0 Aether.",
+    "announcement.title": "Announcements",
+    "announcement.urgent": "Portal maintenance window on Saturday 00:00–04:00 (fictional).",
+    "applycard.btn.back_types": "← Back to Type Selection",
+    "applycard.btn.submit": "Submit",
+    "applycard.card.other.desc": "Work, study, business, or family visit",
+    "applycard.card.other.title": "Other Visa",
+    "applycard.card.pr.desc": "Certificate of permanent residence status",
+    "applycard.card.pr.title": "Permanent Residence",
+    "applycard.card.tourist.desc": "Short-term travel and visit purposes",
+    "applycard.card.tourist.title": "Tourist Visa",
+    "applycard.choose.desc": "Select the type of application you wish to submit.",
+    "applycard.field.address": "Address in Country",
+    "applycard.field.apply_type": "Application Type",
+    "applycard.field.dob": "Date of Birth",
+    "applycard.field.email": "Email",
+    "applycard.field.full_name": "Full Name",
+    "applycard.field.nationality": "Nationality",
+    "applycard.field.passport_no": "Passport Number",
+    "applycard.field.phone": "Contact Phone",
+    "applycard.field.region": "Region",
+    "applycard.heading": "Identity Application",
+    "applycard.msg.processing": "Your application has been received. A result or an interview request will be returned within 1–3 working days. Either way, you now have an application number that can be used to track progress under Identity Query.",
+    "applycard.msg.success_note": "This application is virtual demonstration content. It has no legal effect.",
+    "applycard.msg.success_title": "Application submitted.",
+    "applycard.other.business.inviter": "Inviting Company",
+    "applycard.other.business.purpose": "Business Purpose",
+    "applycard.other.business.stay_days": "Planned Stay (Days)",
+    "applycard.other.family.host_name": "Host Name",
+    "applycard.other.family.host_visa": "Host Visa / Permit Number",
+    "applycard.other.family.relationship": "Relationship to Host",
+    "applycard.other.option.business": "Business",
+    "applycard.other.option.family": "Family Visit",
+    "applycard.other.option.select": "— Please select —",
+    "applycard.other.option.study": "Study",
+    "applycard.other.option.work": "Work",
+    "applycard.other.study.duration": "Program Duration (Years)",
+    "applycard.other.study.major": "Field of Study",
+    "applycard.other.study.school": "Institution Name",
+    "applycard.other.subtype": "Visa Subtype",
+    "applycard.other.work.employer": "Employer Name",
+    "applycard.other.work.period": "Contract Period",
+    "applycard.other.work.position": "Position / Job Title",
+    "applycard.page.title": "Identity Application — Tianora FRIA Portal (Virtual)",
+    "applycard.pr.criminal_record": "No Criminal Record Declaration",
+    "applycard.pr.residence_years": "Years of Residence",
+    "applycard.pr.tax_record": "Tax Record Statement",
+    "applycard.receipt.label": "Application Number",
+    "applycard.tourist.accommodation": "Accommodation Address",
+    "applycard.tourist.funds": "Financial Capacity Statement",
+    "applycard.tourist.trip_end": "Trip End Date",
+    "applycard.tourist.trip_start": "Trip Start Date",
+    "applycard.type.other": "Other Visa Application",
+    "applycard.type.pr": "Permanent Residence Certificate Application",
+    "applycard.type.tourist": "Tourist Visa Application",
+    "auth.login.btn.submit": "Sign In",
+    "auth.login.field.email": "Email",
+    "auth.login.field.password": "Password",
+    "auth.login.forgot": "Forgot password",
+    "auth.login.heading": "Sign In",
+    "auth.login.link.register": "No account yet? Create one",
+    "auth.login.msg.error": "Incorrect email or password.",
+    "auth.login.msg.forgot_na": "Password recovery is not yet available.",
+    "auth.login.msg.success": "Signed in. Redirecting to My Account.",
+    "auth.login.note": "Accounts are stored locally in your browser for demonstration only.",
+    "auth.login.page.title": "Sign In — Tianora FRIA Portal (Virtual)",
+    "auth.my.btn.logout": "Sign Out",
+    "auth.my.empty": "No applications yet",
+    "auth.my.heading": "My Account",
+    "auth.my.label.registered_at": "Registered",
+    "auth.my.label.type.application": "Identity Application",
+    "auth.my.label.type.entry": "Entry Record",
+    "auth.my.label.type.update": "Identity Update",
+    "auth.my.list.title": "My Applications",
+    "auth.my.page.title": "My Account — Tianora FRIA Portal (Virtual)",
+    "auth.register.btn.submit": "Create Account",
+    "auth.register.field.agree": "I have read and agree to the terms of use and privacy notice of this portal (fictional)",
+    "auth.register.field.confirm": "Confirm Password",
+    "auth.register.field.email": "Email",
+    "auth.register.field.password": "Password",
+    "auth.register.heading": "Create Account",
+    "auth.register.link.login": "Already have an account? Sign in",
+    "auth.register.msg.email_invalid": "Please enter a valid email address.",
+    "auth.register.msg.exists": "This email is already registered.",
+    "auth.register.msg.mismatch": "The two passwords do not match.",
+    "auth.register.msg.success": "Account created. Redirecting to the sign-in page.",
+    "auth.register.note": "This account is stored locally in your browser for demonstration only. No data is sent to any server.",
+    "auth.register.page.title": "Create Account — Tianora FRIA Portal (Virtual)",
+    "common.btn.home": "← Back to Home",
+    "common.msg.not_open": "This project is not yet open.",
+    "common.msg.review_notice": "Please review the information below before submitting.",
+    "common.receipt.note": "VIRTUAL / FICTIONAL — demonstration use only",
+    "entry.guide.desc": "Materials and procedures for identity registration",
+    "entry.guide.meta": "Reference only · no submission required",
+    "entry.guide.title": "Registration Guide",
+    "entry.naturalization": "Naturalization Application (not yet available)",
+    "entry.query.desc": "Check your visas, permits, and application status",
+    "entry.query.meta": "Immediate · no password required",
+    "entry.query.title": "Identity Query",
+    "entry.register.desc": "Entry card, identity update, and applications",
+    "entry.register.meta": "Within 3 working days · 4 to 6 documents",
+    "entry.register.title": "Register & Update",
+    "entrycard.btn.back": "Back to Edit",
+    "entrycard.btn.back_register": "Back to Register & Update",
+    "entrycard.btn.next": "Next",
+    "entrycard.btn.search": "Search",
+    "entrycard.btn.submit": "Submit",
+    "entrycard.btn.visafree": "Visa-free, no visa",
+    "entrycard.field.address": "Address in Country",
+    "entrycard.field.arrival_airport": "Arrival Airport",
+    "entrycard.field.departure_airport": "Departure Airport",
+    "entrycard.field.dob": "Date of Birth",
+    "entrycard.field.email": "Email",
+    "entrycard.field.flight_no": "Flight Number",
+    "entrycard.field.full_name": "Full Name",
+    "entrycard.field.nationality": "Nationality",
+    "entrycard.field.passport_no": "Passport Number",
+    "entrycard.field.phone": "Contact Phone",
+    "entrycard.field.travel_region": "Travel Region",
+    "entrycard.field.visa_number": "Visa Number",
+    "entrycard.heading": "Entry Card",
+    "entrycard.msg.found": "Visa information imported. Some fields are now locked as read-only.",
+    "entrycard.msg.not_found": "Visa number not found. Please check the number, or continue as visa-free.",
+    "entrycard.msg.success_note": "This entry record is virtual demonstration content. It has no legal effect.",
+    "entrycard.msg.success_title": "Entry record submitted.",
+    "entrycard.page.title": "Entry Card — Tianora FRIA Portal (Virtual)",
+    "entrycard.receipt.label": "Entry Record Number",
+    "entrycard.step1.desc": "Enter your visa number to import your information, or continue without a visa.",
+    "entrycard.step1.title": "Step 1 · Visa Import",
+    "entrycard.step2.title": "Step 2 · Entry Card Details",
+    "entrycard.step3.title": "Step 3 · Confirmation",
+    "entrycard.step4.title": "Step 4 · Submitted",
+    "faqpage.a1": "Applications usually take about 1–3 working days, and expedited services are faster. If you are filing an entry card or a visa renewal, you may receive a result immediately.",
+    "faqpage.a2": "For visa renewal, or for entry card filing from a non-visa-free country, querying by application number is supported. Querying by visa number or permanent residence card number will be available in a later version.",
+    "faqpage.a3": "The Federal Republic of Tianora is a federal state; its member states, states, circuits and special zones enjoy a high degree of autonomy. If you plan to enter a special jurisdiction — including a special pilot zone, a special administrative region, an area under development, or a member state experiencing unrest — the system will guide you to the dedicated platform of the corresponding local government to complete the declaration procedure.",
+    "faqpage.a4": "All data entered is protected under the Privacy Act of the Federal Republic of Tianora and the Personal Data Act of the Federal Republic of Tianora, and is stored on the servers of companies designated under those laws. It will not be disclosed.",
+    "faqpage.a5": "You can switch the website language using the button to the left of the main title on the home page.",
+    "faqpage.heading": "Frequently Asked Questions",
+    "faqpage.note": "VIRTUAL / FICTIONAL — all answers describe a fictional system.",
+    "faqpage.page.title": "FAQ — Tianora FRIA Portal (Virtual)",
+    "faqpage.q1": "How long does an application take to produce a result?",
+    "faqpage.q2": "Which number formats can I query?",
+    "faqpage.q3": "Why must I fill in the region on the form?",
+    "faqpage.q4": "Will the data I enter be uploaded to an external server?",
+    "faqpage.q5": "How do I switch the website language?",
+    "footer.a11y": "Accessibility Statement",
+    "footer.address": "Office",
+    "footer.address.value": "No. 233 North Fog Avenue, Weiyang District, Greater Tingo Metropolitan Area, Gyeonggi Prefecture, Tianping Continent, Federal Republic of Tianora",
+    "footer.archive": "Archive No.",
+    "footer.archive.value": "Not assigned",
+    "footer.contact": "Contact",
+    "footer.contact.value": "contact@example.invalid (demo use only)",
+    "footer.disclaimer": "VIRTUAL / FICTIONAL — This website is a fictional worldbuilding project for technical demonstration only. Do not upload real documents.",
+    "footer.effective": "Effective",
+    "footer.effective.value": "2026-10-10",
+    "footer.hours": "Service Hours",
+    "footer.hours.value": "Counter service 08:00–20:00; email accepted 24 hours, year-round",
+    "footer.legal": "Legal Basis",
+    "footer.legal.value": "Constitution of the Federal Republic of Tianora · World Law of the Federal Republic of Tianora · Foreign Resident Identity Act of the Federal Republic of Tianora · Entry and Exit Administration Act of the Federal Republic of Tianora",
+    "footer.link.a11y": "Accessibility",
+    "footer.link.about": "About",
+    "footer.link.decoy": "File error, feature unavailable",
+    "footer.link.faq": "FAQ",
+    "footer.link.guide": "Registration Guide",
+    "footer.link.login": "Sign In",
+    "footer.link.my": "My Account",
+    "footer.link.query": "Identity Query",
+    "footer.link.register": "Create Account",
+    "footer.link.register_service": "Register & Update",
+    "footer.nav": "Information",
+    "footer.real_copyright": "© {year} Glory Chronicles of Celestial Empire (GCCE) · The Virtual United Nations (TVUN) · CVST Studio — All rights reserved",
+    "footer.version": "Version",
+    "footer.version.value": "1.0 Aether",
+    "guide.heading": "Registration Guide — Materials and Procedures",
+    "guide.notice": "Content pending. The detailed materials checklist and step-by-step procedures will be added in a later task.",
+    "guide.page.title": "Registration Guide — Tianora FRIA Portal (Virtual)",
+    "lang.label": "EN",
+    "naturalcard.heading": "Naturalization Application",
+    "naturalcard.msg.desc": "The naturalization application service has not launched yet. When it opens, you may file an application here together with your residence history documents.",
+    "naturalcard.msg.note": "No naturalization application can be filed at this stage. See the registration guide for services that are available now.",
+    "naturalcard.msg.unavailable": "This service is not yet available.",
+    "naturalcard.page.title": "Naturalization Application — Tianora FRIA Portal (Virtual)",
+    "portal.about.more": "Learn more about the portal",
+    "portal.about.text": "The Foreign Resident Identity Administration Portal of the Immigration Administration Bureau, Federal Ministry of Internal Affairs, Federal Republic of Tianora was formally established on 5 October 2026, in the third year of the Senar era. This website is the product of merging the former visa application portal and the household registration portal, and stands as a major initiative since the Open Tianora reform of the Tianora Federation. This portal provides the legal basis for foreign nationals to visit Tianora, to join Tianora, or to engage in any activity within Tianora. For this reason, we strive to make this website the first gateway through which foreign nationals come to know Tianora, and we hope it will earn your satisfaction.",
+    "portal.banner.date": "System Date",
+    "portal.banner.office": "Immigration Administration Bureau · Federal Ministry of Internal Affairs",
+    "portal.banner.status": "Service Status",
+    "portal.banner.status_normal": "All services operating normally",
+    "portal.banner.tag": "VIRTUAL / FICTIONAL",
+    "portal.faq.a1": "No password is required to check your application status — only the application number.",
+    "portal.faq.a2": "If you enter without a visa, click the 「Visa-free, no visa」 button in the entry card section of this website. If your country is on the visa-free list of the Central Federal Government of the Federal Republic of Tianora, no visa is required: simply complete the entry card here three days before departure to receive expedited clearance.",
+    "portal.faq.a3": "This website is not a real government service platform. It is for entertainment only — please do not take it seriously.",
+    "portal.faq.more": "View all frequently asked questions",
+    "portal.faq.q1": "Do I need a password to check my application status?",
+    "portal.faq.q2": "What should I do if I enter without a visa?",
+    "portal.faq.q3": "Is this website a real government service platform?",
+    "portal.notice.banner_tag": "Update",
+    "portal.notice.next": "Next announcement",
+    "portal.notice.pause": "Pause rotation",
+    "portal.notice.play": "Resume rotation",
+    "portal.notice.prev": "Previous announcement",
+    "portal.notice.urgent": "Urgent",
+    "portal.quick.btn": "Query",
+    "portal.quick.err": "Please enter a valid tracking number.",
+    "portal.quick.note": "No password required. The tracking number itself is your credential.",
+    "portal.quick.placeholder": "e.g. Enter tracking number",
+    "portal.quick.title": "Query by Tracking Number",
+    "portal.section.about": "Part IV · About the Federal Republic of Tianora",
+    "portal.section.faq": "Part III · Frequently Asked Questions",
+    "portal.section.query": "Part II · Quick Query",
+    "portal.section.services": "Part I · Services",
+    "portal.service.open": "Accepting",
+    "portal.service.reference": "Reference",
+    "portal.stat.langs": "Languages",
+    "portal.stat.regions": "Regions",
+    "portal.stat.services": "Available Services",
+    "portal.stat.sla": "Standard Processing",
+    "portal.stat.sla.value": "3 working days",
+    "querycard.btn.back_query": "← Back to Query",
+    "querycard.btn.query": "Query",
+    "querycard.col.application_number": "Application Number",
+    "querycard.col.issued_at": "Issued At",
+    "querycard.col.permit_number": "Permit Number",
+    "querycard.col.status": "Status",
+    "querycard.col.submitted_at": "Submitted At",
+    "querycard.col.type": "Type",
+    "querycard.col.valid_until": "Valid Until",
+    "querycard.col.visa_number": "Visa Number",
+    "querycard.col.visa_type": "Visa Type",
+    "querycard.desc": "Track submitted applications and review visa or residence permit records with a tracking number.",
+    "querycard.empty.block": "No records in this section.",
+    "querycard.field.tracking": "Tracking Number",
+    "querycard.heading": "Identity Query",
+    "querycard.hint.application": "Application number (identity application)",
+    "querycard.hint.entry": "Entry record number",
+    "querycard.hint.title": "Supported tracking numbers",
+    "querycard.hint.update": "Identity update number",
+    "querycard.label.holder": "Holder Name",
+    "querycard.label.passport": "Passport Number",
+    "querycard.label.tracking": "Tracking Number",
+    "querycard.note.demo": "VIRTUAL / FICTIONAL — lookup uses the configured API and synthetic demonstration data only.",
+    "querycard.note.no_password": "No password is required — the tracking number itself is the only credential.",
+    "querycard.notfound.desc": "Please check the number, or submit a new application to obtain a tracking number.",
+    "querycard.notfound.title": "Tracking number not found",
+    "querycard.page.title": "Identity Query — Tianora FRIA Portal (Virtual)",
+    "querycard.result.title": "Query Result",
+    "querycard.search.title": "Look Up a Tracking Number",
+    "querycard.section.applications": "Application Progress",
+    "querycard.section.permits": "Permanent Residence Permit",
+    "querycard.section.visas": "Visa Records",
+    "querycard.source.local": "Source: local submission record",
+    "querycard.source.mock": "Source: demonstration record",
+    "querycard.status.approved": "Approved",
+    "querycard.status.interview": "Interview Required",
+    "querycard.status.pending": "Pending Review",
+    "querycard.status.rejected": "Rejected",
+    "querycard.status.reviewing": "Under Review",
+    "querycard.type.business": "Business Visa",
+    "querycard.type.family": "Family Visit Visa",
+    "querycard.type.pr": "Permanent Residence",
+    "querycard.type.study": "Student Visa",
+    "querycard.type.tourist": "Tourist Visa",
+    "querycard.type.work": "Work Visa",
+    "region.beian": "Kingdom of Beian",
+    "region.free-island": "Free Island Special Administrative Region",
+    "region.guangan": "Guang'an Circuit",
+    "region.nanan": "Nanan Symbiotic Republic",
+    "region.other": "Other Region",
+    "region.select": "— Please select —",
+    "region.singapore-sa": "Singapore South Asia Special Administrative Region",
+    "region.socialist-union": "Socialist Union within the Federation",
+    "region.special": "Special Region",
+    "region.special_action": "Continue with Special Region Procedure",
+    "region.special_notice": "Special regions are processed under a separate procedure, which is not available on this portal.",
+    "register.card.apply.desc": "Tourist visa, other visa categories, and permanent residence certificate",
+    "register.card.apply.title": "Identity Application",
+    "register.card.entry.desc": "Submit your arrival card before entry, with visa import or visa-free skip",
+    "register.card.entry.title": "Entry Card",
+    "register.card.update.desc": "Mandatory annual or pre-arrival update of your existing identity information",
+    "register.card.update.title": "Identity Update",
+    "register.heading": "Identity Registration & Update",
+    "register.page.title": "Register & Update — Tianora FRIA Portal (Virtual)",
+    "site.title": "Tianora FRIA Portal (Virtual)",
+    "updatecard.btn.back": "Back",
+    "updatecard.btn.next": "Next",
+    "updatecard.btn.search": "Search",
+    "updatecard.btn.submit": "Submit",
+    "updatecard.field.change_detail": "Change Details",
+    "updatecard.field.extra": "Additional Information (Optional)",
+    "updatecard.field.holder_name": "Holder Name",
+    "updatecard.field.nationality": "Nationality",
+    "updatecard.field.passport_no": "Passport Number",
+    "updatecard.field.reason": "Reason for Update",
+    "updatecard.field.region": "Region of Residence",
+    "updatecard.field.update_type": "Update Type",
+    "updatecard.field.visa_number": "Existing Visa Number",
+    "updatecard.group.holder": "Holder Information",
+    "updatecard.heading": "Identity Update",
+    "updatecard.msg.found": "Visa verified. Holder information has been loaded as read-only.",
+    "updatecard.msg.not_found": "Visa number not found. A valid visa is required for identity update.",
+    "updatecard.msg.success_note": "This update application is virtual demonstration content. It has no legal effect.",
+    "updatecard.msg.success_title": "Identity update application submitted.",
+    "updatecard.option.annual": "Mandatory Annual Update",
+    "updatecard.option.prearrival": "Pre-arrival Update",
+    "updatecard.option.select": "— Please select —",
+    "updatecard.page.title": "Identity Update — Tianora FRIA Portal (Virtual)",
+    "updatecard.receipt.label": "Update Application Number",
+    "updatecard.step1.desc": "Enter your existing visa number to verify and load your record. A valid visa is required for identity update.",
+    "updatecard.step1.title": "Step 1 · Visa Verification",
+    "updatecard.step2.title": "Step 2 · Update Information",
+    "updatecard.step3.title": "Step 3 · Confirmation",
+    "updatecard.step4.title": "Step 4 · Submitted",
+    "validation.email": "Please enter a valid email address.",
+    "validation.phone": "Phone number may contain digits, +, - and spaces only.",
+    "validation.required": "This field is required.",
+    "validation.select": "Please select an option.",
+    "visa.type.name.B": "Business Visa",
+    "visa.type.name.F": "Family Visit Visa",
+    "visa.type.name.R": "Permanent Residence",
+    "visa.type.name.S": "Student Visa",
+    "visa.type.name.V": "Tourist Visa",
+    "visa.type.name.W": "Work Visa"
+  },
+  'zh-CN': {
+    "a11y.heading": "无障碍声明",
+    "a11y.note": "VIRTUAL / FICTIONAL —— 本声明描述的是虚构门户。",
+    "a11y.page.title": "无障碍声明 — 天安联邦共和国出入境管理局门户（虚拟）",
+    "a11y.sec1.text": "所有交互功能均可通过键盘操作访问，按下 ESC 键可关闭语言选择菜单，焦点将自动返回语言菜单触发按钮。",
+    "a11y.sec1.title": "§ 1 键盘操作",
+    "a11y.sec2.text": "本门户提供表单错误提示功能，错误信息会向辅助技术播报，非法字段会被标记并与提示关联。",
+    "a11y.sec2.title": "§ 2 表单错误提示",
+    "a11y.sec3.text": "本门户提供简体中文、繁体中文、英文、日文四种语言，网站标题会完整展示全部四种语言。",
+    "a11y.sec3.title": "§ 3 网站语言支持",
+    "about.heading": "关于本门户",
+    "about.note": "VIRTUAL / FICTIONAL —— 本页内容全部为虚构。",
+    "about.page.title": "关于 — 天安联邦共和国出入境管理局门户（虚拟）",
+    "about.sec1.text": "天安联邦共和国内政部出入境管理局外国人境内身份管理网于宣安三年，即公元 2026 年 10 月 5 日正式立项建设。本网站基于旧有的签证申请网和户籍注册网合并而来，为天安联邦 Open Tianora 改革以来的一大创举。本门户可为外国公民访问天安，加入天安，或在天安从事任何行为提供法理依据。也正因如此，我们力争将此网站打造成外国人认识天安的第一道门户，并希望此网站能得到你的满意。",
+    "about.sec1.title": "§ 1 项目目的",
+    "about.sec2.text": "天安联邦共和国政体前身是大明帝国，建国纪元始于公元 2019 年；公元 2023 年正式改元、定国号天安联邦共和国。本国政治体制融合资本主义与社会主义，奉行众和主义，配套共生主义治理理念。联邦疆域总面积 1581 万平方公里，总人口 5 亿 3000 万。首都为清州京（Tingo）。全国行政单元包含 60 个州、72 个加盟国、6 个特别试验区、2 个道、2 个特别行政区。法定官方语言为汉语、英语双语，日语为受尊崇通用参考语言。",
+    "about.sec2.title": "§ 2 组织架构",
+    "about.sec3.text": "本网站为所有意图进入天安联邦共和国所辖境域内的外国公民提供线上签证申请、永久居留证明申请、国籍申请、签证更新、入境卡填报等服务。",
+    "about.sec3.title": "§ 3 服务范围",
+    "admin.common.back_dashboard": "返回工作台",
+    "admin.common.demo_msg": "后端服务未接入，操作已记录（演示）",
+    "admin.common.empty": "暂无数据",
+    "admin.common.filter.submit": "应用",
+    "adminconfig.btn.add": "新增",
+    "adminconfig.btn.delete": "删除",
+    "adminconfig.btn.save": "保存",
+    "adminconfig.col.action": "操作",
+    "adminconfig.col.added_at": "添加时间",
+    "adminconfig.col.code": "类型码",
+    "adminconfig.col.country": "国家名",
+    "adminconfig.col.name": "名称",
+    "adminconfig.date.announcement": "公告日期",
+    "adminconfig.date.effective": "页脚生效日期",
+    "adminconfig.empty.visafree": "暂未配置",
+    "adminconfig.msg.not_connected": "未接入",
+    "adminconfig.page.title": "系统配置 — 天安 FRIA 官员端（虚拟）",
+    "adminconfig.tab.date": "日期设置",
+    "adminconfig.tab.visafree": "免签国管理",
+    "adminconfig.tab.visatype": "签证类型管理",
+    "adminconfig.visatype.note": "预设类型码（静态占位）",
+    "admindash.btn.logout": "退出登录",
+    "admindash.page.title": "工作台 — 天安 FRIA 官员端（虚拟）",
+    "admindash.recent.empty": "暂无数据",
+    "admindash.recent.title": "最近动态",
+    "admindash.stat.issued": "已签发",
+    "admindash.stat.pending": "待审",
+    "admindash.stat.reviewed": "已审",
+    "admindash.stat.users": "总用户",
+    "admindash.welcome": "欢迎",
+    "adminissue.btn.issue": "签发",
+    "adminissue.btn.search": "查询",
+    "adminissue.field.tracking": "申请编号",
+    "adminissue.note.format": "签证编号格式：TASV-{类型}-{国籍}-{护照后4位}-{2位随机}",
+    "adminissue.page.title": "签证签发 — 天安 FRIA 官员端（虚拟）",
+    "adminissue.placeholder.before_search": "请先查询申请编号",
+    "adminissue.placeholder.pdf_area": "PDF 预览区，待后端接入",
+    "adminlogin.btn.submit": "登录",
+    "adminlogin.field.password": "密码",
+    "adminlogin.field.username": "用户名",
+    "adminlogin.heading": "官员登录",
+    "adminlogin.link.forgot": "忘记密码",
+    "adminlogin.msg.error": "用户名或密码错误。",
+    "adminlogin.msg.forgot_na": "密码找回尚未开放。",
+    "adminlogin.msg.success": "登录成功，正在前往工作台。",
+    "adminlogin.note": "仅供官员及管理员使用。本页为虚构演示内容，不含任何真实数据。",
+    "adminlogin.page.title": "官员登录 — 天安 FRIA 门户（虚拟）",
+    "adminmanage.btn.add_announcement": "新增公告",
+    "adminmanage.btn.add_faq": "新增问题",
+    "adminmanage.btn.add_process": "新增流程段",
+    "adminmanage.btn.clear": "清空所有演示数据",
+    "adminmanage.btn.export": "导出 CSV",
+    "adminmanage.col.action": "操作类型",
+    "adminmanage.col.ip": "IP 地址",
+    "adminmanage.col.operator": "操作者",
+    "adminmanage.col.time": "时间",
+    "adminmanage.confirm.clear": "确认清空所有演示数据？",
+    "adminmanage.danger.warning": "此操作不可撤销，仅影响演示数据。",
+    "adminmanage.filter.date": "时间范围",
+    "adminmanage.filter.type": "操作类型",
+    "adminmanage.page.title": "管理员控制台 — 天安 FRIA 官员端（虚拟）",
+    "adminmanage.stat.applications": "申请",
+    "adminmanage.stat.entries": "入境记录",
+    "adminmanage.stat.permits": "永居",
+    "adminmanage.stat.users": "用户",
+    "adminmanage.stat.visas": "签证",
+    "adminmanage.tab.announcement": "公告管理",
+    "adminmanage.tab.danger": "危险操作",
+    "adminmanage.tab.database": "数据库总览",
+    "adminmanage.tab.faq": "FAQ 管理",
+    "adminmanage.tab.logs": "后台数据",
+    "adminmanage.tab.process": "流程介绍管理",
+    "adminmenu.brand": "官员工作台",
+    "adminmenu.config": "系统配置",
+    "adminmenu.home": "首页",
+    "adminmenu.issue": "签证签发",
+    "adminmenu.logout": "退出登录",
+    "adminmenu.manage": "管理员控制台",
+    "adminmenu.queue": "待审申请",
+    "adminmenu.reviews": "已审列表",
+    "adminmenu.toggle": "菜单",
+    "adminqueue.col.action": "操作",
+    "adminqueue.col.holder": "持有人",
+    "adminqueue.col.submitted_at": "提交时间",
+    "adminqueue.col.tracking": "申请编号",
+    "adminqueue.col.type": "类型",
+    "adminqueue.empty": "暂无待审申请",
+    "adminqueue.filter.date": "日期范围",
+    "adminqueue.filter.region": "地区",
+    "adminqueue.filter.submit": "筛选",
+    "adminqueue.filter.type": "类型",
+    "adminqueue.opt.application": "身份申请",
+    "adminqueue.opt.entry": "入境登记",
+    "adminqueue.opt.update": "身份信息更新",
+    "adminqueue.page.title": "待审申请 — 天安 FRIA 官员端（虚拟）",
+    "adminqueue.table_title": "申请列表",
+    "adminreview.attachments.empty": "暂无附件",
+    "adminreview.btn.approve": "通过",
+    "adminreview.btn.back": "返回列表",
+    "adminreview.btn.reject": "驳回",
+    "adminreview.btn.request_info": "要求补件",
+    "adminreview.btn.submit_note": "提交",
+    "adminreview.field.email": "邮箱",
+    "adminreview.field.extra": "附加字段",
+    "adminreview.field.info_request": "补件说明",
+    "adminreview.field.name": "姓名",
+    "adminreview.field.nationality": "国籍",
+    "adminreview.field.passport": "护照号",
+    "adminreview.field.phone": "联系方式",
+    "adminreview.field.region": "地区",
+    "adminreview.field.reject_reason": "驳回原因",
+    "adminreview.field.submitted_at": "提交时间",
+    "adminreview.field.type": "类型",
+    "adminreview.page.title": "申请详情 — 天安 FRIA 官员端（虚拟）",
+    "adminreview.section.applicant": "申请人信息",
+    "adminreview.section.application": "申请信息",
+    "adminreview.section.attachments": "附件",
+    "adminreviews.col.holder": "持有人",
+    "adminreviews.col.result": "审核结果",
+    "adminreviews.col.reviewed_at": "审核时间",
+    "adminreviews.col.tracking": "申请编号",
+    "adminreviews.col.type": "类型",
+    "adminreviews.empty": "暂无已审记录",
+    "adminreviews.page.title": "已审列表 — 天安 FRIA 官员端（虚拟）",
+    "announcement.1": "欢迎访问天安联邦共和国出入境管理局门户。本网站为虚构演示网站。",
+    "announcement.2": "新的签证申请类别现已开放。",
+    "announcement.3": "系统计划维护通知。",
+    "announcement.4": "身份更新为年度强制事项，请在下次入境前完成更新。",
+    "announcement.banner": "天安联邦共和国内政部出入境管理局依照 Open Tianora 改革方案书整合开发的外国人境内身份管理网站现已开放使用，当前版本为 1.0 Aether",
+    "announcement.title": "公告",
+    "announcement.urgent": "本周六 00:00–04:00 为系统维护窗口（虚构）。",
+    "applycard.btn.back_types": "← 返回类型选择",
+    "applycard.btn.submit": "提交",
+    "applycard.card.other.desc": "工作、学习、商务或探亲",
+    "applycard.card.other.title": "其它签证",
+    "applycard.card.pr.desc": "永久居留身份证明文件",
+    "applycard.card.pr.title": "永久居留",
+    "applycard.card.tourist.desc": "短期旅行与探访用途",
+    "applycard.card.tourist.title": "旅游签证",
+    "applycard.choose.desc": "请选择您要提交的申请类型。",
+    "applycard.field.address": "境内地址",
+    "applycard.field.apply_type": "申请类型",
+    "applycard.field.dob": "出生日期",
+    "applycard.field.email": "邮箱",
+    "applycard.field.full_name": "姓名",
+    "applycard.field.nationality": "国籍",
+    "applycard.field.passport_no": "护照号",
+    "applycard.field.phone": "联系电话",
+    "applycard.field.region": "地区",
+    "applycard.heading": "身份申请",
+    "applycard.msg.processing": "您的申请已受理。结果或面签要求将在 1~3 个工作日内返回。无论哪种情况，您现在都已获得一个申请编号，可在身份查询中追踪进度。",
+    "applycard.msg.success_note": "本申请为虚构演示内容，不具有任何法律效力。",
+    "applycard.msg.success_title": "申请已提交。",
+    "applycard.other.business.inviter": "邀请方公司",
+    "applycard.other.business.purpose": "商务事由",
+    "applycard.other.business.stay_days": "计划停留（天）",
+    "applycard.other.family.host_name": "被探访人姓名",
+    "applycard.other.family.host_visa": "被探访人签证 / 许可编号",
+    "applycard.other.family.relationship": "与被探访人关系",
+    "applycard.other.option.business": "商务",
+    "applycard.other.option.family": "探亲",
+    "applycard.other.option.select": "— 请选择 —",
+    "applycard.other.option.study": "学习",
+    "applycard.other.option.work": "工作",
+    "applycard.other.study.duration": "学制（年）",
+    "applycard.other.study.major": "专业方向",
+    "applycard.other.study.school": "院校名称",
+    "applycard.other.subtype": "签证子类型",
+    "applycard.other.work.employer": "雇主名称",
+    "applycard.other.work.period": "合同期限",
+    "applycard.other.work.position": "职位 / 职务",
+    "applycard.page.title": "身份申请 — 天安联邦共和国出入境管理局门户（虚拟）",
+    "applycard.pr.criminal_record": "无犯罪记录声明",
+    "applycard.pr.residence_years": "居住年限",
+    "applycard.pr.tax_record": "纳税记录声明",
+    "applycard.receipt.label": "申请编号",
+    "applycard.tourist.accommodation": "住宿地址",
+    "applycard.tourist.funds": "财力声明",
+    "applycard.tourist.trip_end": "行程结束日期",
+    "applycard.tourist.trip_start": "行程开始日期",
+    "applycard.type.other": "其它签证申请",
+    "applycard.type.pr": "永久居留证明申请",
+    "applycard.type.tourist": "旅游签证申请",
+    "auth.login.btn.submit": "登录",
+    "auth.login.field.email": "邮箱",
+    "auth.login.field.password": "密码",
+    "auth.login.forgot": "忘记密码",
+    "auth.login.heading": "用户登录",
+    "auth.login.link.register": "没有账号？去注册",
+    "auth.login.msg.error": "邮箱或密码错误。",
+    "auth.login.msg.forgot_na": "密码找回尚未开放。",
+    "auth.login.msg.success": "登录成功，正在前往「我的」。",
+    "auth.login.note": "账号仅保存在您的浏览器本地，用于演示。",
+    "auth.login.page.title": "用户登录 — 天安 FRIA 门户（虚拟）",
+    "auth.my.btn.logout": "退出登录",
+    "auth.my.empty": "暂无申请记录",
+    "auth.my.heading": "我的",
+    "auth.my.label.registered_at": "注册时间",
+    "auth.my.label.type.application": "身份申请",
+    "auth.my.label.type.entry": "入境记录",
+    "auth.my.label.type.update": "身份更新",
+    "auth.my.list.title": "我的申请记录",
+    "auth.my.page.title": "我的 — 天安 FRIA 门户（虚拟）",
+    "auth.register.btn.submit": "注册",
+    "auth.register.field.agree": "我已阅读并同意本门户的使用条款与隐私说明（虚构内容）",
+    "auth.register.field.confirm": "确认密码",
+    "auth.register.field.email": "邮箱",
+    "auth.register.field.password": "密码",
+    "auth.register.heading": "用户注册",
+    "auth.register.link.login": "已有账号？去登录",
+    "auth.register.msg.email_invalid": "请输入有效的邮箱地址。",
+    "auth.register.msg.exists": "该邮箱已注册。",
+    "auth.register.msg.mismatch": "两次输入的密码不一致。",
+    "auth.register.msg.success": "注册成功，正在前往登录页。",
+    "auth.register.note": "该账号仅保存在您的浏览器本地，用于演示，不会上传至任何服务器。",
+    "auth.register.page.title": "用户注册 — 天安 FRIA 门户（虚拟）",
+    "common.btn.home": "← 返回首页",
+    "common.msg.not_open": "该项目尚未开放。",
+    "common.msg.review_notice": "提交前请确认以下信息。",
+    "common.receipt.note": "VIRTUAL / FICTIONAL — 仅供演示（虚构）",
+    "entry.guide.desc": "身份注册所需材料与流程",
+    "entry.guide.meta": "仅供参考 · 无需提交",
+    "entry.guide.title": "注册指南",
+    "entry.naturalization": "入籍申请（暂未开放）",
+    "entry.query.desc": "查询您的签证、居留许可与申请进度",
+    "entry.query.meta": "即时查询 · 无需口令",
+    "entry.query.title": "身份查询",
+    "entry.register.desc": "入境卡、身份更新与申请",
+    "entry.register.meta": "3 个工作日内 · 需 4 至 6 份材料",
+    "entry.register.title": "注册与更新",
+    "entrycard.btn.back": "返回修改",
+    "entrycard.btn.back_register": "返回身份注册与更新",
+    "entrycard.btn.next": "下一步",
+    "entrycard.btn.search": "查询",
+    "entrycard.btn.submit": "提交",
+    "entrycard.btn.visafree": "免签，无签证",
+    "entrycard.field.address": "境内地址",
+    "entrycard.field.arrival_airport": "入境机场",
+    "entrycard.field.departure_airport": "出境机场",
+    "entrycard.field.dob": "出生日期",
+    "entrycard.field.email": "邮箱",
+    "entrycard.field.flight_no": "航班号",
+    "entrycard.field.full_name": "姓名",
+    "entrycard.field.nationality": "国籍",
+    "entrycard.field.passport_no": "护照号",
+    "entrycard.field.phone": "联系电话",
+    "entrycard.field.travel_region": "旅游地区",
+    "entrycard.field.visa_number": "签证编号",
+    "entrycard.heading": "入境卡填写",
+    "entrycard.msg.found": "签证信息已导入，部分字段已锁定为只读。",
+    "entrycard.msg.not_found": "未找到该签证编号，请核对后重试，或以免签方式继续。",
+    "entrycard.msg.success_note": "本入境记录为虚构演示内容，不具有任何法律效力。",
+    "entrycard.msg.success_title": "入境记录已提交。",
+    "entrycard.page.title": "入境卡填写 — 天安联邦共和国出入境管理局门户（虚拟）",
+    "entrycard.receipt.label": "入境记录编号",
+    "entrycard.step1.desc": "请输入签证编号以导入您的信息，或以免签身份继续。",
+    "entrycard.step1.title": "第一步 · 签证导入",
+    "entrycard.step2.title": "第二步 · 填写入境卡",
+    "entrycard.step3.title": "第三步 · 信息确认",
+    "entrycard.step4.title": "第四步 · 提交完成",
+    "faqpage.a1": "办理申请大概 1~3 个工作日，加急业务更快。如果您办理的入境卡或者是签证刷新业务则可能会即时获得结果。",
+    "faqpage.a2": "若您是签证刷新或非免签国入境卡填写业务，则支持申请编号查询；签证编号、永居卡编号查询功能将在后续版本开放。",
+    "faqpage.a3": "天安联邦共和国为联邦制国家，各加盟国、州、道、特区拥有较高自治权限。若您计划入境特殊辖区，包含特别试验区、特别行政区、开发中区域或局势动荡的加盟国，系统将引导您跳转至对应地方政府专属平台完成申报手续。",
+    "faqpage.a4": "填写的数据全部依照天安联邦共和国隐私法与天安联邦共和国个人数据法进行保护，存储在依照上述法律所指定的公司服务器中不会泄露。",
+    "faqpage.a5": "切换网站语言可以在网站首页大标题左侧按钮中切换。",
+    "faqpage.heading": "常见问题",
+    "faqpage.note": "VIRTUAL / FICTIONAL —— 所有问答描述的是虚构系统。",
+    "faqpage.page.title": "常见问题 — 天安联邦共和国出入境管理局门户（虚拟）",
+    "faqpage.q1": "办理申请多久能出结果？",
+    "faqpage.q2": "支持哪几种编号查询？",
+    "faqpage.q3": "表单中为什么必须填写所属地区？",
+    "faqpage.q4": "填写的数据会上传外部服务器吗？",
+    "faqpage.q5": "怎么切换网站语言？",
+    "footer.a11y": "无障碍声明",
+    "footer.address": "办公地址",
+    "footer.address.value": "天安联邦共和国天平大陆京畿道清州京未央区北雾大道 233 号",
+    "footer.archive": "档案编号",
+    "footer.archive.value": "尚未分配",
+    "footer.contact": "联系电话",
+    "footer.contact.value": "contact@example.invalid（演示用途）",
+    "footer.disclaimer": "VIRTUAL / FICTIONAL — 本网站为虚构世界观创作，仅用于技术演示。禁止上传真实证件。",
+    "footer.effective": "生效日期",
+    "footer.effective.value": "2026-10-10",
+    "footer.hours": "服务时间",
+    "footer.hours.value": "线下窗口 08:00-20:00，邮件 24 小时全年受理",
+    "footer.legal": "法条依据",
+    "footer.legal.value": "《天安联邦共和国宪法》《天安联邦共和国世界法》《天安联邦共和国外国人境内身份法》《天安联邦共和国出入境管理法》",
+    "footer.link.a11y": "无障碍声明",
+    "footer.link.about": "关于本门户",
+    "footer.link.decoy": "文件错误，功能未开放",
+    "footer.link.faq": "常见问题",
+    "footer.link.guide": "注册指南",
+    "footer.link.login": "用户登录",
+    "footer.link.my": "我的",
+    "footer.link.query": "身份查询",
+    "footer.link.register": "用户注册",
+    "footer.link.register_service": "注册与更新",
+    "footer.nav": "信息",
+    "footer.real_copyright": "© {year} 天朝风云录（GCCE）· 虚拟联合国（TVUN）· CVST Studio — 版权所有",
+    "footer.version": "版本",
+    "footer.version.value": "1.0 Aether",
+    "guide.heading": "注册指南——材料准备与办理流程",
+    "guide.notice": "内容待补充。详细的材料清单与办理流程将在后续任务中添加。",
+    "guide.page.title": "注册指南 — 天安联邦共和国出入境管理局门户（虚拟）",
+    "lang.label": "简",
+    "naturalcard.heading": "入籍申请",
+    "naturalcard.msg.desc": "入籍申请服务尚未上线。开放后可通过本站提交申请，并附居住履历等材料。",
+    "naturalcard.msg.note": "现阶段无法提交任何入籍申请。当前可办理业务请参阅注册指南。",
+    "naturalcard.msg.unavailable": "此项目尚未开放。",
+    "naturalcard.page.title": "入籍申请 — 天安外国人境内身份管理门户（虚拟）",
+    "portal.about.more": "了解本门户",
+    "portal.about.text": "天安联邦共和国内政部出入境管理局外国人境内身份管理网于宣安三年，即公元 2026 年 10 月 5 日正式立项建设。本网站基于旧有的签证申请网和户籍注册网合并而来，为天安联邦 Open Tianora 改革以来的一大创举。本门户可为外国公民访问天安，加入天安，或在天安从事任何行为提供法理依据。也正因如此，我们力争将此网站打造成外国人认识天安的第一道门户，并希望此网站能得到你的满意。",
+    "portal.banner.date": "系统日期",
+    "portal.banner.office": "内政部出入境管理局",
+    "portal.banner.status": "服务状态",
+    "portal.banner.status_normal": "所有服务运行正常",
+    "portal.banner.tag": "VIRTUAL / FICTIONAL",
+    "portal.faq.a1": "查询申请进度不需要密码，只需要申请编号。",
+    "portal.faq.a2": "无签证入境应在本网站的入境卡填写处点击「免签，无签证」按钮。如果您所在的国家为天安联邦共和国中央联邦政府的免签国，则无需签证，只需在出发前三天在本网站填写入境卡即可获得快速过关待遇。",
+    "portal.faq.a3": "本网站并非真实政府办事平台，仅供娱乐，请勿当真。",
+    "portal.faq.more": "查看全部常见问题",
+    "portal.faq.q1": "查询申请进度需要密码吗？",
+    "portal.faq.q2": "无签证入境该怎么操作？",
+    "portal.faq.q3": "这个网站是真实政府办事平台吗？",
+    "portal.notice.banner_tag": "更新",
+    "portal.notice.next": "下一条公告",
+    "portal.notice.pause": "暂停轮播",
+    "portal.notice.play": "继续轮播",
+    "portal.notice.prev": "上一条公告",
+    "portal.notice.urgent": "紧急",
+    "portal.quick.btn": "查询",
+    "portal.quick.err": "请输入有效的受理编号。",
+    "portal.quick.note": "无需口令，受理编号本身即为查询凭据。",
+    "portal.quick.placeholder": "例如 Enter tracking number",
+    "portal.quick.title": "按受理编号查询",
+    "portal.section.about": "第四部分 · 关于天安联邦共和国",
+    "portal.section.faq": "第三部分 · 常见问题",
+    "portal.section.query": "第二部分 · 快速查询",
+    "portal.section.services": "第一部分 · 服务",
+    "portal.service.open": "受理中",
+    "portal.service.reference": "供查阅",
+    "portal.stat.langs": "支持语言",
+    "portal.stat.regions": "辖区数量",
+    "portal.stat.services": "可办理服务",
+    "portal.stat.sla": "标准办理时限",
+    "portal.stat.sla.value": "3 个工作日",
+    "querycard.btn.back_query": "← 返回查询",
+    "querycard.btn.query": "查询",
+    "querycard.col.application_number": "申请编号",
+    "querycard.col.issued_at": "签发日期",
+    "querycard.col.permit_number": "许可编号",
+    "querycard.col.status": "状态",
+    "querycard.col.submitted_at": "提交日期",
+    "querycard.col.type": "类型",
+    "querycard.col.valid_until": "有效期至",
+    "querycard.col.visa_number": "签证编号",
+    "querycard.col.visa_type": "签证类型",
+    "querycard.desc": "使用查询编号跟踪已提交的申请，并查看签证或居留许可记录。",
+    "querycard.empty.block": "本区块暂无记录。",
+    "querycard.field.tracking": "查询编号",
+    "querycard.heading": "身份查询",
+    "querycard.hint.application": "申请编号（身份申请）",
+    "querycard.hint.entry": "入境记录编号",
+    "querycard.hint.title": "支持的编号类型",
+    "querycard.hint.update": "身份更新申请编号",
+    "querycard.label.holder": "持有人姓名",
+    "querycard.label.passport": "护照号码",
+    "querycard.label.tracking": "查询编号",
+    "querycard.note.demo": "VIRTUAL / FICTIONAL — 查询由已配置的 API 提供，仅使用合成演示数据。",
+    "querycard.note.no_password": "无需口令，查询编号即唯一凭据。",
+    "querycard.notfound.desc": "请核对编号，或提交新的申请以获取查询编号。",
+    "querycard.notfound.title": "未找到该编号",
+    "querycard.page.title": "身份查询 — 天安外国人境内身份管理门户（虚拟）",
+    "querycard.result.title": "查询结果",
+    "querycard.search.title": "查询编号查询",
+    "querycard.section.applications": "申请进度",
+    "querycard.section.permits": "永久居留许可",
+    "querycard.section.visas": "签证记录",
+    "querycard.source.local": "来源：本地提交记录",
+    "querycard.source.mock": "来源：演示记录",
+    "querycard.status.approved": "通过",
+    "querycard.status.interview": "需面签",
+    "querycard.status.pending": "待审核",
+    "querycard.status.rejected": "驳回",
+    "querycard.status.reviewing": "审核中",
+    "querycard.type.business": "商务签证",
+    "querycard.type.family": "探亲签证",
+    "querycard.type.pr": "永久居留",
+    "querycard.type.study": "留学签证",
+    "querycard.type.tourist": "旅游签证",
+    "querycard.type.work": "工作签证",
+    "region.beian": "北安王国",
+    "region.free-island": "自由岛特别行政区",
+    "region.guangan": "广安道",
+    "region.nanan": "南安共生共和国",
+    "region.other": "其他地区",
+    "region.select": "— 请选择 —",
+    "region.singapore-sa": "新加坡南亚特别行政区",
+    "region.socialist-union": "联邦内社会主义联盟",
+    "region.special": "特殊地区",
+    "region.special_action": "前往特殊地区流程",
+    "region.special_notice": "特殊地区须走独立流程，本门户暂不提供该流程。",
+    "register.card.apply.desc": "旅游签证、其它签证与永久居留证明申请",
+    "register.card.apply.title": "身份申请",
+    "register.card.entry.desc": "入境前提交入境卡，支持签证信息导入与免签跳过",
+    "register.card.entry.title": "入境卡填写",
+    "register.card.update.desc": "年度或入境前强制更新现有身份信息",
+    "register.card.update.title": "身份更新",
+    "register.heading": "身份注册及更新",
+    "register.page.title": "注册与更新 — 天安联邦共和国出入境管理局门户（虚拟）",
+    "site.title": "天安联邦共和国出入境管理局门户（虚拟）",
+    "updatecard.btn.back": "返回",
+    "updatecard.btn.next": "下一步",
+    "updatecard.btn.search": "查询",
+    "updatecard.btn.submit": "提交",
+    "updatecard.field.change_detail": "变更内容",
+    "updatecard.field.extra": "附加信息（选填）",
+    "updatecard.field.holder_name": "持有人姓名",
+    "updatecard.field.nationality": "国籍",
+    "updatecard.field.passport_no": "护照号",
+    "updatecard.field.reason": "更新原因",
+    "updatecard.field.region": "居住地区",
+    "updatecard.field.update_type": "更新类型",
+    "updatecard.field.visa_number": "现有签证编号",
+    "updatecard.group.holder": "持有人信息",
+    "updatecard.heading": "身份更新",
+    "updatecard.msg.found": "签证核验通过，持有人信息已载入且为只读。",
+    "updatecard.msg.not_found": "未找到该签证编号。身份更新必须持有有效签证。",
+    "updatecard.msg.success_note": "本身份更新申请为虚构演示内容，不具有任何法律效力。",
+    "updatecard.msg.success_title": "身份更新申请已提交。",
+    "updatecard.option.annual": "年度强制更新",
+    "updatecard.option.prearrival": "入境前更新",
+    "updatecard.option.select": "— 请选择 —",
+    "updatecard.page.title": "身份更新 — 天安联邦共和国出入境管理局门户（虚拟）",
+    "updatecard.receipt.label": "更新申请编号",
+    "updatecard.step1.desc": "请输入您现有的签证编号以核验并载入记录。身份更新必须持有有效签证。",
+    "updatecard.step1.title": "第一步 · 签证核验",
+    "updatecard.step2.title": "第二步 · 更新信息",
+    "updatecard.step3.title": "第三步 · 信息确认",
+    "updatecard.step4.title": "第四步 · 提交完成",
+    "validation.email": "请输入有效的邮箱地址。",
+    "validation.phone": "电话号码只能包含数字、+、- 和空格。",
+    "validation.required": "此项为必填。",
+    "validation.select": "请选择一个选项。",
+    "visa.type.name.B": "商务签证",
+    "visa.type.name.F": "探亲签证",
+    "visa.type.name.R": "永久居留",
+    "visa.type.name.S": "留学签证",
+    "visa.type.name.V": "旅游签证",
+    "visa.type.name.W": "工作签证"
+  },
+  'zh-TW': {
+    "a11y.heading": "無障礙聲明",
+    "a11y.note": "VIRTUAL / FICTIONAL —— 本聲明描述的是虛構入口網站。",
+    "a11y.page.title": "無障礙聲明 — 天安聯邦共和國出入境管理局入口網站（虛擬）",
+    "a11y.sec1.text": "所有互動功能均可透過鍵盤操作存取，按下 ESC 鍵可關閉語言選擇選單，焦點將自動返回語言選單觸發按鈕。",
+    "a11y.sec1.title": "§ 1 鍵盤操作",
+    "a11y.sec2.text": "本門戶提供表單錯誤提示功能，錯誤訊息會向輔助技術播報，非法欄位會被標記並與提示關聯。",
+    "a11y.sec2.title": "§ 2 表單錯誤提示",
+    "a11y.sec3.text": "本門戶提供簡體中文、繁體中文、英文、日文四種語言，網站標題會完整展示全部四種語言。",
+    "a11y.sec3.title": "§ 3 網站語言支援",
+    "about.heading": "關於本入口網站",
+    "about.note": "VIRTUAL / FICTIONAL —— 本頁內容全部為虛構。",
+    "about.page.title": "關於 — 天安聯邦共和國出入境管理局入口網站（虛擬）",
+    "about.sec1.text": "天安聯邦共和國內政部出入境管理局外國人境內身份管理網於宣安三年，即公元 2026 年 10 月 5 日正式立項建設。本網站基於舊有的簽證申請網和戶籍註冊網合併而來，為天安聯邦 Open Tianora 改革以來的一大創舉。本門戶可為外國公民訪問天安，加入天安，或在天安從事任何行為提供法理依據。也正因如此，我們力爭將此網站打造成外國人認識天安的第一道門戶，並希望此網站能得到你的滿意。",
+    "about.sec1.title": "§ 1 項目目的",
+    "about.sec2.text": "天安聯邦共和國政體前身是大明帝國，建國紀元始於公元 2019 年；公元 2023 年正式改元、定國號天安聯邦共和國。本國政治體制融合資本主義與社會主義，奉行眾和主義，配套共生主義治理理念。聯邦疆域總面積 1581 萬平方公里，總人口 5 億 3000 萬。首都為清州京（Tingo）。全國行政單元包含 60 個州、72 個加盟國、6 個特別試驗區、2 個道、2 個特別行政區。法定官方語言為漢語、英語雙語，日語為受尊崇通用參考語言。",
+    "about.sec2.title": "§ 2 組織架構",
+    "about.sec3.text": "本網站為所有意圖進入天安聯邦共和國所轄境域內的外國公民提供線上簽證申請、永久居留證明申請、國籍申請、簽證更新、入境卡填報等服務。",
+    "about.sec3.title": "§ 3 服務範圍",
+    "admin.common.back_dashboard": "返回工作台",
+    "admin.common.demo_msg": "後端服務未接入，操作已記錄（演示）",
+    "admin.common.empty": "暫無資料",
+    "admin.common.filter.submit": "套用",
+    "adminconfig.btn.add": "新增",
+    "adminconfig.btn.delete": "刪除",
+    "adminconfig.btn.save": "儲存",
+    "adminconfig.col.action": "操作",
+    "adminconfig.col.added_at": "新增時間",
+    "adminconfig.col.code": "類型碼",
+    "adminconfig.col.country": "國家名稱",
+    "adminconfig.col.name": "名稱",
+    "adminconfig.date.announcement": "公告日期",
+    "adminconfig.date.effective": "頁腳生效日期",
+    "adminconfig.empty.visafree": "暫未設定",
+    "adminconfig.msg.not_connected": "未接入",
+    "adminconfig.page.title": "系統設定 — 天安 FRIA 官員端（虛擬）",
+    "adminconfig.tab.date": "日期設定",
+    "adminconfig.tab.visafree": "免簽國管理",
+    "adminconfig.tab.visatype": "簽證類型管理",
+    "adminconfig.visatype.note": "預設類型碼（靜態佔位）",
+    "admindash.btn.logout": "登出",
+    "admindash.page.title": "工作台 — 天安 FRIA 官員端（虛擬）",
+    "admindash.recent.empty": "暫無資料",
+    "admindash.recent.title": "最近動態",
+    "admindash.stat.issued": "已簽發",
+    "admindash.stat.pending": "待審",
+    "admindash.stat.reviewed": "已審",
+    "admindash.stat.users": "總用戶",
+    "admindash.welcome": "歡迎",
+    "adminissue.btn.issue": "簽發",
+    "adminissue.btn.search": "查詢",
+    "adminissue.field.tracking": "申請編號",
+    "adminissue.note.format": "簽證編號格式：TASV-{類型}-{國籍}-{護照後4位}-{2位隨機}",
+    "adminissue.page.title": "簽證簽發 — 天安 FRIA 官員端（虛擬）",
+    "adminissue.placeholder.before_search": "請先查詢申請編號",
+    "adminissue.placeholder.pdf_area": "PDF 預覽區，待後端接入",
+    "adminlogin.btn.submit": "登入",
+    "adminlogin.field.password": "密碼",
+    "adminlogin.field.username": "使用者名稱",
+    "adminlogin.heading": "官員登入",
+    "adminlogin.link.forgot": "忘記密碼",
+    "adminlogin.msg.error": "使用者名稱或密碼錯誤。",
+    "adminlogin.msg.forgot_na": "密碼找回尚未開放。",
+    "adminlogin.msg.success": "登入成功，正在前往工作台。",
+    "adminlogin.note": "僅供官員及管理員使用。本頁為虛構示範內容，不含任何真實資料。",
+    "adminlogin.page.title": "官員登入 — 天安 FRIA 門戶（虛擬）",
+    "adminmanage.btn.add_announcement": "新增公告",
+    "adminmanage.btn.add_faq": "新增問題",
+    "adminmanage.btn.add_process": "新增流程段",
+    "adminmanage.btn.clear": "清空所有示範資料",
+    "adminmanage.btn.export": "匯出 CSV",
+    "adminmanage.col.action": "操作類型",
+    "adminmanage.col.ip": "IP 位址",
+    "adminmanage.col.operator": "操作者",
+    "adminmanage.col.time": "時間",
+    "adminmanage.confirm.clear": "確認清空所有示範資料？",
+    "adminmanage.danger.warning": "此操作不可復原，僅影響示範資料。",
+    "adminmanage.filter.date": "時間範圍",
+    "adminmanage.filter.type": "操作類型",
+    "adminmanage.page.title": "管理員控制台 — 天安 FRIA 官員端（虛擬）",
+    "adminmanage.stat.applications": "申請",
+    "adminmanage.stat.entries": "入境記錄",
+    "adminmanage.stat.permits": "永居",
+    "adminmanage.stat.users": "用戶",
+    "adminmanage.stat.visas": "簽證",
+    "adminmanage.tab.announcement": "公告管理",
+    "adminmanage.tab.danger": "危險操作",
+    "adminmanage.tab.database": "資料庫總覽",
+    "adminmanage.tab.faq": "FAQ 管理",
+    "adminmanage.tab.logs": "後台資料",
+    "adminmanage.tab.process": "流程介紹管理",
+    "adminmenu.brand": "官員工作台",
+    "adminmenu.config": "系統設定",
+    "adminmenu.home": "首頁",
+    "adminmenu.issue": "簽證簽發",
+    "adminmenu.logout": "登出",
+    "adminmenu.manage": "管理員控制台",
+    "adminmenu.queue": "待審申請",
+    "adminmenu.reviews": "已審列表",
+    "adminmenu.toggle": "選單",
+    "adminqueue.col.action": "操作",
+    "adminqueue.col.holder": "持有人",
+    "adminqueue.col.submitted_at": "提交時間",
+    "adminqueue.col.tracking": "申請編號",
+    "adminqueue.col.type": "類型",
+    "adminqueue.empty": "暫無待審申請",
+    "adminqueue.filter.date": "日期範圍",
+    "adminqueue.filter.region": "地區",
+    "adminqueue.filter.submit": "篩選",
+    "adminqueue.filter.type": "類型",
+    "adminqueue.opt.application": "身分申請",
+    "adminqueue.opt.entry": "入境登記",
+    "adminqueue.opt.update": "身分資訊更新",
+    "adminqueue.page.title": "待審申請 — 天安 FRIA 官員端（虛擬）",
+    "adminqueue.table_title": "申請列表",
+    "adminreview.attachments.empty": "暫無附件",
+    "adminreview.btn.approve": "通過",
+    "adminreview.btn.back": "返回列表",
+    "adminreview.btn.reject": "駁回",
+    "adminreview.btn.request_info": "要求補件",
+    "adminreview.btn.submit_note": "提交",
+    "adminreview.field.email": "電子郵件",
+    "adminreview.field.extra": "附加欄位",
+    "adminreview.field.info_request": "補件說明",
+    "adminreview.field.name": "姓名",
+    "adminreview.field.nationality": "國籍",
+    "adminreview.field.passport": "護照號",
+    "adminreview.field.phone": "聯絡方式",
+    "adminreview.field.region": "地區",
+    "adminreview.field.reject_reason": "駁回原因",
+    "adminreview.field.submitted_at": "提交時間",
+    "adminreview.field.type": "類型",
+    "adminreview.page.title": "申請詳情 — 天安 FRIA 官員端（虛擬）",
+    "adminreview.section.applicant": "申請人資訊",
+    "adminreview.section.application": "申請資訊",
+    "adminreview.section.attachments": "附件",
+    "adminreviews.col.holder": "持有人",
+    "adminreviews.col.result": "審核結果",
+    "adminreviews.col.reviewed_at": "審核時間",
+    "adminreviews.col.tracking": "申請編號",
+    "adminreviews.col.type": "類型",
+    "adminreviews.empty": "暫無已審記錄",
+    "adminreviews.page.title": "已審列表 — 天安 FRIA 官員端（虛擬）",
+    "announcement.1": "歡迎瀏覽天安聯邦共和國出入境管理局入口網站。本網站為虛構演示網站。",
+    "announcement.2": "新的簽證申請類別現已開放。",
+    "announcement.3": "系統計劃維護通知。",
+    "announcement.4": "身分更新為年度強制事項，請於下次入境前完成更新。",
+    "announcement.banner": "天安聯邦共和國內政部出入境管理局依照 Open Tianora 改革方案書整合開發的外國人境內身份管理網站現已開放使用，當前版本為 1.0 Aether",
+    "announcement.title": "公告",
+    "announcement.urgent": "本週六 00:00–04:00 為系統維護窗口（虛構）。",
+    "applycard.btn.back_types": "← 返回類型選擇",
+    "applycard.btn.submit": "送出",
+    "applycard.card.other.desc": "工作、學習、商務或探親",
+    "applycard.card.other.title": "其他簽證",
+    "applycard.card.pr.desc": "永久居留身分證明文件",
+    "applycard.card.pr.title": "永久居留",
+    "applycard.card.tourist.desc": "短期旅行與探訪用途",
+    "applycard.card.tourist.title": "旅遊簽證",
+    "applycard.choose.desc": "請選擇您要送出的申請類型。",
+    "applycard.field.address": "境內地址",
+    "applycard.field.apply_type": "申請類型",
+    "applycard.field.dob": "出生日期",
+    "applycard.field.email": "電子郵件",
+    "applycard.field.full_name": "姓名",
+    "applycard.field.nationality": "國籍",
+    "applycard.field.passport_no": "護照號碼",
+    "applycard.field.phone": "聯絡電話",
+    "applycard.field.region": "地區",
+    "applycard.heading": "身份申請",
+    "applycard.msg.processing": "您的申請已受理。結果或面簽要求將在 1~3 個工作日內返回。無論哪種情況，您現在都已獲得一個申請編號，可在身份查詢中追蹤進度。",
+    "applycard.msg.success_note": "本申請為虛構演示內容，不具任何法律效力。",
+    "applycard.msg.success_title": "申請已送出。",
+    "applycard.other.business.inviter": "邀請方公司",
+    "applycard.other.business.purpose": "商務事由",
+    "applycard.other.business.stay_days": "預計停留（天）",
+    "applycard.other.family.host_name": "受訪人姓名",
+    "applycard.other.family.host_visa": "受訪人簽證 / 許可編號",
+    "applycard.other.family.relationship": "與受訪人關係",
+    "applycard.other.option.business": "商務",
+    "applycard.other.option.family": "探親",
+    "applycard.other.option.select": "— 請選擇 —",
+    "applycard.other.option.study": "學習",
+    "applycard.other.option.work": "工作",
+    "applycard.other.study.duration": "修業年限（年）",
+    "applycard.other.study.major": "主修領域",
+    "applycard.other.study.school": "院校名稱",
+    "applycard.other.subtype": "簽證子類型",
+    "applycard.other.work.employer": "雇主名稱",
+    "applycard.other.work.period": "合約期限",
+    "applycard.other.work.position": "職位 / 職務",
+    "applycard.page.title": "身份申請 — 天安聯邦共和國出入境管理局入口網站（虛擬）",
+    "applycard.pr.criminal_record": "無犯罪紀錄聲明",
+    "applycard.pr.residence_years": "居住年限",
+    "applycard.pr.tax_record": "納稅紀錄聲明",
+    "applycard.receipt.label": "申請編號",
+    "applycard.tourist.accommodation": "住宿地址",
+    "applycard.tourist.funds": "財力聲明",
+    "applycard.tourist.trip_end": "行程結束日期",
+    "applycard.tourist.trip_start": "行程開始日期",
+    "applycard.type.other": "其他簽證申請",
+    "applycard.type.pr": "永久居留證明申請",
+    "applycard.type.tourist": "旅遊簽證申請",
+    "auth.login.btn.submit": "登入",
+    "auth.login.field.email": "電子郵件",
+    "auth.login.field.password": "密碼",
+    "auth.login.forgot": "忘記密碼",
+    "auth.login.heading": "用戶登入",
+    "auth.login.link.register": "沒有帳號？去註冊",
+    "auth.login.msg.error": "電子郵件或密碼錯誤。",
+    "auth.login.msg.forgot_na": "密碼找回尚未開放。",
+    "auth.login.msg.success": "登入成功，正在前往「我的」。",
+    "auth.login.note": "帳號僅儲存在您的瀏覽器本機，用於示範。",
+    "auth.login.page.title": "用戶登入 — 天安 FRIA 門戶（虛擬）",
+    "auth.my.btn.logout": "登出",
+    "auth.my.empty": "暫無申請記錄",
+    "auth.my.heading": "我的",
+    "auth.my.label.registered_at": "註冊時間",
+    "auth.my.label.type.application": "身份申請",
+    "auth.my.label.type.entry": "入境記錄",
+    "auth.my.label.type.update": "身份更新",
+    "auth.my.list.title": "我的申請記錄",
+    "auth.my.page.title": "我的 — 天安 FRIA 門戶（虛擬）",
+    "auth.register.btn.submit": "註冊",
+    "auth.register.field.agree": "我已閱讀並同意本門戶的使用條款與隱私說明（虛構內容）",
+    "auth.register.field.confirm": "確認密碼",
+    "auth.register.field.email": "電子郵件",
+    "auth.register.field.password": "密碼",
+    "auth.register.heading": "用戶註冊",
+    "auth.register.link.login": "已有帳號？去登入",
+    "auth.register.msg.email_invalid": "請輸入有效的電子郵件地址。",
+    "auth.register.msg.exists": "此電子郵件已註冊。",
+    "auth.register.msg.mismatch": "兩次輸入的密碼不一致。",
+    "auth.register.msg.success": "註冊成功，正在前往登入頁。",
+    "auth.register.note": "此帳號僅儲存在您的瀏覽器本機，用於示範，不會上傳至任何伺服器。",
+    "auth.register.page.title": "用戶註冊 — 天安 FRIA 門戶（虛擬）",
+    "common.btn.home": "← 返回首頁",
+    "common.msg.not_open": "本項目尚未開放。",
+    "common.msg.review_notice": "提交前請確認以下資訊。",
+    "common.receipt.note": "VIRTUAL / FICTIONAL — 僅供演示（虛構）",
+    "entry.guide.desc": "身份註冊所需材料與流程",
+    "entry.guide.meta": "僅供參考 · 無須提交",
+    "entry.guide.title": "註冊指南",
+    "entry.naturalization": "入籍申請（尚未開放）",
+    "entry.query.desc": "查詢您的簽證、居留許可與申請進度",
+    "entry.query.meta": "即時查詢 · 無需口令",
+    "entry.query.title": "身份查詢",
+    "entry.register.desc": "入境卡、身份更新與申請",
+    "entry.register.meta": "3 個工作日內 · 需 4 至 6 份材料",
+    "entry.register.title": "註冊與更新",
+    "entrycard.btn.back": "返回修改",
+    "entrycard.btn.back_register": "返回身分註冊與更新",
+    "entrycard.btn.next": "下一步",
+    "entrycard.btn.search": "查詢",
+    "entrycard.btn.submit": "送出",
+    "entrycard.btn.visafree": "免簽，無簽證",
+    "entrycard.field.address": "境內地址",
+    "entrycard.field.arrival_airport": "入境機場",
+    "entrycard.field.departure_airport": "出境機場",
+    "entrycard.field.dob": "出生日期",
+    "entrycard.field.email": "電子郵件",
+    "entrycard.field.flight_no": "航班號碼",
+    "entrycard.field.full_name": "姓名",
+    "entrycard.field.nationality": "國籍",
+    "entrycard.field.passport_no": "護照號碼",
+    "entrycard.field.phone": "聯絡電話",
+    "entrycard.field.travel_region": "旅遊地區",
+    "entrycard.field.visa_number": "簽證編號",
+    "entrycard.heading": "入境卡填寫",
+    "entrycard.msg.found": "簽證資料已匯入，部分欄位已鎖定為唯讀。",
+    "entrycard.msg.not_found": "找不到該簽證編號，請核對後重試，或以免簽方式繼續。",
+    "entrycard.msg.success_note": "本入境紀錄為虛構演示內容，不具任何法律效力。",
+    "entrycard.msg.success_title": "入境紀錄已送出。",
+    "entrycard.page.title": "入境卡填寫 — 天安聯邦共和國出入境管理局入口網站（虛擬）",
+    "entrycard.receipt.label": "入境紀錄編號",
+    "entrycard.step1.desc": "請輸入簽證編號以匯入您的資料，或以免簽身分繼續。",
+    "entrycard.step1.title": "第一步 · 簽證匯入",
+    "entrycard.step2.title": "第二步 · 填寫入境卡",
+    "entrycard.step3.title": "第三步 · 資料確認",
+    "entrycard.step4.title": "第四步 · 送出完成",
+    "faqpage.a1": "辦理申請大概 1~3 個工作日，加急業務更快。如果您辦理的入境卡或者是簽證刷新業務則可能會即時獲得結果。",
+    "faqpage.a2": "若您是簽證刷新或非免簽國入境卡填寫業務，則支援申請編號查詢；簽證編號、永居卡編號查詢功能將在後續版本開放。",
+    "faqpage.a3": "天安聯邦共和國為聯邦制國家，各加盟國、州、道、特區擁有較高自治權限。若您計劃入境特殊轄區，包含特別試驗區、特別行政區、開發中區域或局勢動盪的加盟國，系統將引導您跳轉至對應地方政府專屬平台完成申報手續。",
+    "faqpage.a4": "填寫的資料全部依照天安聯邦共和國隱私法與天安聯邦共和國個人資料法進行保護，存儲在依照上述法律所指定的公司伺服器中不會洩露。",
+    "faqpage.a5": "切換網站語言可以在網站首頁大標題左側按鈕中切換。",
+    "faqpage.heading": "常見問題",
+    "faqpage.note": "VIRTUAL / FICTIONAL —— 所有問答描述的是虛構系統。",
+    "faqpage.page.title": "常見問題 — 天安聯邦共和國出入境管理局入口網站（虛擬）",
+    "faqpage.q1": "辦理申請多久能出結果？",
+    "faqpage.q2": "支援哪幾種編號查詢？",
+    "faqpage.q3": "表單中為什麼必須填寫所屬地區？",
+    "faqpage.q4": "填寫的資料會上傳外部伺服器嗎？",
+    "faqpage.q5": "怎麼切換網站語言？",
+    "footer.a11y": "無障礙聲明",
+    "footer.address": "辦公地址",
+    "footer.address.value": "天安聯邦共和國天平大陸京畿道清州京未央區北霧大道 233 號",
+    "footer.archive": "檔案編號",
+    "footer.archive.value": "尚未分配",
+    "footer.contact": "聯絡電話",
+    "footer.contact.value": "contact@example.invalid（演示用途）",
+    "footer.disclaimer": "VIRTUAL / FICTIONAL — 本網站為虛構世界觀創作，僅用於技術演示。禁止上傳真實證件。",
+    "footer.effective": "生效日期",
+    "footer.effective.value": "2026-10-10",
+    "footer.hours": "服務時間",
+    "footer.hours.value": "線下窗口 08:00-20:00，郵件 24 小時全年受理",
+    "footer.legal": "法條依據",
+    "footer.legal.value": "《天安聯邦共和國憲法》《天安聯邦共和國世界法》《天安聯邦共和國外國人境內身份法》《天安聯邦共和國出入境管理法》",
+    "footer.link.a11y": "無障礙聲明",
+    "footer.link.about": "關於本入口網站",
+    "footer.link.decoy": "檔案錯誤，功能未開放",
+    "footer.link.faq": "常見問題",
+    "footer.link.guide": "註冊指南",
+    "footer.link.login": "用戶登入",
+    "footer.link.my": "我的",
+    "footer.link.query": "身分查詢",
+    "footer.link.register": "用戶註冊",
+    "footer.link.register_service": "註冊與更新",
+    "footer.nav": "資訊",
+    "footer.real_copyright": "© {year} 天朝風雲錄（GCCE）· 虛擬聯合國（TVUN）· CVST Studio — 版權所有",
+    "footer.version": "版本",
+    "footer.version.value": "1.0 Aether",
+    "guide.heading": "註冊指南——材料準備與辦理流程",
+    "guide.notice": "內容待補充。詳細的材料清單與辦理流程將在後續任務中新增。",
+    "guide.page.title": "註冊指南 — 天安聯邦共和國出入境管理局入口網站（虛擬）",
+    "lang.label": "繁",
+    "naturalcard.heading": "入籍申請",
+    "naturalcard.msg.desc": "入籍申請服務尚未上線。開放後可透過本站提交申請，並檢附居住歷程等文件。",
+    "naturalcard.msg.note": "現階段無法提交任何入籍申請。目前可辦理業務請參閱註冊指南。",
+    "naturalcard.msg.unavailable": "本項目尚未開放。",
+    "naturalcard.page.title": "入籍申請 — 天安外國人境內身分管理入口網站（虛擬）",
+    "portal.about.more": "瞭解本入口網站",
+    "portal.about.text": "天安聯邦共和國內政部出入境管理局外國人境內身份管理網於宣安三年，即公元 2026 年 10 月 5 日正式立項建設。本網站基於舊有的簽證申請網和戶籍註冊網合併而來，為天安聯邦 Open Tianora 改革以來的一大創舉。本門戶可為外國公民訪問天安，加入天安，或在天安從事任何行為提供法理依據。也正因如此，我們力爭將此網站打造成外國人認識天安的第一道門戶，並希望此網站能得到你的滿意。",
+    "portal.banner.date": "系統日期",
+    "portal.banner.office": "內政部出入境管理局",
+    "portal.banner.status": "服務狀態",
+    "portal.banner.status_normal": "所有服務運作正常",
+    "portal.banner.tag": "VIRTUAL / FICTIONAL",
+    "portal.faq.a1": "查詢申請進度不需要密碼，只需要申請編號。",
+    "portal.faq.a2": "無簽證入境應在本網站的入境卡填寫處點擊「免簽，無簽證」按鈕。如果您所在的國家為天安聯邦共和國中央聯邦政府的免簽國，則無需簽證，只需在出發前三天在本網站填寫入境卡即可獲得快速過關待遇。",
+    "portal.faq.a3": "本網站並非真實政府辦事平台，僅供娛樂，請勿當真。",
+    "portal.faq.more": "檢視全部常見問題",
+    "portal.faq.q1": "查詢申請進度需要密碼嗎？",
+    "portal.faq.q2": "無簽證入境該怎麼操作？",
+    "portal.faq.q3": "這個網站是真實政府辦事平台嗎？",
+    "portal.notice.banner_tag": "更新",
+    "portal.notice.next": "下一則公告",
+    "portal.notice.pause": "暫停輪播",
+    "portal.notice.play": "繼續輪播",
+    "portal.notice.prev": "上一則公告",
+    "portal.notice.urgent": "緊急",
+    "portal.quick.btn": "查詢",
+    "portal.quick.err": "請輸入有效的受理編號。",
+    "portal.quick.note": "無需口令，受理編號本身即為查詢憑證。",
+    "portal.quick.placeholder": "例如 Enter tracking number",
+    "portal.quick.title": "按受理編號查詢",
+    "portal.section.about": "第四部分 · 關於天安聯邦共和國",
+    "portal.section.faq": "第三部分 · 常見問題",
+    "portal.section.query": "第二部分 · 快速查詢",
+    "portal.section.services": "第一部分 · 服務",
+    "portal.service.open": "受理中",
+    "portal.service.reference": "供查閱",
+    "portal.stat.langs": "支援語言",
+    "portal.stat.regions": "轄區數量",
+    "portal.stat.services": "可辦理服務",
+    "portal.stat.sla": "標準辦理時限",
+    "portal.stat.sla.value": "3 個工作日",
+    "querycard.btn.back_query": "← 返回查詢",
+    "querycard.btn.query": "查詢",
+    "querycard.col.application_number": "申請編號",
+    "querycard.col.issued_at": "核發日期",
+    "querycard.col.permit_number": "許可編號",
+    "querycard.col.status": "狀態",
+    "querycard.col.submitted_at": "提交日期",
+    "querycard.col.type": "類型",
+    "querycard.col.valid_until": "有效期至",
+    "querycard.col.visa_number": "簽證編號",
+    "querycard.col.visa_type": "簽證類型",
+    "querycard.desc": "使用查詢編號追蹤已提交的申請，並檢視簽證或居留許可紀錄。",
+    "querycard.empty.block": "本區塊暫無紀錄。",
+    "querycard.field.tracking": "查詢編號",
+    "querycard.heading": "身分查詢",
+    "querycard.hint.application": "申請編號（身分申請）",
+    "querycard.hint.entry": "入境紀錄編號",
+    "querycard.hint.title": "支援的編號類型",
+    "querycard.hint.update": "身分更新申請編號",
+    "querycard.label.holder": "持有人姓名",
+    "querycard.label.passport": "護照號碼",
+    "querycard.label.tracking": "查詢編號",
+    "querycard.note.demo": "VIRTUAL / FICTIONAL — 查詢由已設定的 API 提供，僅使用合成演示資料。",
+    "querycard.note.no_password": "無需密碼，查詢編號即為唯一憑證。",
+    "querycard.notfound.desc": "請核對編號，或提交新的申請以取得查詢編號。",
+    "querycard.notfound.title": "找不到此編號",
+    "querycard.page.title": "身分查詢 — 天安外國人境內身分管理入口網站（虛擬）",
+    "querycard.result.title": "查詢結果",
+    "querycard.search.title": "查詢編號查詢",
+    "querycard.section.applications": "申請進度",
+    "querycard.section.permits": "永久居留許可",
+    "querycard.section.visas": "簽證紀錄",
+    "querycard.source.local": "來源：本地提交紀錄",
+    "querycard.source.mock": "來源：演示紀錄",
+    "querycard.status.approved": "通過",
+    "querycard.status.interview": "需面談",
+    "querycard.status.pending": "待審核",
+    "querycard.status.rejected": "駁回",
+    "querycard.status.reviewing": "審核中",
+    "querycard.type.business": "商務簽證",
+    "querycard.type.family": "探親簽證",
+    "querycard.type.pr": "永久居留",
+    "querycard.type.study": "留學簽證",
+    "querycard.type.tourist": "觀光簽證",
+    "querycard.type.work": "工作簽證",
+    "region.beian": "北安王國",
+    "region.free-island": "自由島特別行政區",
+    "region.guangan": "廣安道",
+    "region.nanan": "南安共生共和國",
+    "region.other": "其他地區",
+    "region.select": "— 請選擇 —",
+    "region.singapore-sa": "新加坡南亞特別行政區",
+    "region.socialist-union": "聯邦內社會主義聯盟",
+    "region.special": "特殊地區",
+    "region.special_action": "前往特殊地區流程",
+    "region.special_notice": "特殊地區須走獨立流程，本入口網站暫不提供該流程。",
+    "register.card.apply.desc": "旅遊簽證、其他簽證與永久居留證明申請",
+    "register.card.apply.title": "身份申請",
+    "register.card.entry.desc": "入境前提交入境卡，支援簽證資訊匯入與免簽跳過",
+    "register.card.entry.title": "入境卡填寫",
+    "register.card.update.desc": "年度或入境前強制更新現有身份資訊",
+    "register.card.update.title": "身份更新",
+    "register.heading": "身份註冊及更新",
+    "register.page.title": "註冊與更新 — 天安聯邦共和國出入境管理局入口網站（虛擬）",
+    "site.title": "天安聯邦共和國出入境管理局入口網站（虛擬）",
+    "updatecard.btn.back": "返回",
+    "updatecard.btn.next": "下一步",
+    "updatecard.btn.search": "查詢",
+    "updatecard.btn.submit": "送出",
+    "updatecard.field.change_detail": "變更內容",
+    "updatecard.field.extra": "附加資料（選填）",
+    "updatecard.field.holder_name": "持有人姓名",
+    "updatecard.field.nationality": "國籍",
+    "updatecard.field.passport_no": "護照號碼",
+    "updatecard.field.reason": "更新原因",
+    "updatecard.field.region": "居住地區",
+    "updatecard.field.update_type": "更新類型",
+    "updatecard.field.visa_number": "現有簽證編號",
+    "updatecard.group.holder": "持有人資料",
+    "updatecard.heading": "身份更新",
+    "updatecard.msg.found": "簽證核驗通過，持有人資料已載入且為唯讀。",
+    "updatecard.msg.not_found": "找不到該簽證編號。身份更新必須持有有效簽證。",
+    "updatecard.msg.success_note": "本身份更新申請為虛構演示內容，不具任何法律效力。",
+    "updatecard.msg.success_title": "身份更新申請已送出。",
+    "updatecard.option.annual": "年度強制更新",
+    "updatecard.option.prearrival": "入境前更新",
+    "updatecard.option.select": "— 請選擇 —",
+    "updatecard.page.title": "身份更新 — 天安聯邦共和國出入境管理局入口網站（虛擬）",
+    "updatecard.receipt.label": "更新申請編號",
+    "updatecard.step1.desc": "請輸入您現有的簽證編號以核驗並載入紀錄。身份更新必須持有有效簽證。",
+    "updatecard.step1.title": "第一步 · 簽證核驗",
+    "updatecard.step2.title": "第二步 · 更新資料",
+    "updatecard.step3.title": "第三步 · 資料確認",
+    "updatecard.step4.title": "第四步 · 送出完成",
+    "validation.email": "請輸入有效的電子郵件地址。",
+    "validation.phone": "電話號碼只能包含數字、+、- 和空格。",
+    "validation.required": "此項為必填。",
+    "validation.select": "請選擇一個選項。",
+    "visa.type.name.B": "商務簽證",
+    "visa.type.name.F": "探親簽證",
+    "visa.type.name.R": "永久居留",
+    "visa.type.name.S": "留學簽證",
+    "visa.type.name.V": "旅遊簽證",
+    "visa.type.name.W": "工作簽證"
+  },
+  'ja': {
+    "a11y.heading": "アクセシビリティ宣言",
+    "a11y.note": "VIRTUAL / FICTIONAL —— この宣言は架空のポータルについてのものです。",
+    "a11y.page.title": "アクセシビリティ — 天安外国人在留身分管理ポータル（架空）",
+    "a11y.sec1.text": "すべての操作機能はキーボードで利用できます。ESC キーを押すと言語選択メニューが閉じ、フォーカスは自動的に言語メニューのトリガーボタンへ戻ります。",
+    "a11y.sec1.title": "§ 1 キーボード操作",
+    "a11y.sec2.text": "本ポータルはフォームのエラー表示機能を備えています。エラーメッセージは支援技術に読み上げられ、不正なフィールドはマークされメッセージと関連付けられます。",
+    "a11y.sec2.title": "§ 2 フォームエラー表示",
+    "a11y.sec3.text": "本ポータルは簡体中国語・繁体中国語・英語・日本語の四言語に対応しており、サイトのタイトルは常に四言語すべてで完全に表示されます。",
+    "a11y.sec3.title": "§ 3 言語サポート",
+    "about.heading": "ポータルについて",
+    "about.note": "VIRTUAL / FICTIONAL —— 本ページの内容はすべて架空です。",
+    "about.page.title": "概要 — 天安外国人在留身分管理ポータル（架空）",
+    "about.sec1.text": "天安連邦共和国内政部出入境管理局の外国人境内身分管理ネットは、宣安三年、すなわち西暦 2026 年 10 月 5 日に正式に立項・建設されました。本サイトは旧来のビザ申請ネットと戸籍登録ネットを統合して生まれたものであり、天安連邦の Open Tianora 改革以来の一大事業です。本ポータルは、外国公民が天安を訪問し、天安に加入し、あるいは天安においていかなる行為を行うにあたっても、その法理上の根拠を提供します。だからこそ私たちは、本サイトを外国人が天安を知る最初の門戸とすべく努めており、皆様にご満足いただけることを願っております。",
+    "about.sec1.title": "§ 1 目的",
+    "about.sec2.text": "天安連邦共和国の政体の前身は大明帝国であり、建国紀元は西暦 2019 年に始まる。西暦 2023 年に正式に改元し、国号を天安連邦共和国と定めた。本国の政治体制は資本主義と社会主義を融合させ、衆和主義を奉じ、共生主義を配套する治理理念を採っている。連邦の疆域総面積は 1581 万平方キロメートル、総人口は 5 億 3000 万。首都は清州京（Tingo）。全国の行政単元には 60 の州、72 の加盟国、6 の特別試験区、2 の道、2 の特別行政区が含まれる。法定公用語は漢語と英語の二言語であり、日本語は尊崇される通用参考言語である。",
+    "about.sec2.title": "§ 2 組織",
+    "about.sec3.text": "本ウェブサイトは、天安連邦共和国の管轄する境域内への入域を意図するすべての外国公民に対し、オンラインでのビザ申請、永住証明申請、国籍申請、ビザ更新、入境カード記入などのサービスを提供する。",
+    "about.sec3.title": "§ 3 サービス範囲",
+    "admin.common.back_dashboard": "ダッシュボードへ戻る",
+    "admin.common.demo_msg": "バックエンド未接続のため、操作は記録されました（デモ）",
+    "admin.common.empty": "データはありません",
+    "admin.common.filter.submit": "適用",
+    "adminconfig.btn.add": "追加",
+    "adminconfig.btn.delete": "削除",
+    "adminconfig.btn.save": "保存",
+    "adminconfig.col.action": "操作",
+    "adminconfig.col.added_at": "追加日時",
+    "adminconfig.col.code": "種別コード",
+    "adminconfig.col.country": "国名",
+    "adminconfig.col.name": "名称",
+    "adminconfig.date.announcement": "お知らせ日付",
+    "adminconfig.date.effective": "フッター施行日",
+    "adminconfig.empty.visafree": "未設定です",
+    "adminconfig.msg.not_connected": "未接続",
+    "adminconfig.page.title": "システム設定 — 天安 FRIA 職員コンソール（仮想）",
+    "adminconfig.tab.date": "日付設定",
+    "adminconfig.tab.visafree": "ビザ免除国管理",
+    "adminconfig.tab.visatype": "ビザ種別管理",
+    "adminconfig.visatype.note": "プリセット種別コード（静的プレースホルダー）",
+    "admindash.btn.logout": "ログアウト",
+    "admindash.page.title": "ダッシュボード — 天安 FRIA 職員コンソール（仮想）",
+    "admindash.recent.empty": "データはありません",
+    "admindash.recent.title": "最近の動向",
+    "admindash.stat.issued": "発行済み",
+    "admindash.stat.pending": "審査待ち",
+    "admindash.stat.reviewed": "審査済み",
+    "admindash.stat.users": "総ユーザー",
+    "admindash.welcome": "ようこそ",
+    "adminissue.btn.issue": "発行",
+    "adminissue.btn.search": "照会",
+    "adminissue.field.tracking": "申請番号",
+    "adminissue.note.format": "ビザ番号形式：TASV-{種別}-{国籍}-{パスポート下4桁}-{2桁}",
+    "adminissue.page.title": "ビザ発行 — 天安 FRIA 職員コンソール（仮想）",
+    "adminissue.placeholder.before_search": "先に申請番号を照会してください",
+    "adminissue.placeholder.pdf_area": "PDF プレビュー領域（バックエンド接続待ち）",
+    "adminlogin.btn.submit": "ログイン",
+    "adminlogin.field.password": "パスワード",
+    "adminlogin.field.username": "ユーザー名",
+    "adminlogin.heading": "職員ログイン",
+    "adminlogin.link.forgot": "パスワードをお忘れの方",
+    "adminlogin.msg.error": "ユーザー名またはパスワードが正しくありません。",
+    "adminlogin.msg.forgot_na": "パスワード再設定はまだ利用できません。",
+    "adminlogin.msg.success": "ログインしました。ダッシュボードへ移動します。",
+    "adminlogin.note": "職員および管理者専用です。本ページは架空のデモ内容で、実データは含まれません。",
+    "adminlogin.page.title": "職員ログイン — 天安 FRIA ポータル（仮想）",
+    "adminmanage.btn.add_announcement": "お知らせを追加",
+    "adminmanage.btn.add_faq": "質問を追加",
+    "adminmanage.btn.add_process": "セクションを追加",
+    "adminmanage.btn.clear": "全デモデータを消去",
+    "adminmanage.btn.export": "CSV エクスポート",
+    "adminmanage.col.action": "操作種別",
+    "adminmanage.col.ip": "IP アドレス",
+    "adminmanage.col.operator": "操作者",
+    "adminmanage.col.time": "時刻",
+    "adminmanage.confirm.clear": "すべてのデモデータを消去しますか？",
+    "adminmanage.danger.warning": "この操作は取り消せません。デモデータのみ対象です。",
+    "adminmanage.filter.date": "期間",
+    "adminmanage.filter.type": "操作種別",
+    "adminmanage.page.title": "管理者コンソール — 天安 FRIA 職員コンソール（仮想）",
+    "adminmanage.stat.applications": "申請",
+    "adminmanage.stat.entries": "入境記録",
+    "adminmanage.stat.permits": "永住",
+    "adminmanage.stat.users": "ユーザー",
+    "adminmanage.stat.visas": "ビザ",
+    "adminmanage.tab.announcement": "お知らせ管理",
+    "adminmanage.tab.danger": "危険な操作",
+    "adminmanage.tab.database": "データベース概要",
+    "adminmanage.tab.faq": "FAQ 管理",
+    "adminmanage.tab.logs": "操作ログ",
+    "adminmanage.tab.process": "手続き紹介管理",
+    "adminmenu.brand": "職員コンソール",
+    "adminmenu.config": "システム設定",
+    "adminmenu.home": "ホーム",
+    "adminmenu.issue": "ビザ発行",
+    "adminmenu.logout": "ログアウト",
+    "adminmenu.manage": "管理者コンソール",
+    "adminmenu.queue": "審査待ち申請",
+    "adminmenu.reviews": "審査済み一覧",
+    "adminmenu.toggle": "メニュー",
+    "adminqueue.col.action": "操作",
+    "adminqueue.col.holder": "申請者",
+    "adminqueue.col.submitted_at": "提出日時",
+    "adminqueue.col.tracking": "申請番号",
+    "adminqueue.col.type": "種別",
+    "adminqueue.empty": "審査待ちの申請はありません",
+    "adminqueue.filter.date": "期間",
+    "adminqueue.filter.region": "地域",
+    "adminqueue.filter.submit": "絞り込み",
+    "adminqueue.filter.type": "種別",
+    "adminqueue.opt.application": "身分申請",
+    "adminqueue.opt.entry": "入国記録",
+    "adminqueue.opt.update": "身分情報更新",
+    "adminqueue.page.title": "審査待ち申請 — 天安 FRIA 職員コンソール（仮想）",
+    "adminqueue.table_title": "申請一覧",
+    "adminreview.attachments.empty": "添付書類はありません",
+    "adminreview.btn.approve": "承認",
+    "adminreview.btn.back": "一覧へ戻る",
+    "adminreview.btn.reject": "却下",
+    "adminreview.btn.request_info": "追加書類を要求",
+    "adminreview.btn.submit_note": "送信",
+    "adminreview.field.email": "メールアドレス",
+    "adminreview.field.extra": "追加項目",
+    "adminreview.field.info_request": "追加書類の説明",
+    "adminreview.field.name": "氏名",
+    "adminreview.field.nationality": "国籍",
+    "adminreview.field.passport": "パスポート番号",
+    "adminreview.field.phone": "連絡先",
+    "adminreview.field.region": "地域",
+    "adminreview.field.reject_reason": "却下理由",
+    "adminreview.field.submitted_at": "提出日時",
+    "adminreview.field.type": "種別",
+    "adminreview.page.title": "申請詳細 — 天安 FRIA 職員コンソール（仮想）",
+    "adminreview.section.applicant": "申請者情報",
+    "adminreview.section.application": "申請情報",
+    "adminreview.section.attachments": "添付書類",
+    "adminreviews.col.holder": "申請者",
+    "adminreviews.col.result": "審査結果",
+    "adminreviews.col.reviewed_at": "審査日時",
+    "adminreviews.col.tracking": "申請番号",
+    "adminreviews.col.type": "種別",
+    "adminreviews.empty": "審査済みの記録はありません",
+    "adminreviews.page.title": "審査済み一覧 — 天安 FRIA 職員コンソール（仮想）",
+    "announcement.1": "天安連邦共和国出入国管理局ポータルへようこそ。本サイトは架空のデモンストレーションサイトです。",
+    "announcement.2": "新しいビザ申請区分が利用可能になりました。",
+    "announcement.3": "システム定期メンテナンスのお知らせ。",
+    "announcement.4": "身分更新は毎年必須です。次回入国前に更新を完了してください。",
+    "announcement.banner": "天安連邦共和国内政部出入境管理局が Open Tianora 改革方案書に依拠して統合開発した外国人境内身分管理サイトは、現在運用を開始しています。現在のバージョンは 1.0 Aether です。",
+    "announcement.title": "お知らせ",
+    "announcement.urgent": "今週土曜 00:00〜04:00 はシステムメンテナンス時間帯です（架空）。",
+    "applycard.btn.back_types": "← 種別選択に戻る",
+    "applycard.btn.submit": "提出",
+    "applycard.card.other.desc": "就労、留学、商用、親族訪問",
+    "applycard.card.other.title": "その他のビザ",
+    "applycard.card.pr.desc": "永住身分を証明する書類の申請",
+    "applycard.card.pr.title": "永住",
+    "applycard.card.tourist.desc": "短期の旅行・訪問を目的とする申請",
+    "applycard.card.tourist.title": "観光ビザ",
+    "applycard.choose.desc": "提出する申請種別をお選びください。",
+    "applycard.field.address": "国内の住所",
+    "applycard.field.apply_type": "申請種別",
+    "applycard.field.dob": "生年月日",
+    "applycard.field.email": "メールアドレス",
+    "applycard.field.full_name": "氏名",
+    "applycard.field.nationality": "国籍",
+    "applycard.field.passport_no": "パスポート番号",
+    "applycard.field.phone": "連絡先電話番号",
+    "applycard.field.region": "地域",
+    "applycard.heading": "身分申請",
+    "applycard.msg.processing": "申請を受け付けました。結果または面接の要請は 1~3 営業日以内に返送されます。いずれの場合も、申請番号が発行され、身分照会で進捗を追跡できます。",
+    "applycard.msg.success_note": "本申請は架空のデモ用であり、法的効力はありません。",
+    "applycard.msg.success_title": "申請を提出しました。",
+    "applycard.other.business.inviter": "招聘企業名",
+    "applycard.other.business.purpose": "商用の目的",
+    "applycard.other.business.stay_days": "滞在予定日数",
+    "applycard.other.family.host_name": "訪問先の氏名",
+    "applycard.other.family.host_visa": "訪問先のビザ / 許可番号",
+    "applycard.other.family.relationship": "訪問先との関係",
+    "applycard.other.option.business": "商用",
+    "applycard.other.option.family": "親族訪問",
+    "applycard.other.option.select": "— 選択してください —",
+    "applycard.other.option.study": "留学",
+    "applycard.other.option.work": "就労",
+    "applycard.other.study.duration": "修業年限（年）",
+    "applycard.other.study.major": "専攻分野",
+    "applycard.other.study.school": "教育機関名",
+    "applycard.other.subtype": "ビザ細分類",
+    "applycard.other.work.employer": "雇用主名",
+    "applycard.other.work.period": "契約期間",
+    "applycard.other.work.position": "役職 / 職務",
+    "applycard.page.title": "身分申請 — 天安連邦共和国 出入国管理局ポータル（架空）",
+    "applycard.pr.criminal_record": "無犯罪証明の申告",
+    "applycard.pr.residence_years": "居住年数",
+    "applycard.pr.tax_record": "納税記録の申告",
+    "applycard.receipt.label": "申請番号",
+    "applycard.tourist.accommodation": "滞在先住所",
+    "applycard.tourist.funds": "資金力に関する申告",
+    "applycard.tourist.trip_end": "旅行終了日",
+    "applycard.tourist.trip_start": "旅行開始日",
+    "applycard.type.other": "その他のビザ申請",
+    "applycard.type.pr": "永住証明書申請",
+    "applycard.type.tourist": "観光ビザ申請",
+    "auth.login.btn.submit": "ログイン",
+    "auth.login.field.email": "メールアドレス",
+    "auth.login.field.password": "パスワード",
+    "auth.login.forgot": "パスワードをお忘れの方",
+    "auth.login.heading": "ユーザーログイン",
+    "auth.login.link.register": "アカウントをお持ちでない方は新規登録",
+    "auth.login.msg.error": "メールアドレスまたはパスワードが正しくありません。",
+    "auth.login.msg.forgot_na": "パスワード再設定はまだ利用できません。",
+    "auth.login.msg.success": "ログインしました。「マイページ」へ移動します。",
+    "auth.login.note": "アカウントはデモ用にブラウザのローカルにのみ保存されます。",
+    "auth.login.page.title": "ユーザーログイン — 天安 FRIA ポータル（仮想）",
+    "auth.my.btn.logout": "ログアウト",
+    "auth.my.empty": "申請記録はありません",
+    "auth.my.heading": "マイページ",
+    "auth.my.label.registered_at": "登録日時",
+    "auth.my.label.type.application": "身分申請",
+    "auth.my.label.type.entry": "入境記録",
+    "auth.my.label.type.update": "身分更新",
+    "auth.my.list.title": "私の申請記録",
+    "auth.my.page.title": "マイページ — 天安 FRIA ポータル（仮想）",
+    "auth.register.btn.submit": "登録する",
+    "auth.register.field.agree": "本ポータルの利用規約およびプライバシー説明（虚構内容）を読み、同意します",
+    "auth.register.field.confirm": "パスワード（確認）",
+    "auth.register.field.email": "メールアドレス",
+    "auth.register.field.password": "パスワード",
+    "auth.register.heading": "ユーザー登録",
+    "auth.register.link.login": "すでにアカウントをお持ちですか？ログイン",
+    "auth.register.msg.email_invalid": "有効なメールアドレスを入力してください。",
+    "auth.register.msg.exists": "このメールアドレスは既に登録されています。",
+    "auth.register.msg.mismatch": "入力されたパスワードが一致しません。",
+    "auth.register.msg.success": "登録が完了しました。ログインページへ移動します。",
+    "auth.register.note": "このアカウントはデモ用にブラウザのローカルにのみ保存され、サーバーへ送信されません。",
+    "auth.register.page.title": "ユーザー登録 — 天安 FRIA ポータル（仮想）",
+    "common.btn.home": "← ホームへ戻る",
+    "common.msg.not_open": "本プロジェクトは未公開です。",
+    "common.msg.review_notice": "送信前に以下の内容をご確認ください。",
+    "common.receipt.note": "VIRTUAL / FICTIONAL — 演示用（架空）",
+    "entry.guide.desc": "身分登録に必要な書類と手続き",
+    "entry.guide.meta": "参考情報 · 提出不要",
+    "entry.guide.title": "登録ガイド",
+    "entry.naturalization": "帰化申請（未開放）",
+    "entry.query.desc": "ビザ、在留許可、申請状況の確認",
+    "entry.query.meta": "即時照会 · パスワード不要",
+    "entry.query.title": "身分照会",
+    "entry.register.desc": "入国カード、身分更新、申請",
+    "entry.register.meta": "3 営業日以内 · 提出書類 4〜6 点",
+    "entry.register.title": "登録と更新",
+    "entrycard.btn.back": "修正に戻る",
+    "entrycard.btn.back_register": "身分登録・更新へ戻る",
+    "entrycard.btn.next": "次へ",
+    "entrycard.btn.search": "照会",
+    "entrycard.btn.submit": "提出",
+    "entrycard.btn.visafree": "査証免除（ビザなし）",
+    "entrycard.field.address": "国内の住所",
+    "entrycard.field.arrival_airport": "到着空港",
+    "entrycard.field.departure_airport": "出発空港",
+    "entrycard.field.dob": "生年月日",
+    "entrycard.field.email": "メールアドレス",
+    "entrycard.field.flight_no": "便名",
+    "entrycard.field.full_name": "氏名",
+    "entrycard.field.nationality": "国籍",
+    "entrycard.field.passport_no": "パスポート番号",
+    "entrycard.field.phone": "連絡先電話番号",
+    "entrycard.field.travel_region": "旅行地域",
+    "entrycard.field.visa_number": "ビザ番号",
+    "entrycard.heading": "入国カード記入",
+    "entrycard.msg.found": "ビザ情報を取り込みました。一部の項目は読み取り専用です。",
+    "entrycard.msg.not_found": "該当するビザ番号が見つかりません。番号を確認するか、査証免除として続行してください。",
+    "entrycard.msg.success_note": "この入国記録は架空のデモ用であり、法的効力はありません。",
+    "entrycard.msg.success_title": "入国記録を提出しました。",
+    "entrycard.page.title": "入国カード記入 — 天安連邦共和国 出入国管理局ポータル（架空）",
+    "entrycard.receipt.label": "入国記録番号",
+    "entrycard.step1.desc": "ビザ番号を入力して情報を取り込むか、査証免除として続行してください。",
+    "entrycard.step1.title": "ステップ1 · ビザ情報の取り込み",
+    "entrycard.step2.title": "ステップ2 · 入国カードの記入",
+    "entrycard.step3.title": "ステップ3 · 内容の確認",
+    "entrycard.step4.title": "ステップ4 · 提出完了",
+    "faqpage.a1": "申請にはおよそ 1~3 営業日かかり、加急業務ならさらに短縮されます。入境カードやビザ更新の手続きであれば、即時に結果が出る場合もあります。",
+    "faqpage.a2": "ビザ更新、または非ビザ免除国からの入境カード記入業務の場合は、申請番号での照会に対応しています。ビザ番号・永住カード番号での照会は今後のバージョンで開放予定です。",
+    "faqpage.a3": "天安連邦共和国は連邦制国家であり、各加盟国・州・道・特区は高い自治権限を有します。特別試験区、特別行政区、開発中の区域、あるいは情勢が不安定な加盟国などの特別轄区への入境を予定している場合、システムが対応する地方政府専用のプラットフォームへ誘導し、そこで申告手続きを完了していただきます。",
+    "faqpage.a4": "記入されたデータはすべて天安連邦共和国プライバシー法および天安連邦共和国個人データ法に従って保護され、上記の法律に基づき指定された企業のサーバーに保存されます。外部に漏洩することはありません。",
+    "faqpage.a5": "ウェブサイトの言語は、トップページの大タイトルの左側にあるボタンで切り替えられます。",
+    "faqpage.heading": "よくある質問",
+    "faqpage.note": "VIRTUAL / FICTIONAL —— すべての回答は架空のシステムについてのものです。",
+    "faqpage.page.title": "よくある質問 — 天安外国人在留身分管理ポータル（架空）",
+    "faqpage.q1": "申請の結果が出るまでどのくらいかかりますか？",
+    "faqpage.q2": "どの種類の番号で照会できますか？",
+    "faqpage.q3": "フォームに所属地区を記入しなければならないのはなぜですか？",
+    "faqpage.q4": "記入したデータは外部サーバーにアップロードされますか？",
+    "faqpage.q5": "ウェブサイトの言語はどう切り替えますか？",
+    "footer.a11y": "アクセシビリティ宣言",
+    "footer.address": "所在地",
+    "footer.address.value": "天安連邦共和国天平大陸京畿道清州京未央区北霧大道 233 号",
+    "footer.archive": "文書番号",
+    "footer.archive.value": "未割り当て",
+    "footer.contact": "連絡先",
+    "footer.contact.value": "contact@example.invalid（デモ用）",
+    "footer.disclaimer": "VIRTUAL / FICTIONAL — 本サイトは架空の世界観創作であり、技術デモンストレーションのみを目的としています。実際の書類をアップロードしないでください。",
+    "footer.effective": "発効日",
+    "footer.effective.value": "2026-10-10",
+    "footer.hours": "受付時間",
+    "footer.hours.value": "窓口 08:00-20:00、メールは年間 24 時間受付",
+    "footer.legal": "法的根拠",
+    "footer.legal.value": "『天安連邦共和国憲法』『天安連邦共和国世界法』『天安連邦共和国外国人境内身分法』『天安連邦共和国出入境管理法』",
+    "footer.link.a11y": "アクセシビリティ",
+    "footer.link.about": "ポータルについて",
+    "footer.link.decoy": "ファイルエラー、機能未開放",
+    "footer.link.faq": "よくある質問",
+    "footer.link.guide": "登録ガイド",
+    "footer.link.login": "ユーザーログイン",
+    "footer.link.my": "マイページ",
+    "footer.link.query": "身分照会",
+    "footer.link.register": "ユーザー登録",
+    "footer.link.register_service": "登録と更新",
+    "footer.nav": "情報",
+    "footer.real_copyright": "© {year} Glory Chronicles of Celestial Empire (GCCE) · The Virtual United Nations (TVUN) · CVST Studio — All rights reserved",
+    "footer.version": "バージョン",
+    "footer.version.value": "1.0 Aether",
+    "guide.heading": "登録ガイド——必要書類と手続き",
+    "guide.notice": "内容は未定です。詳細な書類リストと手続きは後続のタスクで追加予定です。",
+    "guide.page.title": "登録ガイド — 天安連邦共和国 出入国管理局ポータル（架空）",
+    "lang.label": "日",
+    "naturalcard.heading": "帰化申請",
+    "naturalcard.msg.desc": "帰化申請のサービスはまだ開始されていません。開始後は本ポータルから申請でき、居住履歴などの書類を併せて提出できます。",
+    "naturalcard.msg.note": "現段階では帰化申請を受け付けることができません。現在利用可能な手続きは登録ガイドをご参照ください。",
+    "naturalcard.msg.unavailable": "このサービスはまだご利用いただけません。",
+    "naturalcard.page.title": "帰化申請 — 天安外国人在留身分管理ポータル（架空）",
+    "portal.about.more": "ポータルについて詳しく見る",
+    "portal.about.text": "天安連邦共和国内政部出入境管理局の外国人境内身分管理ネットは、宣安三年、すなわち西暦 2026 年 10 月 5 日に正式に立項・建設されました。本サイトは旧来のビザ申請ネットと戸籍登録ネットを統合して生まれたものであり、天安連邦の Open Tianora 改革以来の一大事業です。本ポータルは、外国公民が天安を訪問し、天安に加入し、あるいは天安においていかなる行為を行うにあたっても、その法理上の根拠を提供します。だからこそ私たちは、本サイトを外国人が天安を知る最初の門戸とすべく努めており、皆様にご満足いただけることを願っております。",
+    "portal.banner.date": "システム日付",
+    "portal.banner.office": "内務省出入国管理局",
+    "portal.banner.status": "サービス状況",
+    "portal.banner.status_normal": "すべてのサービスは正常に稼働しています",
+    "portal.banner.tag": "VIRTUAL / FICTIONAL",
+    "portal.faq.a1": "申請の進捗照会にパスワードは不要で、申請番号だけで照会できます。",
+    "portal.faq.a2": "ビザなしで入境する場合は、本ウェブサイトの入境カード記入欄にある「ビザ免除、ビザなし」ボタンをクリックしてください。お客様の国が天安連邦共和国中央連邦政府のビザ免除国であれば、ビザは不要です。出発の三日前までに本ウェブサイトで入境カードを記入するだけで、迅速な通関待遇を受けられます。",
+    "portal.faq.a3": "本ウェブサイトは実在の政府の窓口プラットフォームではなく、娯楽目的のものです。真に受けないようご注意ください。",
+    "portal.faq.more": "よくある質問をすべて見る",
+    "portal.faq.q1": "申請の進捗を照会するのにパスワードは必要ですか？",
+    "portal.faq.q2": "ビザなしで入境する場合、どのように操作すればよいですか？",
+    "portal.faq.q3": "このウェブサイトは実在の政府の窓口プラットフォームですか？",
+    "portal.notice.banner_tag": "更新",
+    "portal.notice.next": "次お知らせ",
+    "portal.notice.pause": "回転を一時停止",
+    "portal.notice.play": "回転を再開",
+    "portal.notice.prev": "前のお知らせ",
+    "portal.notice.urgent": "緊急",
+    "portal.quick.btn": "照会",
+    "portal.quick.err": "有効な受理番号を入力してください。",
+    "portal.quick.note": "パスワードは不要です。受理番号自体が照会の資格となります。",
+    "portal.quick.placeholder": "例：Enter tracking number",
+    "portal.quick.title": "受理番号で照会",
+    "portal.section.about": "第 IV 部 · 天安連邦共和国について",
+    "portal.section.faq": "第 III 部 · よくある質問",
+    "portal.section.query": "第 II 部 · 迅速照会",
+    "portal.section.services": "第 I 部 · サービス",
+    "portal.service.open": "受付中",
+    "portal.service.reference": "参照用",
+    "portal.stat.langs": "対応言語",
+    "portal.stat.regions": "地域数",
+    "portal.stat.services": "利用可能なサービス",
+    "portal.stat.sla": "標準処理期間",
+    "portal.stat.sla.value": "3 営業日",
+    "querycard.btn.back_query": "← 照会に戻る",
+    "querycard.btn.query": "照会",
+    "querycard.col.application_number": "申請番号",
+    "querycard.col.issued_at": "交付日",
+    "querycard.col.permit_number": "許可番号",
+    "querycard.col.status": "ステータス",
+    "querycard.col.submitted_at": "送信日",
+    "querycard.col.type": "種別",
+    "querycard.col.valid_until": "有効期限",
+    "querycard.col.visa_number": "査証番号",
+    "querycard.col.visa_type": "査証種別",
+    "querycard.desc": "照会番号で送信済みの申請を追跡し、査証または居留許可の記録を確認できます。",
+    "querycard.empty.block": "この区画に該当する記録はありません。",
+    "querycard.field.tracking": "照会番号",
+    "querycard.heading": "身分照会",
+    "querycard.hint.application": "申請番号（身分申請）",
+    "querycard.hint.entry": "入国記録番号",
+    "querycard.hint.title": "対応する番号の種類",
+    "querycard.hint.update": "身分更新申請番号",
+    "querycard.label.holder": "保有者氏名",
+    "querycard.label.passport": "旅券番号",
+    "querycard.label.tracking": "照会番号",
+    "querycard.note.demo": "VIRTUAL / FICTIONAL — 照会は設定済み API が提供し、合成デモデータのみを使用します。",
+    "querycard.note.no_password": "パスワードは不要です。照会番号そのものが唯一の証憑となります。",
+    "querycard.notfound.desc": "番号をご確認いただくか、新たに申請して照会番号を取得してください。",
+    "querycard.notfound.title": "該当する番号が見つかりません",
+    "querycard.page.title": "身分照会 — 天安外国人在留身分管理ポータル（架空）",
+    "querycard.result.title": "照会結果",
+    "querycard.search.title": "照会番号の検索",
+    "querycard.section.applications": "申請状況",
+    "querycard.section.permits": "永住許可",
+    "querycard.section.visas": "査証記録",
+    "querycard.source.local": "出典：ローカル送信記録",
+    "querycard.source.mock": "出典：演示用記録",
+    "querycard.status.approved": "承認",
+    "querycard.status.interview": "面接要請",
+    "querycard.status.pending": "審査待ち",
+    "querycard.status.rejected": "却下",
+    "querycard.status.reviewing": "審査中",
+    "querycard.type.business": "商用査証",
+    "querycard.type.family": "家族訪問査証",
+    "querycard.type.pr": "永住",
+    "querycard.type.study": "留学査証",
+    "querycard.type.tourist": "観光査証",
+    "querycard.type.work": "就労査証",
+    "region.beian": "北安王国",
+    "region.free-island": "自由島特別行政区",
+    "region.guangan": "広安道",
+    "region.nanan": "南安共生共和国",
+    "region.other": "その他の地域",
+    "region.select": "— 選択してください —",
+    "region.singapore-sa": "シンガポール南アジア特別行政区",
+    "region.socialist-union": "連邦内社会主義連盟",
+    "region.special": "特別地域",
+    "region.special_action": "特別地域の手続きへ進む",
+    "region.special_notice": "特別地域は別途の手続きが必要であり、本ポータルでは取り扱っていません。",
+    "register.card.apply.desc": "観光ビザ、その他のビザ区分、永住証明書の申請",
+    "register.card.apply.title": "身分申請",
+    "register.card.entry.desc": "入国前に入国カードを提出。ビザ情報の取り込みと査証免除のスキップに対応",
+    "register.card.entry.title": "入国カード記入",
+    "register.card.update.desc": "既存の身分情報の毎年または入国前の必須更新",
+    "register.card.update.title": "身分更新",
+    "register.heading": "身分登録および更新",
+    "register.page.title": "登録と更新 — 天安連邦共和国 出入国管理局ポータル（架空）",
+    "site.title": "天安連邦共和国 出入国管理局ポータル（架空）",
+    "updatecard.btn.back": "戻る",
+    "updatecard.btn.next": "次へ",
+    "updatecard.btn.search": "照会",
+    "updatecard.btn.submit": "提出",
+    "updatecard.field.change_detail": "変更内容",
+    "updatecard.field.extra": "追加情報（任意）",
+    "updatecard.field.holder_name": "所持者氏名",
+    "updatecard.field.nationality": "国籍",
+    "updatecard.field.passport_no": "パスポート番号",
+    "updatecard.field.reason": "更新理由",
+    "updatecard.field.region": "居住地域",
+    "updatecard.field.update_type": "更新種別",
+    "updatecard.field.visa_number": "既存ビザ番号",
+    "updatecard.group.holder": "所持者情報",
+    "updatecard.heading": "身分更新",
+    "updatecard.msg.found": "ビザを確認しました。所持者情報は読み取り専用で表示されます。",
+    "updatecard.msg.not_found": "該当するビザ番号が見つかりません。身分更新には有効なビザが必要です。",
+    "updatecard.msg.success_note": "この身分更新申請は架空のデモ用であり、法的効力はありません。",
+    "updatecard.msg.success_title": "身分更新申請を提出しました。",
+    "updatecard.option.annual": "毎年必須更新",
+    "updatecard.option.prearrival": "入国前更新",
+    "updatecard.option.select": "— 選択してください —",
+    "updatecard.page.title": "身分更新 — 天安連邦共和国 出入国管理局ポータル（架空）",
+    "updatecard.receipt.label": "更新申請番号",
+    "updatecard.step1.desc": "既存のビザ番号を入力して記録を確認・読み込みしてください。身分更新には有効なビザが必要です。",
+    "updatecard.step1.title": "ステップ1 · ビザ確認",
+    "updatecard.step2.title": "ステップ2 · 更新内容",
+    "updatecard.step3.title": "ステップ3 · 内容の確認",
+    "updatecard.step4.title": "ステップ4 · 提出完了",
+    "validation.email": "有効なメールアドレスを入力してください。",
+    "validation.phone": "電話番号は数字、+、-、半角スペースのみ使用できます。",
+    "validation.required": "この項目は必須です。",
+    "validation.select": "項目を選択してください。",
+    "visa.type.name.B": "商用ビザ",
+    "visa.type.name.F": "家族訪問ビザ",
+    "visa.type.name.R": "永住権",
+    "visa.type.name.S": "留学ビザ",
+    "visa.type.name.V": "観光ビザ",
+    "visa.type.name.W": "就労ビザ"
+  }
+};
+
+  function messagesOf(lang) {
+    if (FALLBACK[lang]) return FALLBACK[lang];
+    return FALLBACK[DEFAULT];
+  }
+
+  function getLang() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved && SUPPORTED.includes(saved)) return saved;
+    } catch (e) {}
+    return DEFAULT;
+  }
+
+  function setLang(lang) {
+    try {
+      localStorage.setItem(STORAGE_KEY, lang);
+    } catch (e) {}
+  }
+
+  let currentMessages = {};
+
+  async function loadMessages(lang) {
+    try {
+      const res = await fetch('locales/' + lang + '.json', { cache: 'no-cache' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return await res.json();
+    } catch (e) {
+      console.warn('[i18n] fetch failed, using inline fallback for', lang, '-', e.message);
+      return messagesOf(lang);
+    }
+  }
+
+  function applyMessages() {
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      const key = el.getAttribute('data-i18n');
+      const value = currentMessages[key];
+      if (typeof value === 'string') {
+        el.textContent = value;
+      }
+    });
+
+    document.documentElement.setAttribute('lang', getLang());
+
+    const titleEl = document.querySelector('title[data-i18n-title]');
+    const titleKey = titleEl ? titleEl.getAttribute('data-i18n-title') : 'site.title';
+    if (currentMessages[titleKey]) {
+      document.title = currentMessages[titleKey];
+    }
+
+    const label = document.getElementById('langLabel');
+    if (label && currentMessages['lang.label']) {
+      label.textContent = currentMessages['lang.label'];
+    }
+
+    document.querySelectorAll('.lang-menu button[data-lang]').forEach(function (btn) {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === getLang());
+    });
+
+    replaceYear();
+  }
+
+  function replaceYear() {
+    var year = String(new Date().getFullYear());
+    document.querySelectorAll('.footer-copyright').forEach(function (el) {
+      if (el.textContent.indexOf('{year}') !== -1) {
+        el.textContent = el.textContent.split('{year}').join(year);
+      }
+    });
+  }
+
+  async function switchLang(lang) {
+    if (!SUPPORTED.includes(lang)) return;
+    currentMessages = await loadMessages(lang);
+    setLang(lang);
+    applyMessages();
+  }
+
+  function setupMenu() {
+    const btn = document.getElementById('langBtn');
+    const menu = document.getElementById('langMenu');
+    if (!btn || !menu) return;
+
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      menu.hidden = !menu.hidden;
+      btn.setAttribute('aria-expanded', String(!menu.hidden));
+    });
+
+    document.addEventListener('click', function () {
+      if (!menu.hidden) {
+        menu.hidden = true;
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // 无障碍：Esc 关闭菜单，并把焦点交还触发按钮
+    document.addEventListener('keydown', function (e) {
+      if ((e.key === 'Escape' || e.key === 'Esc') && !menu.hidden) {
+        menu.hidden = true;
+        btn.setAttribute('aria-expanded', 'false');
+        btn.focus();
+      }
+    });
+
+    menu.querySelectorAll('button[data-lang]').forEach(function (item) {
+      item.addEventListener('click', function (e) {
+        e.stopPropagation();
+        const lang = item.getAttribute('data-lang');
+        switchLang(lang);
+        menu.hidden = true;
+        btn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  async function init() {
+    setupMenu();
+    await switchLang(getLang());
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+  </script>
+  <script>
+  (function () {
+    'use strict';
+
+    /* 横幅条：系统日期 */
+    var dateEl = document.getElementById('bannerDate');
+    if (dateEl) {
+      var today = new Date().toISOString().slice(0, 10);
+      dateEl.textContent = today;
+      dateEl.setAttribute('datetime', today);
+    }
+
+    /* 公告轮播 */
+    var track = document.getElementById('noticeTrack');
+    var slides = track ? [].slice.call(track.querySelectorAll('.notice-slide')) : [];
+    var dotsBox = document.getElementById('noticeDots');
+    var index = 0;
+    var timer = null;
+    var DELAY = 6000;
+
+    function buildDots() {
+      if (!dotsBox) return;
+      slides.forEach(function (_, i) {
+        var li = document.createElement('li');
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'notice-dot';
+        b.setAttribute('aria-label', String(i + 1));
+        b.addEventListener('click', function () { stop(); go(i); });
+        li.appendChild(b);
+        dotsBox.appendChild(li);
+      });
+    }
+
+    function paint() {
+      slides.forEach(function (s, i) {
+        s.hidden = i !== index;
+        s.classList.toggle('is-active', i === index);
+      });
+      syncToggleLabel();
+      if (dotsBox) {
+        [].slice.call(dotsBox.querySelectorAll('.notice-dot')).forEach(function (d, i) {
+          d.classList.toggle('is-active', i === index);
+          d.setAttribute('aria-current', i === index ? 'true' : 'false');
+        });
+      }
+    }
+
+    function go(i) {
+      index = (i + slides.length) % slides.length;
+      paint();
+    }
+
+    /* 暂停 / 继续：切换读屏文案（无需引入新 key 读取机制） */
+    function syncToggleLabel() {
+      var pauseEl = document.getElementById('noticeTogglePause');
+      var playEl = document.getElementById('noticeTogglePlay');
+      if (pauseEl) pauseEl.hidden = !!timer;
+      if (playEl) playEl.hidden = !timer;
+    }
+
+    function start() {
+      stop();
+      if (slides.length < 2) return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      timer = window.setInterval(function () { go(index + 1); }, DELAY);
+      var t = document.getElementById('noticeToggle');
+      if (t) t.setAttribute('aria-pressed', 'false');
+      syncToggleLabel();
+    }
+
+    function stop() {
+      if (timer) { window.clearInterval(timer); timer = null; }
+      var t = document.getElementById('noticeToggle');
+      if (t) t.setAttribute('aria-pressed', 'true');
+      syncToggleLabel();
+    }
+
+    if (slides.length) {
+      buildDots();
+      paint();
+      var prev = document.getElementById('noticePrev');
+      var next = document.getElementById('noticeNext');
+      var toggle = document.getElementById('noticeToggle');
+      var carousel = document.getElementById('noticeCarousel');
+      if (prev) prev.addEventListener('click', function () { stop(); go(index - 1); });
+      if (next) next.addEventListener('click', function () { stop(); go(index + 1); });
+      if (toggle) toggle.addEventListener('click', function () { timer ? stop() : start(); });
+      if (carousel) {
+        carousel.addEventListener('mouseenter', stop);
+        carousel.addEventListener('mouseleave', start);
+        carousel.addEventListener('focusin', stop);
+        carousel.addEventListener('focusout', start);
+      }
+      start();
+    }
+
+    /* 快速查询：校验编号后跳转 */
+    var quickForm = document.getElementById('quickForm');
+    var quickInput = document.getElementById('quickTracking');
+    var quickErr = document.getElementById('quickErr');
+    var PATTERN = /^TIA-(ENTRY-|UPDATE-)?\d{4}-\d{6}$/i;
+
+    /* 占位文案随语言切换（复用既有 i18n-source 机制） */
+    var srcPlaceholder = document.getElementById('srcQuickPlaceholder');
+
+    function syncPlaceholder() {
+      if (srcPlaceholder && quickInput) quickInput.placeholder = srcPlaceholder.textContent;
+    }
+
+    syncPlaceholder();
+    if (window.MutationObserver && srcPlaceholder) {
+      new MutationObserver(syncPlaceholder).observe(srcPlaceholder,
+        { childList: true, subtree: true, characterData: true });
+    }
+
+    if (quickForm && quickInput) {
+      quickForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var value = String(quickInput.value || '').trim().toUpperCase();
+        if (!PATTERN.test(value)) {
+          quickErr.hidden = false;
+          quickInput.focus();
+          return;
+        }
+        quickErr.hidden = true;
+        window.location.href = 'query.html?tracking=' + encodeURIComponent(value);
+      });
+      quickInput.addEventListener('input', function () { quickErr.hidden = true; });
+    }
+  })();
+  </script>
+</body>
+</html>

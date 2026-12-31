@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n-title="querycard.page.title">Identity Query — Tianora FRIA Portal (Virtual)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg-decoration" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="lang-switch" id="langSwitch">
+      <button class="lang-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+        <span id="langLabel">EN</span>
+        <svg class="ico ico-xs" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4.5 6 8.5 10 4.5"/></svg>
+      </button>
+      <ul class="lang-menu" id="langMenu" hidden>
+        <li><button type="button" data-lang="en">English</button></li>
+        <li><button type="button" data-lang="zh-CN">简体中文</button></li>
+        <li><button type="button" data-lang="zh-TW">繁體中文</button></li>
+        <li><button type="button" data-lang="ja">日本語</button></li>
+      </ul>
+    </div>
+
+    <div class="title-block">
+      <h1 class="title-script">
+        Foreign Resident Identity Administration Portal
+      </h1>
+      <div class="title-rule" aria-hidden="true"></div>
+      <p class="title-agency">
+        Immigration Administration Bureau · Federal Ministry of Internal Affairs<br>
+        Federal Republic of Tianora (Virtual)
+      </p>
+      <p class="title-sub">
+        天安联邦共和国内政部出入境管理局——外国人境内身份管理网站<br>
+        天安聯邦共和國內政部出入境管理局——外國人境內身份管理網站<br>
+        天安連邦共和国内務省出入国管理局——外国人在留身分管理ポータル
+      </p>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="content-page">
+      <h2 class="content-heading" data-i18n="querycard.heading">Identity Query</h2>
+      <p class="content-notice" data-i18n="querycard.desc">Track submitted applications and review visa or residence permit records with a tracking number.</p>
+
+      <!-- ============ Screen 1 · Search ============ -->
+      <section class="query-panel" id="searchScreen">
+        <div class="query-card">
+          <p class="block-title" data-i18n="querycard.search.title">Look Up a Tracking Number</p>
+
+          <div class="form-group">
+            <label class="form-label" for="qTracking" data-i18n="querycard.field.tracking">Tracking Number</label>
+            <input class="form-input" id="qTracking" type="text" autocomplete="off">
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" id="btnQuery" type="button" data-i18n="querycard.btn.query">Query</button>
+          </div>
+        </div>
+
+        <div class="query-hints">
+          <p class="block-title" data-i18n="querycard.hint.title">Supported tracking numbers</p>
+          <ul class="hint-list">
+            <li data-i18n="querycard.hint.application">Application number (identity application)</li>
+            <li data-i18n="querycard.hint.entry">Entry record number</li>
+            <li data-i18n="querycard.hint.update">Identity update number</li>
+          </ul>
+          <p class="query-note" data-i18n="querycard.note.no_password">No password is required — the tracking number itself is the only credential.</p>
+          <p class="query-note" data-i18n="querycard.note.demo">VIRTUAL / FICTIONAL — lookup uses the configured API and synthetic demonstration data only.</p>
+        </div>
+      </section>
+
+      <!-- ============ Screen 2 · Result ============ -->
+      <section class="query-panel" id="resultScreen" hidden>
+        <div class="query-result-head">
+          <p class="block-title" data-i18n="querycard.result.title">Query Result</p>
+          <dl class="review-list" id="resultMeta"></dl>
+          <p class="query-source" id="resultSource"></p>
+        </div>
+
+        <div id="resultBlocks"></div>
+
+        <div class="form-actions">
+          <button class="btn btn-ghost" id="btnBackQuery" type="button" data-i18n="querycard.btn.back_query">← Back to Query</button>
+          <a class="btn btn-primary" href="index.html" data-i18n="common.btn.home">← Back to Home</a>
+        </div>
+      </section>
+
+      <!-- ============ Screen 3 · Not Found ============ -->
+      <section class="query-panel" id="notfoundScreen" hidden>
+        <div class="receipt-card">
+          <p class="receipt-title" data-i18n="querycard.notfound.title">Tracking number not found</p>
+          <p class="receipt-note" data-i18n="querycard.notfound.desc">Please check the number, or submit a new application to obtain a tracking number.</p>
+          <p class="receipt-badge" data-i18n="common.receipt.note">VIRTUAL / FICTIONAL — demonstration use only</p>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" id="btnRetry" type="button" data-i18n="querycard.btn.back_query">← Back to Query</button>
+        </div>
+      </section>
+
+      <section class="query-panel" id="unavailableScreen" hidden>
+        <div class="receipt-card">
+          <p class="receipt-title" data-i18n="querycard.error.title">Query service unavailable</p>
+          <p class="receipt-note" data-i18n="querycard.error.desc">The query service could not be reached. Please try again later.</p>
+          <p class="receipt-badge" data-i18n="common.receipt.note">VIRTUAL / FICTIONAL — demonstration use only</p>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" id="btnRetryService" type="button" data-i18n="querycard.btn.retry">Retry</button>
+          <button class="btn btn-ghost" id="btnBackService" type="button" data-i18n="querycard.btn.back_query">← Back to Query</button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- 动态文案源：隐藏容器。i18n 会写入当前语言文案，供 JS 动态渲染表格时读取 -->
+  <div class="i18n-source" id="querySources" hidden>
+    <span id="qLabelTracking" data-i18n="querycard.label.tracking"></span>
+    <span id="qSourceApi" data-i18n="querycard.source.api"></span>
+    <span id="qEmpty" data-i18n="querycard.empty.block"></span>
+    <span id="qsPending" data-i18n="querycard.status.pending"></span>
+    <span id="qsReviewing" data-i18n="querycard.status.reviewing"></span>
+    <span id="qsApproved" data-i18n="querycard.status.approved"></span>
+    <span id="qsRejected" data-i18n="querycard.status.rejected"></span>
+    <span id="qsInterview" data-i18n="querycard.status.interview"></span>
+    <span id="qtTourist" data-i18n="querycard.type.tourist"></span>
+    <span id="qtWork" data-i18n="querycard.type.work"></span>
+    <span id="qtStudy" data-i18n="querycard.type.study"></span>
+    <span id="qtBusiness" data-i18n="querycard.type.business"></span>
+    <span id="qtFamily" data-i18n="querycard.type.family"></span>
+    <span id="qtPr" data-i18n="querycard.type.pr"></span>
+    <span id="qHintApplication" data-i18n="querycard.hint.application"></span>
+    <span id="qHintEntry" data-i18n="querycard.hint.entry"></span>
+    <span id="qHintUpdate" data-i18n="querycard.hint.update"></span>
+    <span id="qsSectionVisas" data-i18n="querycard.section.visas"></span>
+    <span id="qsSectionPermits" data-i18n="querycard.section.permits"></span>
+    <span id="qsSectionApplications" data-i18n="querycard.section.applications"></span>
+    <span id="qColVisaNo" data-i18n="querycard.col.visa_number"></span>
+    <span id="qColVisaType" data-i18n="querycard.col.visa_type"></span>
+    <span id="qColValidUntil" data-i18n="querycard.col.valid_until"></span>
+    <span id="qColPermitNo" data-i18n="querycard.col.permit_number"></span>
+    <span id="qColIssuedAt" data-i18n="querycard.col.issued_at"></span>
+    <span id="qColAppNo" data-i18n="querycard.col.application_number"></span>
+    <span id="qColType" data-i18n="querycard.col.type"></span>
+    <span id="qColStatus" data-i18n="querycard.col.status"></span>
+    <span id="qColSubmittedAt" data-i18n="querycard.col.submitted_at"></span>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-info">
+      <div class="footer-col">
+        <h3 class="footer-col-title" data-i18n="footer.nav">Information</h3>
+        <ul class="footer-links">
+          <li><a href="register-guide.html" data-i18n="footer.link.guide">Registration Guide</a></li>
+          <li><a href="register.html" data-i18n="footer.link.register_service">Register &amp; Update</a></li>
+          <li><a href="query.html" data-i18n="footer.link.query">Identity Query</a></li>
+          <li><a href="faq.html" data-i18n="footer.link.faq">FAQ</a></li>
+          <li><a href="about.html" data-i18n="footer.link.about">About</a></li>
+          <li><a href="accessibility.html" data-i18n="footer.link.a11y">Accessibility</a></li>
+
+          <li><a href="login.html" data-i18n="footer.link.login">Sign In</a></li>
+          <li><a href="register-account.html" data-i18n="footer.link.register">Create Account</a></li>
+          <li><a href="my.html" data-i18n="footer.link.my">My Account</a></li>        </ul>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-col-title" data-i18n="footer.hours">Service Hours</h3>
+        <p class="footer-col-text" data-i18n="footer.hours.value">Monday to Friday 09:00–17:00 (fictional)</p>
+        <h3 class="footer-col-title" data-i18n="footer.contact">Contact</h3>
+        <p class="footer-col-text" data-i18n="footer.contact.value">+000 0000 0000 (fictional)</p>
+        <h3 class="footer-col-title" data-i18n="footer.address">Office</h3>
+        <p class="footer-col-text" data-i18n="footer.address.value">1 Federal Avenue, Central District (fictional)</p>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-col-title" data-i18n="footer.legal">Legal Basis</h3>
+        <p class="footer-col-text" data-i18n="footer.legal.value">Foreign Resident Identity Administration Act (fictional)</p>
+        <h3 class="footer-col-title" data-i18n="footer.a11y">Accessibility Statement</h3>
+        <p class="footer-col-text"><a href="accessibility.html" data-i18n="footer.link.a11y">Accessibility</a></p>
+        <dl class="footer-meta-list">
+          <dt data-i18n="footer.archive">Archive No.</dt>
+          <dd data-i18n="footer.archive.value">Not assigned</dd>
+          <dt data-i18n="footer.effective">Effective</dt>
+          <dd data-i18n="footer.effective.value">2026-01-01</dd>
+          <dt data-i18n="footer.version">Version</dt>
+          <dd data-i18n="footer.version.value">1.0.0 Aether</dd>
+        </dl>
+      </div>
+    </div>
+
+    <p class="disclaimer" data-i18n="footer.disclaimer">
+      VIRTUAL / FICTIONAL — This website is a fictional worldbuilding project
+      for technical demonstration only. Do not upload real documents.
+    </p>
+    <p class="footer-copyright">
+      © {year} Central Federal Government of the Federal Republic of Tianora (Virtual)<br>
+      天安联邦共和国中央联邦政府（虚拟）
+    </p>
+    <p class="footer-copyright" data-i18n="footer.real_copyright">
+      © {year} Glory Chronicles of Celestial Empire (GCCE) · The Virtual United Nations (TVUN) · CVST Studio — All rights reserved
+    </p>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    var STATUS_SOURCE_IDS = {
+      pending: 'qsPending',
+      reviewing: 'qsReviewing',
+      approved: 'qsApproved',
+      rejected: 'qsRejected',
+      interview: 'qsInterview'
+    };
+
+    var TYPE_SOURCE_IDS = {
+      tourist: 'qtTourist',
+      work: 'qtWork',
+      study: 'qtStudy',
+      business: 'qtBusiness',
+      family: 'qtFamily',
+      pr: 'qtPr'
+    };
+
+    var lastResult = null;
+
+    function src(id) {
+      var el = document.getElementById(id);
+      return el ? el.textContent.trim() : '';
+    }
+
+    function dash(value) {
+      var v = String(value == null ? '' : value).trim();
+      return v === '' ? '—' : v;
+    }
+
+    function showScreen(name) {
+      document.getElementById('searchScreen').hidden = (name !== 'search');
+      document.getElementById('resultScreen').hidden = (name !== 'result');
+      document.getElementById('notfoundScreen').hidden = (name !== 'notfound');
+      document.getElementById('unavailableScreen').hidden = (name !== 'unavailable');
+    }
+
+    function statusLabel(code) {
+      var id = STATUS_SOURCE_IDS[code];
+      return id ? src(id) : dash(code);
+    }
+
+    function typeLabel(code) {
+      var id = TYPE_SOURCE_IDS[code];
+      if (id) return src(id);
+      if (code === 'entry') return src('qHintEntry');
+      if (code === 'update') return src('qHintUpdate');
+      return src('qHintApplication');
+    }
+
+    function normalize(record) {
+      return {
+        tracking_number: record.tracking_number,
+        type: record.type || '',
+        status: record.status || 'pending',
+        visas: [],
+        permits: [],
+        applications: [{
+          application_number: record.tracking_number,
+          type: record.type || '',
+          status: record.status || 'pending',
+          submitted_at: String(record.submitted_at || '').slice(0, 10)
+        }]
+      };
+    }
+
+    function buildMeta(normalized, sourceLabel) {
+      var meta = document.getElementById('resultMeta');
+      meta.textContent = '';
+
+      var status = normalized.status ||
+        (normalized.applications[0] && normalized.applications[0].status) || '';
+      var rows = [
+        [src('qLabelTracking'), normalized.tracking_number],
+        [src('qColType'), typeLabel(normalized.type || (normalized.applications[0] || {}).type)],
+        [src('qColStatus'), statusLabel(status)]
+      ];
+
+      rows.forEach(function (row) {
+        var wrap = document.createElement('div');
+        wrap.className = 'review-row';
+
+        var dt = document.createElement('dt');
+        dt.textContent = row[0];
+
+        var dd = document.createElement('dd');
+        dd.textContent = dash(row[1]);
+
+        wrap.appendChild(dt);
+        wrap.appendChild(dd);
+        meta.appendChild(wrap);
+      });
+
+      document.getElementById('resultSource').textContent = sourceLabel;
+    }
+
+    function makeTable(headerLabels, rows) {
+      var table = document.createElement('table');
+      table.className = 'query-table';
+
+      var thead = document.createElement('thead');
+      var headRow = document.createElement('tr');
+      headerLabels.forEach(function (label) {
+        var th = document.createElement('th');
+        th.scope = 'col';
+        th.textContent = label;
+        headRow.appendChild(th);
+      });
+      thead.appendChild(headRow);
+      table.appendChild(thead);
+
+      var tbody = document.createElement('tbody');
+      rows.forEach(function (cells) {
+        var tr = document.createElement('tr');
+        cells.forEach(function (cell) {
+          var td = document.createElement('td');
+          td.textContent = dash(cell.label ? cell.label : cell.value);
+          if (cell.status) {
+            td.className = 'status-badge status-' + String(cell.value || 'unknown');
+          }
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+      table.appendChild(tbody);
+
+      return table;
+    }
+
+    function addBlock(container, titleSourceId, headerSourceIds, rows) {
+      if (!rows.length) return;
+
+      var section = document.createElement('div');
+      section.className = 'query-block';
+
+      var title = document.createElement('p');
+      title.className = 'block-title';
+      title.textContent = src(titleSourceId);
+      section.appendChild(title);
+
+      section.appendChild(makeTable(headerSourceIds.map(src), rows));
+      container.appendChild(section);
+    }
+
+    function renderResult(record) {
+      lastResult = record;
+      var normalized = normalize(record);
+      buildMeta(normalized, src('qSourceApi'));
+
+      var blocks = document.getElementById('resultBlocks');
+      blocks.textContent = '';
+
+      addBlock(blocks, 'qsSectionVisas',
+        ['qColVisaNo', 'qColVisaType', 'qColValidUntil', 'qColStatus'],
+        normalized.visas.map(function (v) {
+          return [
+            { value: v.visa_number },
+            { value: typeLabel(v.visa_type) },
+            { value: v.valid_until },
+            { value: v.status, status: true, label: statusLabel(v.status) }
+          ];
+        }));
+
+      addBlock(blocks, 'qsSectionPermits',
+        ['qColPermitNo', 'qColIssuedAt', 'qColStatus'],
+        normalized.permits.map(function (p) {
+          return [
+            { value: p.permit_number },
+            { value: p.issued_at },
+            { value: p.status, status: true, label: statusLabel(p.status) }
+          ];
+        }));
+
+      addBlock(blocks, 'qsSectionApplications',
+        ['qColAppNo', 'qColType', 'qColStatus', 'qColSubmittedAt'],
+        normalized.applications.map(function (a) {
+          return [
+            { value: a.application_number },
+            { value: typeLabel(a.type) },
+            { value: a.status, status: true, label: statusLabel(a.status) },
+            { value: a.submitted_at }
+          ];
+        }));
+
+      if (!blocks.children.length) {
+        var empty = document.createElement('p');
+        empty.className = 'query-note';
+        empty.textContent = src('qEmpty');
+        blocks.appendChild(empty);
+      }
+
+      showScreen('result');
+    }
+
+    // Anonymous lookup uses the fixed, trusted API origin; local user records are never queried.
+    function apiRequest(path, method, body) {
+      var base = (window.APP_CONFIG && typeof window.APP_CONFIG.getApiBase === 'function')
+        ? window.APP_CONFIG.getApiBase() : '';
+      if (!base) return Promise.reject(new Error('no-api-base'));
+
+      var ctrl = (typeof AbortController === 'function') ? new AbortController() : null;
+      var timeout = (window.APP_CONFIG && window.APP_CONFIG.timeoutMs) || 5000;
+      var init = { method: method, headers: { 'Content-Type': 'application/json' } };
+      if (body !== undefined) init.body = JSON.stringify(body);
+      if (ctrl) init.signal = ctrl.signal;
+
+      var timed = new Promise(function (resolve, reject) {
+        setTimeout(function () {
+          if (ctrl) { try { ctrl.abort(); } catch (e) {} }
+          reject(new Error('timeout'));
+        }, timeout);
+      });
+
+      return Promise.race([fetch(base + path, init), timed]).then(function (res) {
+        if (!res.ok) {
+          var error = new Error('http-' + res.status);
+          error.status = res.status;
+          throw error;
+        }
+        return res.json();
+      });
+    }
+
+    // GET /api/v1/records/{tracking_number}; no browser-side record fallback is used.
+    function runQuery() {
+      var value = document.getElementById('qTracking').value;
+      if (!String(value || '').trim()) {
+        lastResult = null;
+        showScreen('search');
+        document.getElementById('qTracking').focus();
+        return;
+      }
+
+      var key = String(value).trim();
+      apiRequest('/api/v1/records/' + encodeURIComponent(key), 'GET').then(function (body) {
+        if (!body || !body.tracking_number) throw new Error('empty-response');
+        renderResult(body);
+      }).catch(function (error) {
+        lastResult = null;
+        showScreen(error && error.status === 404 ? 'notfound' : 'unavailable');
+      });
+    }
+
+    document.getElementById('btnQuery').addEventListener('click', runQuery);
+
+    document.getElementById('qTracking').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') runQuery();
+    });
+
+    document.getElementById('btnBackQuery').addEventListener('click', function () {
+      document.getElementById('qTracking').value = '';
+      lastResult = null;
+      showScreen('search');
+    });
+
+    document.getElementById('btnRetry').addEventListener('click', function () {
+      showScreen('search');
+    });
+
+    document.getElementById('btnRetryService').addEventListener('click', runQuery);
+    document.getElementById('btnBackService').addEventListener('click', function () {
+      showScreen('search');
+    });
+
+    // 语言切换后，动态渲染的结果表格需按新语言重绘
+    if (window.MutationObserver) {
+      new MutationObserver(function () {
+        if (lastResult && !document.getElementById('resultScreen').hidden) {
+          renderResult(lastResult);
+        }
+      }).observe(document.getElementById('querySources'),
+        { childList: true, subtree: true, characterData: true });
+    }
+
+    showScreen('search');
+
+    // 首页快速查询跳转：读取 ?tracking= 预填并直接执行查询
+    var fromHome = /[?&]tracking=([^&]+)/.exec(window.location.search);
+    if (fromHome) {
+      try {
+        var preset = decodeURIComponent(fromHome[1]);
+        if (preset) {
+          document.getElementById('qTracking').value = preset;
+          runQuery();
+        }
+      } catch (e) {}
+    }
+  })();
+  </script>
+</body>
+</html>
