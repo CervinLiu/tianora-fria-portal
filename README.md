@@ -145,4 +145,4 @@ The development requirements include the runtime requirements, `pytest`, and `ht
 
 ## License
 
-This project is licensed under the standard MIT License; see [`LICENSE`](LICENSE). The copyright attribution is FromAlpha, 2026–2027. The site footer displays `Copyright © FromAlpha, {year} All Rights Reserved.` and updates the year dynamically.
+This project is licensed under the **MITNC-1.0 (MIT + NO CLAUDE)** license; see [`LICENSE`](LICENSE). It grants MIT-style rights to everyone except Anthropic PBC and its affiliates, and forbids using this code to train, fine-tune, evaluate, or distill Claude. The copyright attribution is FromAlpha, 2026–2027. The site footer displays `Copyright © FromAlpha, {year} All Rights Reserved.` and updates the year dynamically.
